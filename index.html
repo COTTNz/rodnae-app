@@ -1,0 +1,2467 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>รอดแน่! (RodNae) — เวอร์ชันเด็กมหาลัยจัดเต็ม</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Prompt', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Prompt', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* ===== 3 THEMES ===== */
+    body.theme-light {
+      --bg-app: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-soft: #f1f5f9;
+      --bg-input: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+      --accent-text: #4338ca;
+      --hero-bg: linear-gradient(135deg, #1e293b 0%, #3730a3 100%);
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    body.theme-dark {
+      --bg-app: #0f172a;
+      --bg-card: #1e293b;
+      --bg-soft: #334155;
+      --bg-input: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.2);
+      --accent-text: #a5b4fc;
+      --hero-bg: linear-gradient(135deg, #312e81 0%, #0f172a 100%);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    body.theme-playful {
+      --bg-app: #fffbeb;
+      --bg-card: #ffffff;
+      --bg-soft: #fef3c7;
+      --bg-input: #fff7ed;
+      --text-main: #292524;
+      --text-muted: #78716c;
+      --border: #fde68a;
+      --accent: #f97316;
+      --accent-soft: #ffedd5;
+      --accent-text: #c2410c;
+      --hero-bg: linear-gradient(135deg, #fb923c 0%, #ec4899 100%);
+      --shadow: 0 8px 20px -6px rgba(249, 115, 22, 0.18);
+    }
+
+    .app-bg { background-color: var(--bg-app); color: var(--text-main); }
+    .app-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .app-soft { background-color: var(--bg-soft); }
+    .app-input {
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+    .app-muted { color: var(--text-muted); }
+    .app-accent-bg { background-color: var(--accent); color: #ffffff; }
+    .app-accent-soft { background-color: var(--accent-soft); color: var(--accent-text); }
+    .hero-card { background: var(--hero-bg); color: #ffffff; }
+    .app-border { border-color: var(--border); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="theme-light app-bg min-h-screen transition-colors duration-300">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-4 right-4 z-[60] hidden max-w-xs px-4 py-3 rounded-2xl shadow-xl bg-slate-900 text-white text-sm font-medium flex items-center gap-2">
+    <span id="toast-icon">✅</span>
+    <span id="toast-msg">บันทึกเรียบร้อย</span>
+  </div>
+
+  <!-- Generic Modal Container -->
+  <div id="modal-backdrop" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="modal-content" class="app-card w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 max-h-[88vh] overflow-y-auto fade-in">
+      <!-- Dynamic Modal HTML -->
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 app-card border-b">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl app-accent-bg flex items-center justify-center text-lg shadow-sm shrink-0">🎓</div>
+        <div class="truncate">
+          <h1 class="font-bold text-base leading-tight truncate">รอดแน่!</h1>
+          <div class="flex items-center gap-1.5">
+            <span id="sync-badge" class="text-[10px] px-2 py-0.5 rounded-full app-soft app-muted font-medium">💾 บันทึกในเครื่อง</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="cycleTheme()" id="theme-btn" class="px-3 py-2 rounded-xl app-soft text-xs font-medium flex items-center gap-1 active:scale-95 transition">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-label" class="hidden sm:inline">สว่าง</span>
+        </button>
+        <button onclick="openSettingsModal()" class="p-2 rounded-xl app-soft text-base active:scale-95 transition" title="ตั้งค่า">⚙️</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" class="max-w-3xl mx-auto px-4 pt-4 pb-28 space-y-5">
+    <!-- Rendered dynamically -->
+  </main>
+
+  <!-- Bottom Navigation (3 Tabs, Mobile-First One-Handed) -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 app-card border-t px-3 py-2">
+    <div class="max-w-md mx-auto grid grid-cols-3 gap-2">
+      <button onclick="setTab('home')" data-tab="home" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-xs font-medium transition-all">
+        <span class="text-xl mb-0.5">🏠</span>
+        <span>หน้าหลัก</span>
+      </button>
+      <button onclick="setTab('study')" data-tab="study" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-xs font-medium transition-all">
+        <span class="text-xl mb-0.5">📚</span>
+        <span>เรื่องเรียน</span>
+      </button>
+      <button onclick="setTab('tools')" data-tab="tools" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-xs font-medium transition-all">
+        <span class="text-xl mb-0.5">🧰</span>
+        <span>เครื่องมือ</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Firebase + App Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================
+    // 1. STORAGE & SYNC LAYER (Firebase + LocalStorage Fallback)
+    // =========================================================
+    const LOCAL_KEY = 'rodnae_uni_ultimate_v1';
+    let fbDb = null;
+    let fbUser = null;
+    let fbDocRef = null;
+    let isRemoteUpdating = false;
+    let saveTimer = null;
+
+    function updateSyncBadge(text, isCloud = false) {
+      const el = document.getElementById('sync-badge');
+      if (!el) return;
+      el.textContent = text;
+      el.className = isCloud
+        ? 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 font-medium'
+        : 'text-[10px] px-2 py-0.5 rounded-full app-soft app-muted font-medium';
+    }
+
+    async function initStorage() {
+      // Check if Firebase environment config exists
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const appId = typeof __app_id !== 'undefined' ? __app_id : 'rodnae-uni-app';
+          const app = initializeApp(firebaseConfig);
+          const auth = getAuth(app);
+          fbDb = getFirestore(app);
+
+          // RULE 3: Auth BEFORE queries
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            fbUser = cred.user;
+          } else {
+            const cred = await signInAnonymously(auth);
+            fbUser = cred.user;
+          }
+
+          if (fbUser) {
+            // RULE 1: Strict private user path
+            fbDocRef = doc(fbDb, 'artifacts', appId, 'users', fbUser.uid, 'rodnae_ultimate', 'main');
+            updateSyncBadge('☁️ ซิงค์คลาวด์แล้ว', true);
+
+            onSnapshot(
+              fbDocRef,
+              (snap) => {
+                if (snap.exists() && snap.data().payload) {
+                  try {
+                    const remote = JSON.parse(snap.data().payload);
+                    isRemoteUpdating = true;
+                    window.state = mergeState(remote);
+                    localStorage.setItem(LOCAL_KEY, JSON.stringify(window.state));
+                    window.render();
+                    isRemoteUpdating = false;
+                  } catch (e) { console.error('Parse remote error:', e); }
+                } else {
+                  // Push local state to cloud on first connect
+                  persistToCloud();
+                }
+              },
+              (err) => {
+                console.warn('Firestore snapshot error, using localStorage:', err);
+                updateSyncBadge('💾 บันทึกในเครื่อง', false);
+              }
+            );
+          }
+        } catch (err) {
+          console.warn('Firebase init skipped, using localStorage:', err);
+          updateSyncBadge('💾 บันทึกในเครื่อง', false);
+        }
+      } else {
+        updateSyncBadge('💾 บันทึกในเครื่อง (Local)', false);
+      }
+    }
+
+    function persistToCloud() {
+      if (!fbUser || !fbDocRef || isRemoteUpdating) return;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(async () => {
+        try {
+          await setDoc(fbDocRef, {
+            payload: JSON.stringify(window.state),
+            updatedAt: Date.now()
+          }, { merge: true });
+          updateSyncBadge('☁️ ซิงค์คลาวด์แล้ว', true);
+        } catch (e) {
+          console.warn('Cloud save failed:', e);
+        }
+      }, 450);
+    }
+
+    window.saveState = function() {
+      try {
+        localStorage.setItem(LOCAL_KEY, JSON.stringify(window.state));
+      } catch (e) { console.error(e); }
+      persistToCloud();
+    };
+
+    // =========================================================
+    // 2. HELPERS & DEMO STATE
+    // =========================================================
+    const getTodayISO = () => {
+      const d = new Date();
+      const tzOffset = d.getTimezoneOffset() * 60000;
+      return new Date(d - tzOffset).toISOString().split('T')[0];
+    };
+
+    const addDaysISO = (days) => {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      const tzOffset = d.getTimezoneOffset() * 60000;
+      return new Date(d - tzOffset).toISOString().split('T')[0];
+    };
+
+    const daysUntil = (dateStr) => {
+      if (!dateStr) return 1;
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      const target = new Date(dateStr + 'T00:00:00');
+      return Math.max(0, Math.ceil((target - now) / 86400000));
+    };
+
+    const fmt = (n) => Math.round(Number(n) || 0).toLocaleString('th-TH');
+    const fmtDec = (n, d = 2) => Number(n || 0).toLocaleString('th-TH', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+    const CATEGORIES = {
+      food:      { label: 'อาหาร',     icon: '🍚', color: '#f97316', type: 'expense' },
+      drink:     { label: 'น้ำ/กาแฟ',  icon: '🧋', color: '#ec4899', type: 'expense' },
+      transport: { label: 'เดินทาง',   icon: '🚆', color: '#3b82f6', type: 'expense' },
+      shopping:  { label: 'ของใช้',    icon: '🛍️', color: '#8b5cf6', type: 'expense' },
+      study:     { label: 'เรื่องเรียน', icon: '📚', color: '#06b6d4', type: 'expense' },
+      bill:      { label: 'บิลรายเดือน', icon: '🧾', color: '#64748b', type: 'expense' },
+      saving:    { label: 'เก็บออม',   icon: '🐷', color: '#14b8a6', type: 'expense' },
+      income:    { label: 'รายรับเสริม', icon: '💵', color: '#10b981', type: 'income'  }
+    };
+
+    const GRADE_POINTS = { 'A': 4.0, 'B+': 3.5, 'B': 3.0, 'C+': 2.5, 'C': 2.0, 'D+': 1.5, 'D': 1.0, 'F': 0.0, 'W': null };
+    const DAYS_TH = ['จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+    const CLASS_COLORS = ['#6366f1', '#ec4899', '#f97316', '#10b981', '#06b6d4', '#8b5cf6'];
+
+    function getDemoState() {
+      const today = getTodayISO();
+      return {
+        theme: 'light', // 'light' | 'dark' | 'playful'
+        activeTab: 'home',
+        subTabs: { study: 'schedule', tools: 'iou' },
+        home: {
+          principal: 10000,
+          daysLeft: 18,
+          cycleEndDate: addDaysISO(18),
+          principalLogs: [
+            { id: 1, date: addDaysISO(-12), amount: 8500, note: 'เงินเดือนจากที่บ้าน' },
+            { id: 2, date: addDaysISO(-5), amount: 1500, note: 'รับจ๊อบติวหนังสือ' }
+          ],
+          selectedCat: 'food',
+          txFilter: 'all', // 'all' | 'expense' | 'income' | category
+          historyView: 'tx' // 'tx' | 'monthly' | 'principal'
+        },
+        quickPresets: [
+          { id: 1, label: 'ข้าว', amount: 60, cat: 'food', icon: '🍚' },
+          { id: 2, label: 'น้ำ/กาแฟ', amount: 45, cat: 'drink', icon: '🧋' },
+          { id: 3, label: 'ค่ารถ', amount: 20, cat: 'transport', icon: '🚆' },
+          { id: 4, label: 'ขนม/7-11', amount: 35, cat: 'food', icon: '🏪' }
+        ],
+        monthlyBills: [
+          { id: 1, name: 'ค่าหอพัก + น้ำไฟ', amount: 4500, includeInBudget: true, paid: true },
+          { id: 2, name: 'ค่าเน็ตมือถือ', amount: 399, includeInBudget: true, paid: false },
+          { id: 3, name: 'ค่าซักผ้า / ส่วนกลาง', amount: 250, includeInBudget: true, paid: false }
+        ],
+        dormCalc: { rent: 3800, elecUnits: 85, elecRate: 7, waterUnits: 6, waterRate: 18 },
+        goals: [
+          { id: 1, name: 'ค่าเทอม (ส่วนที่จ่ายเอง)', target: 6000, saved: 2400, dueDate: addDaysISO(45), deductDaily: true },
+          { id: 2, name: 'ทริปเที่ยวกับเพื่อนหลังสอบ', target: 3000, saved: 1200, dueDate: addDaysISO(30), deductDaily: false }
+        ],
+        transactions: [
+          { id: 101, date: today, type: 'expense', cat: 'food', amount: 60, note: 'ข้าวกะเพราไข่ดาว', isBill: false },
+          { id: 102, date: today, type: 'expense', cat: 'drink', amount: 45, note: 'ชานมไข่มุก', isBill: false },
+          { id: 103, date: addDaysISO(-1), type: 'expense', cat: 'food', amount: 145, note: 'หมูกระทะกับเพื่อน', isBill: false },
+          { id: 104, date: addDaysISO(-2), type: 'expense', cat: 'transport', amount: 40, note: 'วิน + รถเมล์', isBill: false },
+          { id: 105, date: addDaysISO(-3), type: 'expense', cat: 'shopping', amount: 180, note: 'ของใช้เข้าหอ', isBill: false },
+          { id: 106, date: addDaysISO(-4), type: 'expense', cat: 'food', amount: 95, note: 'ข้าว + น้ำ', isBill: false },
+          { id: 107, date: addDaysISO(-5), type: 'expense', cat: 'study', amount: 120, note: 'ถ่ายเอกสารชีทเรียน', isBill: false },
+          { id: 108, date: addDaysISO(-6), type: 'expense', cat: 'food', amount: 110, note: 'ก๋วยเตี๋ยว + ขนม', isBill: false },
+          { id: 109, date: addDaysISO(-2), type: 'income', cat: 'income', amount: 500, note: 'ขายหนังสือมือสอง', isBill: false },
+          { id: 110, date: addDaysISO(-10), type: 'expense', cat: 'bill', amount: 4500, note: 'ค่าหอพัก + น้ำไฟ', isBill: true, billId: 1 }
+        ],
+        monthlyArchive: [
+          { id: 1, label: 'รอบเดือนก่อนหน้า', closedDate: addDaysISO(-30), totalBudget: 9500, totalSpent: 8420, leftover: 1080 }
+        ],
+        study: {
+          schedule: [
+            { id: 1, name: 'แคลคูลัส 1', day: 0, start: '09:00', end: '11:00', room: 'SC-301', color: '#6366f1' },
+            { id: 2, name: 'ภาษาอังกฤษสื่อสาร', day: 1, start: '13:00', end: '15:00', room: 'EN-204', color: '#ec4899' },
+            { id: 3, name: 'เขียนโปรแกรมเบื้องต้น', day: 2, start: '10:00', end: '12:00', room: 'LAB-IT2', color: '#10b981' },
+            { id: 4, name: 'สถิติเพื่อการวิจัย', day: 3, start: '14:00', end: '16:00', room: 'SC-105', color: '#f97316' },
+            { id: 5, name: 'จิตวิทยาทั่วไป', day: 4, start: '09:00', end: '11:00', room: 'HU-402', color: '#06b6d4' }
+          ],
+          pomodoro: { focusMin: 25, shortMin: 5, longMin: 15, completed: 3, subject: 'แคลคูลัส 1' },
+          attendance: [
+            { id: 1, name: 'ภาษาอังกฤษสื่อสาร', total: 30, minPct: 80, absent: 4, late: 1 },
+            { id: 2, name: 'แคลคูลัส 1', total: 30, minPct: 80, absent: 1, late: 2 }
+          ],
+          gpax: {
+            currentGPAX: 3.05,
+            accCredits: 42,
+            dropTargetId: 1,
+            courses: [
+              { id: 1, name: 'แคลคูลัส 1', credits: 3, grade: 'D' },
+              { id: 2, name: 'ภาษาอังกฤษสื่อสาร', credits: 3, grade: 'B+' },
+              { id: 3, name: 'เขียนโปรแกรมเบื้องต้น', credits: 3, grade: 'A' },
+              { id: 4, name: 'สถิติเพื่อการวิจัย', credits: 3, grade: 'B' }
+            ]
+          },
+          deadlines: [
+            { id: 1, title: 'ส่งรายงานสถิติกลุ่ม', dueDate: addDaysISO(3), done: false },
+            { id: 2, title: 'สอบ Midterm แคลคูลัส 1', dueDate: addDaysISO(6), done: false },
+            { id: 3, title: 'พรีเซนต์โปรเจกต์เขียนโปรแกรม', dueDate: addDaysISO(14), done: false }
+          ]
+        },
+        tools: {
+          ious: [
+            { id: 1, name: 'มิ้นท์', amount: 245, reason: 'ค่าหมูกระทะเมื่อวาน', date: addDaysISO(-1), paid: false },
+            { id: 2, name: 'บอส', amount: 120, reason: 'ค่าชีทเรียน', date: addDaysISO(-3), paid: false }
+          ],
+          splitter: {
+            mode: 'equal', // 'equal' | 'custom'
+            totalAmount: 980,
+            sc: true,
+            vat: true,
+            reason: 'ค่าข้าวกับเพื่อน',
+            people: [
+              { id: 1, name: 'เรา', amount: 250 },
+              { id: 2, name: 'มิ้นท์', amount: 250 },
+              { id: 3, name: 'บอส', amount: 240 },
+              { id: 4, name: 'ฟ้า', amount: 240 }
+            ]
+          },
+          emergency: {
+            saved: 12500,
+            targetMonths: 6
+          },
+          dca: {
+            monthly: 1500,
+            annualReturn: 7,
+            years: 10
+          }
+        }
+      };
+    }
+
+    function getEmptyState() {
+      const s = getDemoState();
+      s.home.principal = 0;
+      s.home.principalLogs = [];
+      s.monthlyBills = [];
+      s.goals = [];
+      s.transactions = [];
+      s.monthlyArchive = [];
+      s.study.schedule = [];
+      s.study.attendance = [];
+      s.study.gpax.courses = [];
+      s.study.deadlines = [];
+      s.tools.ious = [];
+      s.tools.emergency.saved = 0;
+      return s;
+    }
+
+    function mergeState(saved) {
+      const def = getDemoState();
+      return {
+        ...def,
+        ...saved,
+        subTabs: { ...def.subTabs, ...(saved.subTabs || {}) },
+        home: { ...def.home, ...(saved.home || {}) },
+        study: { ...def.study, ...(saved.study || {}), pomodoro: { ...def.study.pomodoro, ...(saved.study?.pomodoro || {}) }, gpax: { ...def.study.gpax, ...(saved.study?.gpax || {}) } },
+        tools: { ...def.tools, ...(saved.tools || {}), splitter: { ...def.tools.splitter, ...(saved.tools?.splitter || {}) }, emergency: { ...def.tools.emergency, ...(saved.tools?.emergency || {}) }, dca: { ...def.tools.dca, ...(saved.tools?.dca || {}) } }
+      };
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        if (!raw) return getDemoState();
+        return mergeState(JSON.parse(raw));
+      } catch (e) {
+        return getDemoState();
+      }
+    }
+
+    window.state = loadLocalState();
+
+    // =========================================================
+    // 3. UI UTILITIES (Toast, Modal, Theme, Sound)
+    // =========================================================
+    window.showToast = function(msg, icon = '✅') {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    };
+
+    window.openModal = function(html) {
+      document.getElementById('modal-content').innerHTML = html;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+    };
+
+    window.closeModal = function() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+    };
+
+    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-backdrop') window.closeModal();
+    });
+
+    window.copyText = function(text, successMsg = 'คัดลอกข้อความแล้ว!') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        window.showToast(successMsg, '📋');
+      } catch (e) {
+        window.showToast('ไม่สามารถคัดลอกได้', '⚠️');
+      }
+      document.body.removeChild(ta);
+    };
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.16);
+          gain.gain.setValueAtTime(0.18, ctx.currentTime + i * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.4);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.16);
+          osc.stop(ctx.currentTime + i * 0.16 + 0.42);
+        });
+      } catch (e) {}
+    }
+
+    function applyTheme() {
+      const t = window.state.theme || 'light';
+      document.body.classList.remove('theme-light', 'theme-dark', 'theme-playful');
+      document.body.classList.add(`theme-${t}`);
+      const map = {
+        light: { icon: '☀️', label: 'สว่าง' },
+        dark: { icon: '🌙', label: 'มืด' },
+        playful: { icon: '🎨', label: 'สดใส' }
+      };
+      document.getElementById('theme-icon').textContent = map[t].icon;
+      document.getElementById('theme-label').textContent = map[t].label;
+    }
+
+    window.cycleTheme = function() {
+      const order = ['light', 'dark', 'playful'];
+      const next = order[(order.indexOf(window.state.theme) + 1) % order.length];
+      window.state.theme = next;
+      window.saveState();
+      applyTheme();
+      window.render();
+    };
+
+    window.setTab = function(tab) {
+      window.state.activeTab = tab;
+      window.saveState();
+      window.render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.setSubTab = function(section, sub) {
+      window.state.subTabs[section] = sub;
+      window.saveState();
+      window.render();
+    };
+
+    // =========================================================
+    // 4. CORE BUDGET FORMULA ENGINE
+    // =========================================================
+    function calcBudgetMetrics() {
+      const h = window.state.home;
+      const today = getTodayISO();
+      const daysLeft = Math.max(1, Number(h.daysLeft) || 1);
+
+      const extraIncome = window.state.transactions
+        .filter(t => t.type === 'income')
+        .reduce((s, t) => s + Number(t.amount), 0);
+
+      // General expenses EXCLUDING monthly bills (isBill)
+      const generalExpense = window.state.transactions
+        .filter(t => t.type === 'expense' && !t.isBill)
+        .reduce((s, t) => s + Number(t.amount), 0);
+
+      // Monthly bills total (all bills with includeInBudget=true, whether paid or unpaid, so checking "paid" NEVER double-deducts or hits today's budget!)
+      const monthlyBillsTotal = window.state.monthlyBills
+        .filter(b => b.includeInBudget)
+        .reduce((s, b) => s + Number(b.amount), 0);
+
+      // Daily savings goals deduction
+      const dailyGoalDeduction = window.state.goals
+        .filter(g => g.deductDaily)
+        .reduce((s, g) => {
+          const left = Math.max(0, Number(g.target) - Number(g.saved));
+          const d = Math.max(1, daysUntil(g.dueDate));
+          return s + Math.ceil(left / d);
+        }, 0);
+
+      // Net pool for general daily spending across remaining days
+      // Note: Today's general expenses are excluded from past general expenses when computing today's starting daily allowance
+      const todayGeneralSpent = window.state.transactions
+        .filter(t => t.date === today && t.type === 'expense' && !t.isBill)
+        .reduce((s, t) => s + Number(t.amount), 0);
+
+      const pastGeneralSpent = generalExpense - todayGeneralSpent;
+      const netPoolStartOfToday = Number(h.principal) + extraIncome - pastGeneralSpent - monthlyBillsTotal;
+      const dailyAllowance = Math.floor(netPoolStartOfToday / daysLeft) - dailyGoalDeduction;
+      const remainingToday = dailyAllowance - todayGeneralSpent;
+      const netPoolNow = Number(h.principal) + extraIncome - generalExpense - monthlyBillsTotal;
+
+      return {
+        principal: Number(h.principal),
+        extraIncome,
+        generalExpense,
+        monthlyBillsTotal,
+        dailyGoalDeduction,
+        daysLeft,
+        todayGeneralSpent,
+        dailyAllowance,
+        remainingToday,
+        netPoolNow
+      };
+    }
+
+    function getMascotSVG(daily) {
+      let bg = '#dcfce7', face = '#fef08a', mouth = 'M 36 52 Q 45 62 54 52', badge = 'รอดสบาย!';
+      let eyes = `<circle cx="35" cy="42" r="3.5" fill="#1e293b"/><circle cx="55" cy="42" r="3.5" fill="#1e293b"/>`;
+      if (daily < 100) {
+        bg = '#ffe4e6'; face = '#fecdd3'; mouth = 'M 36 58 Q 45 48 54 58'; badge = 'วิกฤตแล้ว!';
+        eyes = `<path d="M 32 39 L 38 45 M 38 39 L 32 45 M 52 39 L 58 45 M 58 39 L 52 45" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>`;
+      } else if (daily < 200) {
+        bg = '#fef3c7'; face = '#fde68a'; mouth = 'M 37 55 L 53 55'; badge = 'เริ่มตึงมือ';
+      }
+      return `
+        <div class="flex flex-col items-center shrink-0">
+          <svg viewBox="0 0 90 90" class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow">
+            <circle cx="45" cy="45" r="42" fill="${bg}" />
+            <circle cx="45" cy="47" r="27" fill="${face}" stroke="#1e293b" stroke-width="2.5"/>
+            ${eyes}
+            <circle cx="29" cy="50" r="3.5" fill="#fb7185" opacity="0.5"/>
+            <circle cx="61" cy="50" r="3.5" fill="#fb7185" opacity="0.5"/>
+            <path d="${mouth}" fill="none" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M 22 25 L 45 14 L 68 25 L 45 33 Z" fill="#312e81"/>
+          </svg>
+          <span class="mt-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/20 text-white backdrop-blur-sm">${badge}</span>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 5. TAB 1: HOME
+    // =========================================================
+    function renderHome() {
+      const m = calcBudgetMetrics();
+      const today = getTodayISO();
+
+      // Upcoming Deadlines <= 7 days
+      const urgentDeadlines = window.state.study.deadlines
+        .filter(d => !d.done && daysUntil(d.dueDate) <= 7)
+        .sort((a, b) => daysUntil(a.dueDate) - daysUntil(b.dueDate));
+
+      // Weekly 7-day Expense Chart Data (excluding monthly bills)
+      const weekData = [];
+      const shortDays = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
+      for (let i = 6; i >= 0; i--) {
+        const iso = addDaysISO(-i);
+        const dt = new Date(iso + 'T00:00:00');
+        const total = window.state.transactions
+          .filter(t => t.date === iso && t.type === 'expense' && !t.isBill)
+          .reduce((s, t) => s + Number(t.amount), 0);
+        weekData.push({ iso, label: i === 0 ? 'วันนี้' : shortDays[dt.getDay()], total });
+      }
+      const maxWeek = Math.max(100, ...weekData.map(w => w.total));
+      const peakDay = weekData.reduce((best, cur) => cur.total > best.total ? cur : best, weekData[0]);
+
+      // Category breakdown (general expenses)
+      const genExpList = window.state.transactions.filter(t => t.type === 'expense' && !t.isBill);
+      const totalGenExp = genExpList.reduce((s, t) => s + Number(t.amount), 0);
+      const catTotals = {};
+      genExpList.forEach(t => { catTotals[t.cat] = (catTotals[t.cat] || 0) + Number(t.amount); });
+
+      // Filtered Transactions
+      const filter = window.state.home.txFilter || 'all';
+      const filteredTx = window.state.transactions.filter(t => {
+        if (filter === 'all') return true;
+        if (filter === 'income') return t.type === 'income';
+        if (filter === 'expense') return t.type === 'expense';
+        return t.cat === filter;
+      });
+
+      const hView = window.state.home.historyView || 'tx';
+
+      return `
+        <div class="space-y-5 fade-in">
+          <!-- Urgent Deadlines Banner (<= 7 days) -->
+          ${urgentDeadlines.length > 0 ? `
+            <button onclick="jumpToDeadlines()" class="w-full text-left p-3.5 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-between gap-3 hover:opacity-90 transition">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-xl shrink-0">⏰</span>
+                <div class="truncate">
+                  <p class="text-xs font-bold text-amber-600">เดดไลน์ใกล้ถึง (${urgentDeadlines.length} รายการ)</p>
+                  <p class="text-xs app-muted truncate">${urgentDeadlines[0].title} — ${daysUntil(urgentDeadlines[0].dueDate) === 0 ? 'วันนี้!' : `เหลืออีก ${daysUntil(urgentDeadlines[0].dueDate)} วัน`}</p>
+                </div>
+              </div>
+              <span class="text-xs font-semibold text-amber-600 shrink-0">ดูทั้งหมด ›</span>
+            </button>
+          ` : ''}
+
+          <!-- Hero Daily Survival Card -->
+          <div class="hero-card rounded-3xl p-5 sm:p-6 shadow-lg space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-1">
+                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white/15">งบเอาตัวรอดรายวัน</span>
+                <p class="text-white/80 text-xs pt-1">ใช้ได้จริงวันละ</p>
+                <div class="flex items-baseline gap-1.5">
+                  <span class="text-4xl sm:text-5xl font-bold tracking-tight">${fmt(m.dailyAllowance)}</span>
+                  <span class="text-base font-medium text-white/90">บาท/วัน</span>
+                </div>
+                <p class="text-xs text-white/90 pt-1">
+                  วันนี้ใช้ไป <b>${fmt(m.todayGeneralSpent)} ฿</b> • วันนี้ใช้ได้อีก
+                  <b class="${m.remainingToday < 0 ? 'text-rose-200 underline' : 'text-emerald-200'}">${fmt(m.remainingToday)} ฿</b>
+                </p>
+              </div>
+              ${getMascotSVG(m.dailyAllowance)}
+            </div>
+
+            <!-- Transparent Formula Box -->
+            <div class="p-3 rounded-2xl bg-black/20 text-[11px] text-white/90 space-y-1">
+              <div class="flex justify-between">
+                <span>เงินต้น (${fmt(m.principal)}) + รายรับเสริม (${fmt(m.extraIncome)})</span>
+                <span class="font-semibold">${fmt(m.principal + m.extraIncome)} ฿</span>
+              </div>
+              <div class="flex justify-between text-white/80">
+                <span>หักรายจ่ายทั่วไป (${fmt(m.generalExpense)}) + บิลรายเดือน (${fmt(m.monthlyBillsTotal)})</span>
+                <span>คงเหลือสุทธิ ${fmt(m.netPoolNow)} ฿</span>
+              </div>
+              ${m.dailyGoalDeduction > 0 ? `
+                <div class="flex justify-between text-amber-200">
+                  <span>หักเก็บเป้าหมายพ่วงรายวัน</span>
+                  <span>-${fmt(m.dailyGoalDeduction)} ฿/วัน</span>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- LOCKED Principal & Days Display -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="p-3 rounded-2xl bg-white/10 backdrop-blur-sm">
+                <p class="text-[11px] text-white/75">🔒 เงินต้นรอบเดือนนี้</p>
+                <p class="text-lg font-bold">${fmt(m.principal)} ฿</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-white/10 backdrop-blur-sm">
+                <p class="text-[11px] text-white/75">🔒 ต้องอยู่ไปอีก</p>
+                <p class="text-lg font-bold">${m.daysLeft} วัน</p>
+              </div>
+            </div>
+
+            <!-- Action Buttons (Add Principal, Edit Cycle, Save Leftover, Close Month) -->
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button onclick="openAddPrincipalModal()" class="py-2.5 px-3 rounded-xl bg-white text-slate-900 font-semibold text-xs shadow-sm active:scale-95 transition">
+                + เพิ่มเงินต้น
+              </button>
+              <button onclick="openEditCycleModal()" class="py-2.5 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs active:scale-95 transition">
+                ✏️ แก้ไขรอบเดือน
+              </button>
+              <button onclick="openSaveLeftoverModal()" class="py-2.5 px-3 rounded-xl bg-emerald-400/20 hover:bg-emerald-400/30 border border-emerald-300/30 text-white font-medium text-xs active:scale-95 transition">
+                🐷 เก็บเงินเหลือวันนี้
+              </button>
+              <button onclick="openCloseMonthModal()" class="py-2.5 px-3 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/30 text-white font-medium text-xs active:scale-95 transition">
+                🔄 ปิดรอบเดือน
+              </button>
+            </div>
+          </div>
+
+          <!-- 1-Tap Quick Presets + Quick Logger -->
+          <div class="app-card rounded-3xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-bold text-sm flex items-center gap-1.5"><span>⚡</span> ปุ่มลัดจดไว 1 แตะ</h2>
+              <button onclick="openManagePresetsModal()" class="text-xs font-semibold app-accent-soft px-2.5 py-1 rounded-xl">+ จัดการปุ่มลัด</button>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              ${window.state.quickPresets.map(p => `
+                <button onclick="triggerPreset(${p.id})" class="px-3.5 py-2 rounded-2xl app-soft text-xs font-semibold flex items-center gap-1.5 hover:opacity-80 active:scale-95 transition">
+                  <span>${p.icon || '⚡'}</span>
+                  <span>${p.label}</span>
+                  <span class="app-muted">${fmt(p.amount)}฿</span>
+                </button>
+              `).join('')}
+            </div>
+
+            <hr class="app-border" />
+
+            <!-- Standard Quick Logger -->
+            <div class="space-y-3">
+              <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                ${['food','drink','transport','shopping','study','income'].map(k => {
+                  const c = CATEGORIES[k];
+                  const active = window.state.home.selectedCat === k;
+                  return `
+                    <button onclick="selectCat('${k}')" class="shrink-0 px-3 py-2 rounded-xl text-xs font-medium flex items-center gap-1.5 transition ${active ? 'app-accent-bg shadow-sm' : 'app-soft'}">
+                      <span>${c.icon}</span><span>${c.label}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              <div class="grid grid-cols-12 gap-2">
+                <input id="q-amt" type="number" min="1" placeholder="จำนวนเงิน (฿)" class="col-span-5 px-3.5 py-2.5 rounded-2xl app-input font-bold text-sm outline-none" />
+                <input id="q-note" type="text" placeholder="หมายเหตุ (ไม่ใส่ก็ได้)" class="col-span-7 px-3.5 py-2.5 rounded-2xl app-input text-sm outline-none" />
+              </div>
+              <button onclick="addQuickTx()" class="w-full py-2.5 rounded-2xl app-accent-bg font-semibold text-sm shadow-sm active:scale-95 transition">
+                + บันทึกรายการ
+              </button>
+            </div>
+          </div>
+
+          <!-- Weekly Expense Chart (7 Days) -->
+          <div class="app-card rounded-3xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-bold text-sm">📊 กราฟรายจ่าย 7 วันล่าสุด</h2>
+                <p class="text-[11px] app-muted">ไม่รวมบิลรายเดือน • วันที่ใช้เยอะสุด: <b class="text-rose-500">${peakDay.label} (${fmt(peakDay.total)} ฿)</b></p>
+              </div>
+            </div>
+
+            <svg viewBox="0 0 350 130" class="w-full h-36 overflow-visible">
+              ${weekData.map((d, i) => {
+                const barW = 28;
+                const gap = (350 - 7 * barW) / 8;
+                const x = gap + i * (barW + gap);
+                const h = Math.max(4, (d.total / maxWeek) * 85);
+                const isPeak = d.total > 0 && d.total === peakDay.total;
+                return `
+                  <g>
+                    <rect x="${x}" y="${102 - h}" width="${barW}" height="${h}" rx="6" fill="${isPeak ? '#f43f5e' : 'var(--accent)'}" opacity="${isPeak ? '1' : '0.82'}" />
+                    <text x="${x + barW/2}" y="${96 - h}" text-anchor="middle" font-size="9" fill="var(--text-muted)" font-weight="600">${d.total > 0 ? fmt(d.total) : ''}</text>
+                    <text x="${x + barW/2}" y="120" text-anchor="middle" font-size="10" fill="var(--text-muted)">${d.label}</text>
+                  </g>
+                `;
+              }).join('')}
+            </svg>
+
+            ${totalGenExp > 0 ? `
+              <div class="space-y-2 pt-1">
+                <div class="w-full h-2.5 rounded-full overflow-hidden flex app-soft">
+                  ${Object.entries(catTotals).map(([k, v]) => `
+                    <div style="width:${(v/totalGenExp)*100}%; background:${CATEGORIES[k]?.color || '#94a3b8'}"></div>
+                  `).join('')}
+                </div>
+                <div class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] app-muted">
+                  ${Object.entries(catTotals).sort((a,b)=>b[1]-a[1]).map(([k, v]) => `
+                    <span class="flex items-center gap-1">
+                      <span class="w-2 h-2 rounded-full" style="background:${CATEGORIES[k]?.color || '#94a3b8'}"></span>
+                      ${CATEGORIES[k]?.label || k} ${Math.round((v/totalGenExp)*100)}%
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Monthly Expenses (ค่าใช้จ่ายรายเดือน) -->
+          <div class="app-card rounded-3xl p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="font-bold text-sm">🏠 ค่าใช้จ่ายรายเดือน</h2>
+                <p class="text-[11px] app-muted">หักจากก้อนเงินทั้งเดือน (ติ๊กจ่ายแล้วไม่ทำให้งบวันนี้ติดลบ)</p>
+              </div>
+              <div class="flex gap-1.5">
+                <button onclick="openDormCalcModal()" class="px-2.5 py-1.5 rounded-xl app-soft text-xs font-medium">💡 น้ำ-ไฟ</button>
+                <button onclick="openAddBillModal()" class="px-2.5 py-1.5 rounded-xl app-accent-soft text-xs font-semibold">+ เพิ่มบิล</button>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              ${window.state.monthlyBills.length === 0 ? `<p class="text-xs app-muted text-center py-3">ยังไม่มีรายการค่าใช้จ่ายรายเดือน</p>` : ''}
+              ${window.state.monthlyBills.map(b => `
+                <div class="p-3.5 rounded-2xl app-soft flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <input type="checkbox" ${b.paid ? 'checked' : ''} onchange="toggleBillPaid(${b.id})" class="w-5 h-5 accent-emerald-600 rounded shrink-0" title="ติ๊กจ่ายแล้ว" />
+                    <div class="min-w-0">
+                      <p class="text-sm font-semibold truncate ${b.paid ? 'line-through opacity-60' : ''}">${b.name}</p>
+                      <div class="flex items-center gap-2 text-[11px] app-muted">
+                        <span>${fmt(b.amount)} ฿</span>
+                        <label class="flex items-center gap-1 cursor-pointer">
+                          <input type="checkbox" ${b.includeInBudget ? 'checked' : ''} onchange="toggleBillBudget(${b.id})" class="accent-indigo-600" />
+                          <span>หักงบรายวัน</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold ${b.paid ? 'bg-emerald-500/15 text-emerald-600' : 'bg-amber-500/15 text-amber-600'}">
+                      ${b.paid ? 'จ่ายแล้ว' : 'รอจ่าย'}
+                    </span>
+                    <button onclick="deleteBill(${b.id})" class="p-1 app-muted hover:text-rose-500 text-xs">✕</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Savings Goals (เก็บเงินเป้าหมาย) -->
+          <div class="app-card rounded-3xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-bold text-sm">🎯 เก็บเงินเป้าหมาย</h2>
+                <p class="text-[11px] app-muted">เปิดพ่วงงบรายวันเพื่อกันเงินเก็บอัตโนมัติทุกวัน</p>
+              </div>
+              <button onclick="openAddGoalModal()" class="px-3 py-1.5 rounded-xl app-accent-soft text-xs font-semibold">+ เพิ่มเป้าหมาย</button>
+            </div>
+
+            <div class="space-y-3">
+              ${window.state.goals.length === 0 ? `<p class="text-xs app-muted text-center py-3">ยังไม่มีเป้าหมายเก็บเงิน</p>` : ''}
+              ${window.state.goals.map(g => {
+                const left = Math.max(0, g.target - g.saved);
+                const days = Math.max(1, daysUntil(g.dueDate));
+                const perDay = Math.ceil(left / days);
+                const pct = g.target > 0 ? Math.min(100, Math.round((g.saved / g.target) * 100)) : 100;
+                return `
+                  <div class="p-3.5 rounded-2xl app-soft space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <p class="font-bold text-sm">${g.name}</p>
+                        <p class="text-[11px] app-muted">เก็บแล้ว ${fmt(g.saved)} / ${fmt(g.target)} ฿ (${pct}%) • อีก ${days} วัน</p>
+                      </div>
+                      <button onclick="deleteGoal(${g.id})" class="app-muted hover:text-rose-500 text-xs p-1">✕</button>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-black/10 overflow-hidden">
+                      <div class="h-full bg-emerald-500 transition-all" style="width:${pct}%"></div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                      <label class="flex items-center gap-1.5 text-[11px] cursor-pointer">
+                        <input type="checkbox" ${g.deductDaily ? 'checked' : ''} onchange="toggleGoalDeduct(${g.id})" class="accent-indigo-600" />
+                        <span>พ่วงหักงบรายวัน (${fmt(perDay)}฿/วัน)</span>
+                      </label>
+                      <div class="flex gap-1">
+                        <button onclick="topupGoal(${g.id}, 50)" class="px-2 py-1 rounded-lg app-card text-[11px] font-semibold">+50</button>
+                        <button onclick="topupGoal(${g.id}, 100)" class="px-2 py-1 rounded-lg app-card text-[11px] font-semibold">+100</button>
+                        <button onclick="topupGoal(${g.id}, 500)" class="px-2 py-1 rounded-lg app-card text-[11px] font-semibold">+500</button>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- History Section (Transactions / Monthly Archive / Principal Logs) -->
+          <div class="app-card rounded-3xl p-5 space-y-4">
+            <div class="flex gap-1.5 p-1 rounded-2xl app-soft text-xs font-medium">
+              <button onclick="setHistoryView('tx')" class="flex-1 py-2 rounded-xl transition ${hView==='tx' ? 'app-card font-semibold shadow-sm' : 'app-muted'}">🧾 รับ-จ่าย</button>
+              <button onclick="setHistoryView('monthly')" class="flex-1 py-2 rounded-xl transition ${hView==='monthly' ? 'app-card font-semibold shadow-sm' : 'app-muted'}">📅 สรุปรายเดือน</button>
+              <button onclick="setHistoryView('principal')" class="flex-1 py-2 rounded-xl transition ${hView==='principal' ? 'app-card font-semibold shadow-sm' : 'app-muted'}">💰 เพิ่มเงินต้น</button>
+            </div>
+
+            ${hView === 'tx' ? `
+              <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 text-xs">
+                ${[
+                  { id: 'all', label: 'ทั้งหมด' },
+                  { id: 'expense', label: 'รายจ่าย' },
+                  { id: 'income', label: 'รายรับ' },
+                  { id: 'food', label: '🍚 อาหาร' },
+                  { id: 'drink', label: '🧋 น้ำ' },
+                  { id: 'transport', label: '🚆 เดินทาง' },
+                  { id: 'bill', label: '🧾 บิล' }
+                ].map(f => `
+                  <button onclick="setTxFilter('${f.id}')" class="shrink-0 px-3 py-1.5 rounded-xl font-medium ${filter===f.id ? 'app-accent-bg' : 'app-soft app-muted'}">${f.label}</button>
+                `).join('')}
+              </div>
+
+              <div class="space-y-2 max-h-80 overflow-y-auto pr-1">
+                ${filteredTx.length === 0 ? `<p class="text-xs app-muted text-center py-6">ไม่มีรายการในหมวดนี้</p>` : ''}
+                ${filteredTx.map(t => {
+                  const c = CATEGORIES[t.cat] || { icon: '📌', label: 'อื่นๆ' };
+                  const isInc = t.type === 'income';
+                  return `
+                    <div class="p-3 rounded-2xl app-soft flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="text-xl shrink-0">${c.icon}</span>
+                        <div class="min-w-0">
+                          <div class="flex items-center gap-1.5">
+                            <p class="text-sm font-medium truncate">${t.note || c.label}</p>
+                            ${t.isBill ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-500/20 app-muted shrink-0">บิลรายเดือน</span>` : ''}
+                          </div>
+                          <p class="text-[11px] app-muted">${t.date === today ? 'วันนี้' : t.date} • ${c.label}</p>
+                        </div>
+                      </div>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <span class="font-bold text-sm ${isInc ? 'text-emerald-500' : 'text-rose-500'}">${isInc ? '+' : '-'}${fmt(t.amount)}฿</span>
+                        <button onclick="openEditTxModal(${t.id})" class="p-1.5 rounded-lg hover:bg-black/10 text-xs" title="แก้ไข">✏️</button>
+                        <button onclick="deleteTx(${t.id})" class="p-1.5 rounded-lg hover:bg-rose-500/20 text-xs" title="ลบ">🗑️</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : hView === 'monthly' ? `
+              <div class="space-y-2.5">
+                ${window.state.monthlyArchive.length === 0 ? `<p class="text-xs app-muted text-center py-6">ยังไม่มีประวัติสรุปรายเดือน</p>` : ''}
+                ${window.state.monthlyArchive.map(a => `
+                  <div class="p-3.5 rounded-2xl app-soft flex items-center justify-between">
+                    <div>
+                      <p class="font-bold text-sm">${a.label}</p>
+                      <p class="text-[11px] app-muted">ปิดรอบวันที่ ${a.closedDate} • ใช้ไป ${fmt(a.totalSpent)} ฿</p>
+                    </div>
+                    <div class="text-right">
+                      <p class="text-[11px] app-muted">คงเหลือ</p>
+                      <p class="font-bold text-sm text-emerald-500">${fmt(a.leftover)} ฿</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="space-y-2">
+                ${window.state.home.principalLogs.length === 0 ? `<p class="text-xs app-muted text-center py-6">ยังไม่มีประวัติการเพิ่มเงินต้น</p>` : ''}
+                ${window.state.home.principalLogs.map(l => `
+                  <div class="p-3 rounded-2xl app-soft flex items-center justify-between">
+                    <div>
+                      <p class="font-medium text-sm">${l.note || 'เพิ่มเงินต้น'}</p>
+                      <p class="text-[11px] app-muted">${l.date}</p>
+                    </div>
+                    <span class="font-bold text-sm text-emerald-500">+${fmt(l.amount)} ฿</span>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    // Home Actions & Modals
+    window.jumpToDeadlines = function() {
+      window.state.activeTab = 'study';
+      window.state.subTabs.study = 'deadlines';
+      window.saveState();
+      window.render();
+    };
+
+    window.selectCat = function(k) { window.state.home.selectedCat = k; window.saveState(); window.render(); };
+    window.setTxFilter = function(f) { window.state.home.txFilter = f; window.render(); };
+    window.setHistoryView = function(v) { window.state.home.historyView = v; window.render(); };
+
+    window.triggerPreset = function(id) {
+      const p = window.state.quickPresets.find(x => x.id === id);
+      if (!p) return;
+      const isInc = CATEGORIES[p.cat]?.type === 'income';
+      window.state.transactions.unshift({
+        id: Date.now(),
+        date: getTodayISO(),
+        type: isInc ? 'income' : 'expense',
+        cat: p.cat,
+        amount: Number(p.amount),
+        note: p.label,
+        isBill: false
+      });
+      window.saveState();
+      window.showToast(`บันทึก ${p.label} ${fmt(p.amount)}฿ แล้ว`, p.icon || '⚡');
+      window.render();
+    };
+
+    window.addQuickTx = function() {
+      const amount = Number(document.getElementById('q-amt')?.value);
+      const note = document.getElementById('q-note')?.value.trim() || '';
+      if (!amount || amount <= 0) return window.showToast('กรุณากรอกจำนวนเงิน', '⚠️');
+      const cat = window.state.home.selectedCat;
+      const isInc = CATEGORIES[cat]?.type === 'income';
+      window.state.transactions.unshift({
+        id: Date.now(),
+        date: getTodayISO(),
+        type: isInc ? 'income' : 'expense',
+        cat,
+        amount,
+        note,
+        isBill: false
+      });
+      window.saveState();
+      window.showToast(isInc ? `บันทึกรายรับ +${fmt(amount)}฿` : `บันทึกรายจ่าย -${fmt(amount)}฿`);
+      window.render();
+    };
+
+    window.deleteTx = function(id) {
+      window.state.transactions = window.state.transactions.filter(t => t.id !== id);
+      window.saveState();
+      window.showToast('ลบรายการแล้ว', '🗑️');
+      window.render();
+    };
+
+    window.openEditTxModal = function(id) {
+      const t = window.state.transactions.find(x => x.id === id);
+      if (!t) return;
+      window.openModal(`
+        <div class="space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="font-bold text-base">✏️ แก้ไขรายการ</h3>
+            <button onclick="closeModal()" class="p-1 app-muted">✕</button>
+          </div>
+          <div class="space-y-3 text-sm">
+            <div>
+              <label class="text-xs app-muted">จำนวนเงิน (บาท)</label>
+              <input id="etx-amt" type="number" value="${t.amount}" class="w-full mt-1 px-3.5 py-2.5 rounded-2xl app-input font-bold outline-none" />
+            </div>
+            <div>
+              <label class="text-xs app-muted">หมวดหมู่</label>
+              <select id="etx-cat" class="w-full mt-1 px-3.5 py-2.5 rounded-2xl app-input outline-none">
+                ${Object.entries(CATEGORIES).map(([k, c]) => `<option value="${k}" ${t.cat===k?'selected':''}>${c.icon} ${c.label}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="text-xs app-muted">หมายเหตุ</label>
+              <input id="etx-note" type="text" value="${t.note || ''}" class="w-full mt-1 px-3.5 py-2.5 rounded-2xl app-input outline-none" />
+            </div>
+            <div>
+              <label class="text-xs app-muted">วันที่</label>
+              <input id="etx-date" type="date" value="${t.date}" class="w-full mt-1 px-3.5 py-2.5 rounded-2xl app-input outline-none" />
+            </div>
+            <button onclick="saveEditTx(${t.id})" class="w-full py-3 rounded-2xl app-accent-bg font-semibold">บันทึกการแก้ไข</button>
+          </div>
+        </div>
+      `);
+    };
+
+    window.saveEditTx = function(id) {
+      const t = window.state.transactions.find(x => x.id === id);
+      if (!t) return;
+      const amt = Number(document.getElementById('etx-amt').value);
+      const cat = document.getElementById('etx-cat').value;
+      if (!amt || amt <= 0) return window.showToast('จำนวนเงินไม่ถูกต้อง', '⚠️');
+      t.amount = amt;
+      t.cat = cat;
+      t.type = CATEGORIES[cat]?.type === 'income' ? 'income' : 'expense';
+      t.note = document.getElementById('etx-note').value.trim();
+      t.date = document.getElementById('etx-date').value || t.date;
+      window.saveState();
+      window.closeModal();
+      window.showToast('แก้ไขรายการเรียบร้อย');
+      window.render();
+    };
+
+    // Locked Principal -> Add Principal Modal
+    window.openAddPrincipalModal = function() {
+      window.openModal(`
+        <div class="space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="font-bold text-base">💰 เพิ่มเงินต้นรอบเดือนนี้</h3>
+            <button onclick="closeModal()" class="p-1 app-muted">✕</button>
+          </div>
+          <p class="text-xs app-muted">ยอดเงินที่เพิ่มจะถูกบวกเข้าเงินต้นปัจจุบัน (${fmt(window.state.home.principal)} ฿) พร้อมเก็บประวัติไว้ดูย้อนหลัง</p>
+          <div class="space-y-3 text-sm">
+            <div>
+              <label class="text-xs app-muted">จำนวนเงินที่เพิ่ม (บาท)</label>
+              <input id="ap-amt" type="number" min="1" placeholder="เช่น 2000" class="w-full mt-1 px-3.5 py-2.5 rounded-2xl app-input font-bold outline-none" />
+            </div>
+            <div>
+              <label class="text-xs app-muted">หมายเหตุ / แหล่งที่มา</label>
+              <input id="ap-note" type="text" placeholder="เช่น ที่บ้านโอนเพิ่ม / เงินพาร์ทไทม์" class="w-full mt-1 px-3.5 py-2.5 rounded-2xl app-input outline-none" />
+            </div>
+            <button onclick="confirmAddPrincipal()" class="w-full py-3 rounded-2xl app-accent-bg font-semibold">+ บวกเข้าเงินต้น</button>
+          </div>
+        </div>
+      `);
+    };
+
+    window.confirmAddPrincipal = function() {
+      const amt = Number(document.getElementById('ap-amt').value);
+      const note = document.getElementById('ap-note').value.trim() || 'เพิ่มเงินต้น';
+      if (!amt || amt <= 0) return window.showToast('กรุณากรอกจำนวนเงิน', '⚠️');
+      window.state.home.principal = Number(window.state.home.principal) + amt;
+      window.state.home.principalLogs.unshift({ id: Date.now(), date: getTodayISO(), amount: amt, note });
+      window.saveState();
+      window.closeModal();
+      window.showToast(`เพิ่มเงินต้น +${fmt(amt)} ฿ แล้ว`, '💰');
+      window.render();
+    };
+
+    // Locked Cycle -> Edit Cycle Modal
+    window.openEditCycleModal = function() {
+      const h = window.state.home;
+      window.openModal(`
+        <div class="space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="font-bold text-base">✏️ แก้ไขรอบเดือน (ตั้งค่าเงินต้น & วัน)</h3>
+            <button onclick="closeModal()" class="p-1 app-muted">✕</button>
+          </div>
+          <div class="space-y-3 text-sm">
+            <div>
+              <label class="text-xs app-muted">ยอดเงินต้นตั้งต้นทั้งรอบ (บาท)</label>
+              <input id="ec-prin" type="number" min="0" value="${h.principal}" class="w-full mt-1 px-3.5 py-2.5 rounded-2xl app-input font-bold outline-none" />
+            </div>
+            <div>
+              <label class="text-xs app-muted">จำนวนวันที่เหลือในรอบนี้ (วัน)</label>
+              <input id="ec-days" type="number" min="1" max="60" value="${h.daysLeft}" class="w-full mt-1 px-3.5 py-2.5 rounded-2xl app-input font-bold outline-none" />
+            </div>
+            <button onclick="confirmEditCycle()" class="w-full py-3 rounded-2xl app-accent-bg font-semibold">บันทึกการตั้งค่ารอบเดือน</button>
+          </div>
+        </div>
+      `);
+    };
+
+    window.confirmEditCycle = function() {
+      const prin = Math.max(0, Number(document.getElementById('ec-prin').value) || 0);
+      const days = Math.max(1, Number(document.getElementById('ec-days').value) || 1);
+      window.state.home.principal = prin;
+      window.state.home.daysLeft = days;
+      window.state.home.cycleEndDate = addDaysISO(days);
+      window.saveState();
+      window.closeModal();
+      window.showToast('อัปเดตรอบเดือนเรียบร้อย', '✏️');
+      window.render();
+    };
+
+    // Save Today's Leftover Modal
+    window.openSaveLeftoverModal = function() {
+      const m = calcBudgetMetrics();
+      const avail = Math.max(0, m.remainingToday);
+      window.openModal(`
+        <div class="space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="font-bold text-base">🐷 เก็บเงินเหลือวันนี้</h3>
+            <button onclick="closeModal()" class="p-1 app-muted">✕</button>
+          </div>
+          <p class="text-xs app-muted">วันนี้คุณมีงบเหลืออยู่ <b class="text-emerald-500">${fmt(avail)} บาท</b> เลือกปลายทางที่จะเก็บเงินก้อนนี้ได้เลย</p>
+          <div class="space-y-3 text-sm">
+            <div>
+              <label class="text-xs app-muted">จำนวนเงินที่จะเก็บ (บาท)</label>
+              <input id="sl-amt" type="number" min="1" value="${avail}" class="w-full mt-1 px-3.5 py-2.5 rounded-2xl app-input font-bold outline-none" />
+            </div>
+            <div>
+              <label class="text-xs app-muted">โอนเข้า</label>
+              <select id="sl-dest" class="w-full mt-1 px-3.5 py-2.5 rounded-2xl app-input outline-none">
+                <option value="emergency">🛟 เงินสำรองฉุกเฉิน</option>
+                ${window.state.goals.map(g => `<option value="goal_${g.id}">🎯 เป้าหมาย: ${g.name}</option>`).join('')}
+              </select>
+            </div>
+            <button onclick="confirmSaveLeftover()" class="w-full py-3 rounded-2xl app-accent-bg font-semibold">ยืนยันเก็บเงินเข้ากระปุก</button>
+          </div>
+        </div>
+      `);
+    };
+
+    window.confirmSaveLeftover = function() {
+      const amt = Number(document.getElementById('sl-amt').value);
+      const dest = document.getElementById('sl-dest').value;
+      if (!amt || amt <= 0) return window.showToast('ไม่มีจำนวนเงินให้เก็บ', '⚠️');
+
+      let note = 'เก็บเงินเหลือวันนี้เข้าเงินฉุกเฉิน';
+      if (dest === 'emergency') {
+        window.state.tools.emergency.saved = Number(window.state.tools.emergency.saved) + amt;
+      } else if (dest.startsWith('goal_')) {
+        const gid = Number(dest.replace('goal_', ''));
+        const g = window.state.goals.find(x => x.id === gid);
+        if (g) {
+          g.saved = Number(g.saved) + amt;
+          note = `เก็บเงินเหลือวันนี้เข้าเป้าหมาย: ${g.name}`;
+        }
+      }
+      window.state.transactions.unshift({
+        id: Date.now(), date: getTodayISO(), type: 'expense', cat: 'saving', amount: amt, note, isBill: false
+      });
+      window.saveState();
+      window.closeModal();
+      window.showToast(`เก็บเงิน ${fmt(amt)}฿ สำเร็จ!`, '🐷');
+      window.render();
+    };
+
+    // Close Month Modal
+    window.openCloseMonthModal = function() {
+      const m = calcBudgetMetrics();
+      const leftover = Math.max(0, m.netPoolNow);
+      window.openModal(`
+        <div class="space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="font-bold text-base">🔄 ปิดรอบเดือน & เริ่มรอบใหม่</h3>
+            <button onclick="closeModal()" class="p-1 app-muted">✕</button>
+          </div>
+          <div class="p-3.5 rounded-2xl app-soft text-xs space-y-1">
+            <p>สรุปรอบนี้: รายรับรวม <b>${fmt(m.principal + m.extraIncome)} ฿</b></p>
+            <p>ใช้ไปรวม (ทั่วไป+บิล): <b>${fmt(m.generalExpense + m.monthlyBillsTotal)} ฿</b></p>
+            <p class="text-emerald-600 font-bold">เงินคงเหลือสุทธิ: ${fmt(leftover)} ฿</p>
+          </div>
+          <div class="space-y-3 text-sm">
+            <div>
+              <label class="text-xs app-muted">ชื่อรอบเดือนที่จะเก็บลงประวัติ</label>
+              <input id="cm-label" type="text" value="รอบเดือน ${getTodayISO().slice(0,7)}" class="w-full mt-1 px-3.5 py-2.5 rounded-2xl app-input outline-none" />
+            </div>
+            <div>
+              <label class="text-xs app-muted">จัดการเงินคงเหลือ (${fmt(leftover)} ฿)</label>
+              <select id="cm-action" class="w-full mt-1 px-3.5 py-2.5 rounded-2xl app-input outline-none">
+                <option value="carry">ทบไปเป็นเงินต้นรอบเดือนใหม่</option>
+                <option value="emergency">โอนเข้าเงินสำรองฉุกเฉินทั้งหมด</option>
+                <option value="reset">รีเซ็ตเป็น 0 (เริ่มใหม่)</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-xs app-muted">เงินต้นใหม่เพิ่มเติม (฿)</label>
+                <input id="cm-newprin" type="number" value="8500" class="w-full mt-1 px-3 py-2 rounded-xl app-input font-bold outline-none" />
+              </div>
+              <div>
+                <label class="text-xs app-muted">จำนวนวันรอบใหม่</label>
+                <input id="cm-days" type="number" value="30" min="1" class="w-full mt-1 px-3 py-2 rounded-xl app-input font-bold outline-none" />
+              </div>
+            </div>
+            <button onclick="confirmCloseMonth(${leftover}, ${m.principal + m.extraIncome}, ${m.generalExpense + m.monthlyBillsTotal})" class="w-full py-3 rounded-2xl app-accent-bg font-semibold">ยืนยันปิดรอบเดือน</button>
+          </div>
+        </div>
+      `);
+    };
+
+    window.confirmCloseMonth = function(leftover, totalBudget, totalSpent) {
+      const label = document.getElementById('cm-label').value.trim() || 'รอบเดือนก่อนหน้า';
+      const action = document.getElementById('cm-action').value;
+      const newPrin = Math.max(0, Number(document.getElementById('cm-newprin').value) || 0);
+      const newDays = Math.max(1, Number(document.getElementById('cm-days').value) || 30);
+
+      window.state.monthlyArchive.unshift({
+        id: Date.now(), label, closedDate: getTodayISO(), totalBudget, totalSpent, leftover
+      });
+
+      let startPrincipal = newPrin;
+      if (action === 'carry') startPrincipal += leftover;
+      else if (action === 'emergency') window.state.tools.emergency.saved = Number(window.state.tools.emergency.saved) + leftover;
+
+      window.state.home.principal = startPrincipal;
+      window.state.home.daysLeft = newDays;
+      window.state.home.principalLogs = [{ id: Date.now(), date: getTodayISO(), amount: startPrincipal, note: 'ตั้งต้นรอบเดือนใหม่' }];
+      window.state.transactions = [];
+      window.state.monthlyBills.forEach(b => b.paid = false);
+
+      window.saveState();
+      window.closeModal();
+      window.showToast('ปิดรอบเดือนและเริ่มรอบใหม่แล้ว!', '🎉');
+      window.render();
+    };
+
+    // Manage Presets Modal
+    window.openManagePresetsModal = function() {
+      window.openModal(`
+        <div class="space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="font-bold text-base">⚡ จัดการปุ่มลัดจดไว</h3>
+            <button onclick="closeModal()" class="p-1 app-muted">✕</button>
+          </div>
+          <div class="space-y-2 max-h-48 overflow-y-auto">
+            ${window.state.quickPresets.map(p => `
+              <div class="p-2.5 rounded-xl app-soft flex items-center justify-between text-sm">
+                <span>${p.icon} ${p.label} (${fmt(p.amount)}฿)</span>
+                <button onclick="deletePreset(${p.id})" class="text-rose-500 text-xs font-semibold px-2 py-1">ลบ</button>
+              </div>
+            `).join('')}
+          </div>
+          <hr class="app-border" />
+          <div class="grid grid-cols-12 gap-2 text-sm">
+            <input id="np-label" type="text" placeholder="ชื่อปุ่ม เช่น กาแฟ" class="col-span-5 px-3 py-2 rounded-xl app-input outline-none" />
+            <input id="np-amt" type="number" placeholder="บาท" class="col-span-3 px-3 py-2 rounded-xl app-input outline-none" />
+            <select id="np-cat" class="col-span-4 px-2 py-2 rounded-xl app-input outline-none">
+              ${['food','drink','transport','shopping','study'].map(k => `<option value="${k}">${CATEGORIES[k].icon} ${CATEGORIES[k].label}</option>`).join('')}
+            </select>
+          </div>
+          <button onclick="addPreset()" class="w-full py-2.5 rounded-2xl app-accent-bg font-semibold text-sm">+ เพิ่มปุ่มลัดใหม่</button>
+        </div>
+      `);
+    };
+
+    window.addPreset = function() {
+      const label = document.getElementById('np-label').value.trim();
+      const amount = Number(document.getElementById('np-amt').value);
+      const cat = document.getElementById('np-cat').value;
+      if (!label || !amount) return window.showToast('กรุณากรอกชื่อและจำนวนเงิน', '⚠️');
+      window.state.quickPresets.push({ id: Date.now(), label, amount, cat, icon: CATEGORIES[cat]?.icon || '⚡' });
+      window.saveState();
+      window.openManagePresetsModal();
+      window.render();
+    };
+
+    window.deletePreset = function(id) {
+      window.state.quickPresets = window.state.quickPresets.filter(p => p.id !== id);
+      window.saveState();
+      window.openManagePresetsModal();
+      window.render();
+    };
+
+    // Monthly Bills Actions
+    window.toggleBillPaid = function(id) {
+      const b = window.state.monthlyBills.find(x => x.id === id);
+      if (!b) return;
+      b.paid = !b.paid;
+      if (b.paid) {
+        // Log transaction tagged isBill: true so it NEVER affects today's general spending!
+        window.state.transactions.unshift({
+          id: Date.now(), date: getTodayISO(), type: 'expense', cat: 'bill', amount: Number(b.amount), note: b.name, isBill: true, billId: b.id
+        });
+        window.showToast(`บันทึกจ่าย "${b.name}" แล้ว (ไม่หักงบวันนี้)`, '🧾');
+      } else {
+        window.state.transactions = window.state.transactions.filter(t => !(t.isBill && t.billId === b.id));
+      }
+      window.saveState();
+      window.render();
+    };
+
+    window.toggleBillBudget = function(id) {
+      const b = window.state.monthlyBills.find(x => x.id === id);
+      if (b) { b.includeInBudget = !b.includeInBudget; window.saveState(); window.render(); }
+    };
+
+    window.deleteBill = function(id) {
+      window.state.monthlyBills = window.state.monthlyBills.filter(b => b.id !== id);
+      window.saveState();
+      window.render();
+    };
+
+    window.openAddBillModal = function() {
+      window.openModal(`
+        <div class="space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="font-bold text-base">🏠 เพิ่มค่าใช้จ่ายรายเดือน</h3>
+            <button onclick="closeModal()" class="p-1 app-muted">✕</button>
+          </div>
+          <div class="space-y-3 text-sm">
+            <input id="ab-name" type="text" placeholder="ชื่อรายการ เช่น ค่าเน็ต / ค่าหอ" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
+            <input id="ab-amt" type="number" placeholder="จำนวนเงิน (บาท)" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-bold outline-none" />
+            <button onclick="confirmAddBill()" class="w-full py-3 rounded-2xl app-accent-bg font-semibold">+ เพิ่มรายการ</button>
+          </div>
+        </div>
+      `);
+    };
+
+    window.confirmAddBill = function() {
+      const name = document.getElementById('ab-name').value.trim();
+      const amount = Number(document.getElementById('ab-amt').value);
+      if (!name || !amount) return window.showToast('กรุณากรอกข้อมูลให้ครบ', '⚠️');
+      window.state.monthlyBills.push({ id: Date.now(), name, amount, includeInBudget: true, paid: false });
+      window.saveState();
+      window.closeModal();
+      window.render();
+    };
+
+    window.openDormCalcModal = function() {
+      const d = window.state.dormCalc;
+      const tot = Number(d.rent) + (Number(d.elecUnits) * Number(d.elecRate)) + (Number(d.waterUnits) * Number(d.waterRate));
+      window.openModal(`
+        <div class="space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="font-bold text-base">💡 เครื่องคิดเลขค่าน้ำ-ไฟหอพัก</h3>
+            <button onclick="closeModal()" class="p-1 app-muted">✕</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 text-sm">
+            <div class="col-span-2"><label class="text-xs app-muted">ค่าห้อง (บาท)</label><input id="dc-rent" type="number" value="${d.rent}" oninput="updDormPreview()" class="w-full mt-1 px-3 py-2 rounded-xl app-input font-bold outline-none"/></div>
+            <div><label class="text-xs app-muted">ไฟ (หน่วย)</label><input id="dc-eu" type="number" value="${d.elecUnits}" oninput="updDormPreview()" class="w-full mt-1 px-3 py-2 rounded-xl app-input outline-none"/></div>
+            <div><label class="text-xs app-muted">บาท/หน่วยไฟ</label><input id="dc-er" type="number" value="${d.elecRate}" oninput="updDormPreview()" class="w-full mt-1 px-3 py-2 rounded-xl app-input outline-none"/></div>
+            <div><label class="text-xs app-muted">น้ำ (หน่วย)</label><input id="dc-wu" type="number" value="${d.waterUnits}" oninput="updDormPreview()" class="w-full mt-1 px-3 py-2 rounded-xl app-input outline-none"/></div>
+            <div><label class="text-xs app-muted">บาท/หน่วยน้ำ</label><input id="dc-wr" type="number" value="${d.waterRate}" oninput="updDormPreview()" class="w-full mt-1 px-3 py-2 rounded-xl app-input outline-none"/></div>
+          </div>
+          <div class="p-3.5 rounded-2xl app-accent-soft flex justify-between items-center">
+            <span class="text-xs font-medium">ยอดรวมบิลหอพัก</span>
+            <span id="dc-total" class="text-xl font-bold">${fmt(tot)} ฿</span>
+          </div>
+          <button onclick="applyDormToBills()" class="w-full py-3 rounded-2xl app-accent-bg font-semibold text-sm">บันทึกเป็นบิลรายเดือน</button>
+        </div>
+      `);
+    };
+
+    window.updDormPreview = function() {
+      const r = Number(document.getElementById('dc-rent')?.value) || 0;
+      const eu = Number(document.getElementById('dc-eu')?.value) || 0;
+      const er = Number(document.getElementById('dc-er')?.value) || 0;
+      const wu = Number(document.getElementById('dc-wu')?.value) || 0;
+      const wr = Number(document.getElementById('dc-wr')?.value) || 0;
+      document.getElementById('dc-total').textContent = fmt(r + eu*er + wu*wr) + ' ฿';
+    };
+
+    window.applyDormToBills = function() {
+      const r = Number(document.getElementById('dc-rent').value) || 0;
+      const eu = Number(document.getElementById('dc-eu').value) || 0;
+      const er = Number(document.getElementById('dc-er').value) || 0;
+      const wu = Number(document.getElementById('dc-wu').value) || 0;
+      const wr = Number(document.getElementById('dc-wr').value) || 0;
+      window.state.dormCalc = { rent: r, elecUnits: eu, elecRate: er, waterUnits: wu, waterRate: wr };
+      const total = r + eu*er + wu*wr;
+      const existing = window.state.monthlyBills.find(b => b.name.includes('ค่าหอ'));
+      if (existing) existing.amount = total;
+      else window.state.monthlyBills.unshift({ id: Date.now(), name: 'ค่าหอพัก + น้ำไฟ', amount: total, includeInBudget: true, paid: false });
+      window.saveState();
+      window.closeModal();
+      window.showToast(`อัปเดตบิลค่าหอ ${fmt(total)}฿ แล้ว`, '💡');
+      window.render();
+    };
+
+    // Goals Actions
+    window.openAddGoalModal = function() {
+      window.openModal(`
+        <div class="space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="font-bold text-base">🎯 เพิ่มเป้าหมายเก็บเงิน</h3>
+            <button onclick="closeModal()" class="p-1 app-muted">✕</button>
+          </div>
+          <div class="space-y-3 text-sm">
+            <input id="ag-name" type="text" placeholder="ชื่อเป้าหมาย เช่น ค่าเทอม / iPad" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
+            <input id="ag-target" type="number" placeholder="ยอดเป้าหมาย (บาท)" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-bold outline-none" />
+            <div>
+              <label class="text-xs app-muted">วันที่ต้องการใช้เงิน</label>
+              <input id="ag-date" type="date" value="${addDaysISO(60)}" class="w-full mt-1 px-3.5 py-2.5 rounded-2xl app-input outline-none" />
+            </div>
+            <button onclick="confirmAddGoal()" class="w-full py-3 rounded-2xl app-accent-bg font-semibold">+ สร้างเป้าหมาย</button>
+          </div>
+        </div>
+      `);
+    };
+
+    window.confirmAddGoal = function() {
+      const name = document.getElementById('ag-name').value.trim();
+      const target = Number(document.getElementById('ag-target').value);
+      const dueDate = document.getElementById('ag-date').value || addDaysISO(30);
+      if (!name || !target) return window.showToast('กรุณากรอกข้อมูลให้ครบ', '⚠️');
+      window.state.goals.push({ id: Date.now(), name, target, saved: 0, dueDate, deductDaily: true });
+      window.saveState();
+      window.closeModal();
+      window.render();
+    };
+
+    window.toggleGoalDeduct = function(id) {
+      const g = window.state.goals.find(x => x.id === id);
+      if (g) { g.deductDaily = !g.deductDaily; window.saveState(); window.render(); }
+    };
+    window.topupGoal = function(id, amt) {
+      const g = window.state.goals.find(x => x.id === id);
+      if (g) { g.saved += amt; window.saveState(); window.showToast(`เติมเป้าหมาย +${amt}฿`, '🎯'); window.render(); }
+    };
+    window.deleteGoal = function(id) {
+      window.state.goals = window.state.goals.filter(g => g.id !== id);
+      window.saveState();
+      window.render();
+    };
+
+    // =========================================================
+    // 6. TAB 2: STUDY (Schedule, Pomodoro, Attendance, GPAX, Deadlines)
+    // =========================================================
+    // Pomodoro Runtime State
+    let pomoMode = 'focus'; // 'focus' | 'short' | 'long'
+    let pomoSeconds = (window.state.study.pomodoro.focusMin || 25) * 60;
+    let pomoRunning = false;
+    let pomoInterval = null;
+
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function renderStudy() {
+      const sub = window.state.subTabs.study || 'schedule';
+      const tabs = [
+        { id: 'schedule',   label: '🗓️ ตารางเรียน' },
+        { id: 'pomodoro',   label: '🍅 Pomodoro' },
+        { id: 'attendance', label: '✅ ขาดเรียน' },
+        { id: 'gpax',       label: '📊 ดรอปดีไหม' },
+        { id: 'deadlines',  label: '⏰ เดดไลน์' }
+      ];
+
+      let body = '';
+      if (sub === 'schedule') body = renderSchedule();
+      else if (sub === 'pomodoro') body = renderPomodoro();
+      else if (sub === 'attendance') body = renderAttendance();
+      else if (sub === 'gpax') body = renderGPAX();
+      else body = renderDeadlines();
+
+      return `
+        <div class="space-y-4 fade-in">
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${tabs.map(t => `
+              <button onclick="setSubTab('study','${t.id}')" class="shrink-0 px-3.5 py-2 rounded-2xl text-xs font-semibold transition ${sub===t.id ? 'app-accent-bg shadow-sm' : 'app-card'}">${t.label}</button>
+            `).join('')}
+          </div>
+          ${body}
+        </div>
+      `;
+    }
+
+    // 2.1 Class Schedule
+    function renderSchedule() {
+      const todayDow = new Date().getDay(); // 0=Sun, 1=Mon..6=Sat
+      const todayIdx = todayDow === 0 ? -1 : todayDow - 1;
+      const list = window.state.study.schedule;
+
+      return `
+        <div class="space-y-4">
+          <div class="app-card rounded-3xl p-5 space-y-3">
+            <div class="flex justify-between items-center">
+              <h2 class="font-bold text-sm">🗓️ ตารางเรียนรายสัปดาห์</h2>
+              <button onclick="openAddClassModal()" class="px-3 py-1.5 rounded-xl app-accent-soft text-xs font-semibold">+ เพิ่มวิชา</button>
+            </div>
+            <div class="space-y-3">
+              ${DAYS_TH.map((dayName, idx) => {
+                const classes = list.filter(c => Number(c.day) === idx).sort((a,b) => a.start.localeCompare(b.start));
+                const isToday = idx === todayIdx;
+                return `
+                  <div class="p-3.5 rounded-2xl ${isToday ? 'ring-2 ring-indigo-500 app-accent-soft' : 'app-soft'} space-y-2">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold">${dayName} ${isToday ? '• วันนี้' : ''}</span>
+                      <span class="text-[11px] app-muted">${classes.length} วิชา</span>
+                    </div>
+                    ${classes.length === 0
+                      ? `<p class="text-[11px] app-muted">ไม่มีเรียน</p>`
+                      : classes.map(c => `
+                        <div class="p-2.5 rounded-xl app-card flex items-center justify-between gap-2">
+                          <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-2.5 h-8 rounded-full shrink-0" style="background:${c.color || '#6366f1'}"></span>
+                            <div class="min-w-0">
+                              <p class="text-sm font-semibold truncate">${c.name}</p>
+                              <p class="text-[11px] app-muted">🕒 ${c.start} - ${c.end} • ห้อง ${c.room || '-'}</p>
+                            </div>
+                          </div>
+                          <button onclick="deleteClass(${c.id})" class="p-1 app-muted hover:text-rose-500 text-xs">✕</button>
+                        </div>
+                      `).join('')
+                    }
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.openAddClassModal = function() {
+      window.openModal(`
+        <div class="space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="font-bold text-base">🗓️ เพิ่มวิชาในตารางเรียน</h3>
+            <button onclick="closeModal()" class="p-1 app-muted">✕</button>
+          </div>
+          <div class="space-y-3 text-sm">
+            <input id="ac-name" type="text" placeholder="ชื่อวิชา" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
+            <div class="grid grid-cols-2 gap-2">
+              <select id="ac-day" class="px-3 py-2.5 rounded-2xl app-input outline-none">
+                ${DAYS_TH.map((d, i) => `<option value="${i}">${d}</option>`).join('')}
+              </select>
+              <input id="ac-room" type="text" placeholder="ห้องเรียน" class="px-3 py-2.5 rounded-2xl app-input outline-none" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="text-xs app-muted">เวลาเริ่ม</label><input id="ac-start" type="time" value="09:00" class="w-full mt-1 px-3 py-2 rounded-xl app-input outline-none" /></div>
+              <div><label class="text-xs app-muted">เวลาจบ</label><input id="ac-end" type="time" value="11:00" class="w-full mt-1 px-3 py-2 rounded-xl app-input outline-none" /></div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs app-muted">สีแท็ก:</span>
+              <select id="ac-color" class="px-3 py-1.5 rounded-xl app-input text-xs outline-none">
+                <option value="#6366f1">คราม</option>
+                <option value="#ec4899">ชมพู</option>
+                <option value="#f97316">ส้ม</option>
+                <option value="#10b981">เขียว</option>
+                <option value="#06b6d4">ฟ้า</option>
+              </select>
+            </div>
+            <button onclick="confirmAddClass()" class="w-full py-3 rounded-2xl app-accent-bg font-semibold">+ เพิ่มลงตารางเรียน</button>
+          </div>
+        </div>
+      `);
+    };
+
+    window.confirmAddClass = function() {
+      const name = document.getElementById('ac-name').value.trim();
+      if (!name) return window.showToast('กรุณาใส่ชื่อวิชา', '⚠️');
+      window.state.study.schedule.push({
+        id: Date.now(),
+        name,
+        day: Number(document.getElementById('ac-day').value),
+        room: document.getElementById('ac-room').value.trim(),
+        start: document.getElementById('ac-start').value,
+        end: document.getElementById('ac-end').value,
+        color: document.getElementById('ac-color').value
+      });
+      window.saveState();
+      window.closeModal();
+      window.render();
+    };
+
+    window.deleteClass = function(id) {
+      window.state.study.schedule = window.state.study.schedule.filter(c => c.id !== id);
+      window.saveState();
+      window.render();
+    };
+
+    // 2.2 Pomodoro Timer
+    function renderPomodoro() {
+      const p = window.state.study.pomodoro;
+      return `
+        <div class="app-card rounded-3xl p-5 space-y-5 text-center">
+          <div class="flex justify-center gap-1.5 p-1 rounded-2xl app-soft text-xs font-semibold">
+            <button onclick="setPomoMode('focus')" class="flex-1 py-2 rounded-xl ${pomoMode==='focus'?'app-accent-bg':'app-muted'}">🎯 Focus (${p.focusMin}น.)</button>
+            <button onclick="setPomoMode('short')" class="flex-1 py-2 rounded-xl ${pomoMode==='short'?'app-accent-bg':'app-muted'}">☕ พักสั้น (${p.shortMin}น.)</button>
+            <button onclick="setPomoMode('long')" class="flex-1 py-2 rounded-xl ${pomoMode==='long'?'app-accent-bg':'app-muted'}">🛋️ พักยาว (${p.longMin}น.)</button>
+          </div>
+
+          <div class="py-4">
+            <p class="text-xs app-muted mb-1">กำลังอ่าน: <b>${p.subject || 'ทั่วไป'}</b></p>
+            <div id="pomo-display" class="text-6xl font-bold tracking-wider font-mono">${formatMMSS(pomoSeconds)}</div>
+            <p class="text-xs app-muted mt-2">ทำสำเร็จแล้ว <b class="text-emerald-500">${p.completed} รอบ</b> 🍅</p>
+          </div>
+
+          <div class="flex justify-center gap-2.5">
+            <button onclick="togglePomo()" class="px-8 py-3 rounded-2xl app-accent-bg font-bold text-sm shadow-md active:scale-95 transition">
+              ${pomoRunning ? '⏸️ หยุดชั่วคราว' : '▶️ เริ่มจับเวลา'}
+            </button>
+            <button onclick="resetPomo()" class="px-5 py-3 rounded-2xl app-soft font-semibold text-sm">🔄 รีเซ็ต</button>
+          </div>
+
+          <hr class="app-border" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-left text-xs">
+            <div>
+              <label class="app-muted">วิชาที่อ่าน</label>
+              <input type="text" value="${p.subject || ''}" oninput="updPomoCfg('subject', this.value)" class="w-full mt-1 px-3 py-2 rounded-xl app-input outline-none" />
+            </div>
+            <div>
+              <label class="app-muted">Focus (นาที)</label>
+              <input type="number" min="1" max="120" value="${p.focusMin}" oninput="updPomoCfg('focusMin', this.value)" class="w-full mt-1 px-3 py-2 rounded-xl app-input font-semibold outline-none" />
+            </div>
+            <div>
+              <label class="app-muted">พักสั้น (นาที)</label>
+              <input type="number" min="1" max="30" value="${p.shortMin}" oninput="updPomoCfg('shortMin', this.value)" class="w-full mt-1 px-3 py-2 rounded-xl app-input font-semibold outline-none" />
+            </div>
+            <div>
+              <label class="app-muted">พักยาว (นาที)</label>
+              <input type="number" min="1" max="60" value="${p.longMin}" oninput="updPomoCfg('longMin', this.value)" class="w-full mt-1 px-3 py-2 rounded-xl app-input font-semibold outline-none" />
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.setPomoMode = function(mode) {
+      pomoMode = mode;
+      pomoRunning = false;
+      clearInterval(pomoInterval);
+      const p = window.state.study.pomodoro;
+      pomoSeconds = (mode === 'focus' ? p.focusMin : mode === 'short' ? p.shortMin : p.longMin) * 60;
+      window.render();
+    };
+
+    window.togglePomo = function() {
+      if (pomoRunning) {
+        pomoRunning = false;
+        clearInterval(pomoInterval);
+        window.render();
+      } else {
+        pomoRunning = true;
+        pomoInterval = setInterval(() => {
+          if (pomoSeconds > 0) {
+            pomoSeconds--;
+            const el = document.getElementById('pomo-display');
+            if (el) el.textContent = formatMMSS(pomoSeconds);
+          } else {
+            clearInterval(pomoInterval);
+            pomoRunning = false;
+            playChime();
+            if (pomoMode === 'focus') {
+              window.state.study.pomodoro.completed++;
+              window.saveState();
+              window.showToast('หมดเวลา Focus แล้ว! พักสักหน่อยนะ 🍅', '🎉');
+            } else {
+              window.showToast('หมดเวลาพักแล้ว ลุยต่อเลย!', '⏰');
+            }
+            window.render();
+          }
+        }, 1000);
+        window.render();
+      }
+    };
+
+    window.resetPomo = function() { window.setPomoMode(pomoMode); };
+    window.updPomoCfg = function(f, v) {
+      window.state.study.pomodoro[f] = f === 'subject' ? v : Math.max(1, Number(v) || 1);
+      window.saveState();
+      if (!pomoRunning && f !== 'subject') window.setPomoMode(pomoMode);
+    };
+
+    // 2.3 Attendance
+    function renderAttendance() {
+      const list = window.state.study.attendance;
+      return `
+        <div class="space-y-4">
+          <div class="app-card rounded-3xl p-5 space-y-3">
+            <h3 class="font-bold text-sm">+ เพิ่มวิชาเช็กขาดเรียน</h3>
+            <div class="grid grid-cols-12 gap-2 text-sm">
+              <input id="att-name" type="text" placeholder="ชื่อวิชา" class="col-span-6 px-3 py-2 rounded-xl app-input outline-none" />
+              <input id="att-tot" type="number" value="30" placeholder="คาบ" class="col-span-3 px-3 py-2 rounded-xl app-input outline-none" />
+              <button onclick="addAtt()" class="col-span-3 py-2 rounded-xl app-accent-bg font-semibold">เพิ่ม</button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${list.map(s => {
+              const maxAllowed = Math.floor(s.total * (1 - (s.minPct || 80) / 100));
+              const used = s.absent + Math.floor(s.late / 3);
+              const left = maxAllowed - used;
+              const pct = maxAllowed > 0 ? Math.min(100, (used / maxAllowed) * 100) : 100;
+              return `
+                <div class="app-card rounded-3xl p-4 space-y-2.5">
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <p class="font-bold text-sm">${s.name}</p>
+                      <p class="text-[11px] app-muted">${s.total} คาบ • ขาดได้สูงสุด ${maxAllowed} ครั้ง (สาย 3 = ขาด 1)</p>
+                    </div>
+                    <button onclick="delAtt(${s.id})" class="app-muted hover:text-rose-500 text-xs">✕</button>
+                  </div>
+                  <div class="flex justify-between items-center text-xs">
+                    <span class="px-2.5 py-0.5 rounded-full font-semibold ${left <= 0 ? 'bg-rose-500/15 text-rose-500' : left <= 2 ? 'bg-amber-500/15 text-amber-600' : 'bg-emerald-500/15 text-emerald-600'}">
+                      ${left > 0 ? `ขาดได้อีก ${left} ครั้ง` : '⚠️ เสี่ยงหมดสิทธิ์สอบ!'}
+                    </span>
+                    <span class="app-muted">ขาด ${s.absent} • สาย ${s.late}</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full app-soft overflow-hidden">
+                    <div class="h-full ${left <= 0 ? 'bg-rose-500' : left <= 2 ? 'bg-amber-500' : 'bg-emerald-500'}" style="width:${pct}%"></div>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 text-xs font-semibold">
+                    <button onclick="modAtt(${s.id},'absent')" class="py-2 rounded-xl bg-rose-500/15 text-rose-500">+ ขาด 1</button>
+                    <button onclick="modAtt(${s.id},'late')" class="py-2 rounded-xl bg-amber-500/15 text-amber-600">+ สาย 1</button>
+                    <button onclick="modAtt(${s.id},'reset')" class="py-2 rounded-xl app-soft app-muted">รีเซ็ต</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    window.addAtt = function() {
+      const name = document.getElementById('att-name').value.trim();
+      const total = Math.max(1, Number(document.getElementById('att-tot').value) || 30);
+      if (!name) return window.showToast('กรุณาใส่ชื่อวิชา', '⚠️');
+      window.state.study.attendance.push({ id: Date.now(), name, total, minPct: 80, absent: 0, late: 0 });
+      window.saveState(); window.render();
+    };
+    window.modAtt = function(id, t) {
+      const s = window.state.study.attendance.find(x => x.id === id);
+      if (!s) return;
+      if (t === 'reset') { s.absent = 0; s.late = 0; } else s[t]++;
+      window.saveState(); window.render();
+    };
+    window.delAtt = function(id) {
+      window.state.study.attendance = window.state.study.attendance.filter(x => x.id !== id);
+      window.saveState(); window.render();
+    };
+
+    // 2.4 GPAX & Drop Simulator
+    function calcGPAX(courses, curGPAX, accCr, ovId = null, ovGrade = null) {
+      let pts = 0, cr = 0;
+      courses.forEach(c => {
+        const g = (c.id === ovId && ovGrade) ? ovGrade : c.grade;
+        const p = GRADE_POINTS[g];
+        if (p !== null && p !== undefined) { pts += p * Number(c.credits); cr += Number(c.credits); }
+      });
+      const termGPA = cr > 0 ? pts / cr : 0;
+      const totCr = Number(accCr) + cr;
+      const newGPAX = totCr > 0 ? ((Number(curGPAX) * Number(accCr)) + pts) / totCr : 0;
+      return { termGPA, newGPAX };
+    }
+
+    function renderGPAX() {
+      const g = window.state.study.gpax;
+      const base = calcGPAX(g.courses, g.currentGPAX, g.accCredits);
+      const target = g.courses.find(c => c.id == g.dropTargetId) || g.courses[0];
+      const ifW = target ? calcGPAX(g.courses, g.currentGPAX, g.accCredits, target.id, 'W') : base;
+      const ifF = target ? calcGPAX(g.courses, g.currentGPAX, g.accCredits, target.id, 'F') : base;
+
+      return `
+        <div class="space-y-4">
+          <div class="app-card rounded-3xl p-5 space-y-3">
+            <div class="grid grid-cols-2 gap-3 text-center">
+              <div class="p-3 rounded-2xl app-soft">
+                <p class="text-[11px] app-muted">GPA เทอมนี้</p>
+                <p class="text-2xl font-bold text-indigo-500">${fmtDec(base.termGPA)}</p>
+              </div>
+              <div class="p-3 rounded-2xl app-soft">
+                <p class="text-[11px] app-muted">GPAX สะสมใหม่</p>
+                <p class="text-2xl font-bold text-emerald-500">${fmtDec(base.newGPAX)}</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div><label class="app-muted">GPAX เดิม</label><input type="number" step="0.01" value="${g.currentGPAX}" oninput="updGPAX('currentGPAX', this.value)" class="w-full mt-1 px-3 py-2 rounded-xl app-input font-semibold outline-none"/></div>
+              <div><label class="app-muted">หน่วยกิตสะสม</label><input type="number" value="${g.accCredits}" oninput="updGPAX('accCredits', this.value)" class="w-full mt-1 px-3 py-2 rounded-xl app-input font-semibold outline-none"/></div>
+            </div>
+          </div>
+
+          ${target ? `
+            <div class="app-card rounded-3xl p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-bold text-sm">🤔 ดรอปดีไหม?</h3>
+                <select onchange="updGPAX('dropTargetId', this.value)" class="px-2.5 py-1.5 rounded-xl app-input text-xs outline-none">
+                  ${g.courses.map(c => `<option value="${c.id}" ${c.id==target.id?'selected':''}>${c.name}</option>`).join('')}
+                </select>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                <div class="p-3 rounded-2xl app-soft"><p class="app-muted">เรียนต่อ (${target.grade})</p><p class="text-lg font-bold mt-1">${fmtDec(base.newGPAX)}</p></div>
+                <div class="p-3 rounded-2xl bg-emerald-500/15"><p class="text-emerald-600 font-semibold">ดรอป (W)</p><p class="text-lg font-bold text-emerald-600 mt-1">${fmtDec(ifW.newGPAX)}</p></div>
+                <div class="p-3 rounded-2xl bg-rose-500/15"><p class="text-rose-500 font-semibold">ถ้าติด F</p><p class="text-lg font-bold text-rose-500 mt-1">${fmtDec(ifF.newGPAX)}</p></div>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="app-card rounded-3xl p-5 space-y-3">
+            <div class="grid grid-cols-12 gap-2 text-sm">
+              <input id="gc-name" type="text" placeholder="ชื่อวิชา" class="col-span-5 px-3 py-2 rounded-xl app-input outline-none" />
+              <input id="gc-cr" type="number" value="3" class="col-span-2 px-2 py-2 rounded-xl app-input outline-none" />
+              <select id="gc-gr" class="col-span-2 px-2 py-2 rounded-xl app-input outline-none">
+                ${Object.keys(GRADE_POINTS).map(k => `<option value="${k}" ${k==='B+'?'selected':''}>${k}</option>`).join('')}
+              </select>
+              <button onclick="addCourse()" class="col-span-3 py-2 rounded-xl app-accent-bg font-semibold">+ เพิ่ม</button>
+            </div>
+            <div class="space-y-2">
+              ${g.courses.map(c => `
+                <div class="p-3 rounded-2xl app-soft flex items-center justify-between text-sm">
+                  <span>${c.name} <span class="text-xs app-muted">(${c.credits} นก.)</span></span>
+                  <div class="flex items-center gap-2">
+                    <select onchange="chgGrade(${c.id}, this.value)" class="px-2 py-1 rounded-lg app-card font-bold text-xs outline-none">
+                      ${Object.keys(GRADE_POINTS).map(k => `<option value="${k}" ${c.grade===k?'selected':''}>${k}</option>`).join('')}
+                    </select>
+                    <button onclick="delCourse(${c.id})" class="app-muted hover:text-rose-500 text-xs">✕</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.updGPAX = function(f, v) { window.state.study.gpax[f] = Number(v) || 0; window.saveState(); window.render(); };
+    window.addCourse = function() {
+      const name = document.getElementById('gc-name').value.trim();
+      const credits = Math.max(1, Number(document.getElementById('gc-cr').value) || 3);
+      const grade = document.getElementById('gc-gr').value;
+      if (!name) return;
+      window.state.study.gpax.courses.push({ id: Date.now(), name, credits, grade });
+      window.saveState(); window.render();
+    };
+    window.chgGrade = function(id, gr) { const c = window.state.study.gpax.courses.find(x=>x.id===id); if(c){c.grade=gr; window.saveState(); window.render();} };
+    window.delCourse = function(id) { window.state.study.gpax.courses = window.state.study.gpax.courses.filter(x=>x.id!==id); window.saveState(); window.render(); };
+
+    // 2.5 Deadlines
+    function renderDeadlines() {
+      const list = [...window.state.study.deadlines].sort((a,b) => daysUntil(a.dueDate) - daysUntil(b.dueDate));
+      return `
+        <div class="space-y-4">
+          <div class="app-card rounded-3xl p-5 space-y-3">
+            <h3 class="font-bold text-sm">+ เพิ่มเดดไลน์สอบ / ส่งงาน</h3>
+            <div class="grid grid-cols-12 gap-2 text-sm">
+              <input id="dl-title" type="text" placeholder="ชื่องาน / วิชาสอบ" class="col-span-6 px-3 py-2 rounded-xl app-input outline-none" />
+              <input id="dl-date" type="date" value="${addDaysISO(5)}" class="col-span-4 px-2 py-2 rounded-xl app-input outline-none text-xs" />
+              <button onclick="addDeadline()" class="col-span-2 py-2 rounded-xl app-accent-bg font-semibold">+</button>
+            </div>
+            <p class="text-[11px] app-muted">* รายการที่เหลือ ≤ 7 วันจะไปแจ้งเตือนที่หน้าหลักอัตโนมัติ</p>
+          </div>
+
+          <div class="space-y-2.5">
+            ${list.map(d => {
+              const days = daysUntil(d.dueDate);
+              return `
+                <div class="app-card rounded-2xl p-4 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <input type="checkbox" ${d.done?'checked':''} onchange="toggleDeadline(${d.id})" class="w-5 h-5 accent-emerald-600 shrink-0" />
+                    <div class="min-w-0">
+                      <p class="text-sm font-semibold truncate ${d.done?'line-through opacity-50':''}">${d.title}</p>
+                      <p class="text-[11px] app-muted">${d.dueDate} • ${days===0 ? 'วันนี้!' : `เหลืออีก ${days} วัน`}</p>
+                    </div>
+                  </div>
+                  <button onclick="delDeadline(${d.id})" class="p-1 app-muted hover:text-rose-500 text-xs">✕</button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    window.addDeadline = function() {
+      const title = document.getElementById('dl-title').value.trim();
+      const dueDate = document.getElementById('dl-date').value || addDaysISO(7);
+      if (!title) return window.showToast('กรุณาใส่ชื่องาน', '⚠️');
+      window.state.study.deadlines.push({ id: Date.now(), title, dueDate, done: false });
+      window.saveState(); window.render();
+    };
+    window.toggleDeadline = function(id) {
+      const d = window.state.study.deadlines.find(x => x.id === id);
+      if (d) { d.done = !d.done; window.saveState(); window.render(); }
+    };
+    window.delDeadline = function(id) {
+      window.state.study.deadlines = window.state.study.deadlines.filter(x => x.id !== id);
+      window.saveState(); window.render();
+    };
+
+    // =========================================================
+    // 7. TAB 3: TOOLS (IOU, Bill Splitter -> IOU, Emergency, DCA)
+    // =========================================================
+    function renderTools() {
+      const sub = window.state.subTabs.tools || 'iou';
+      const tabs = [
+        { id: 'iou',       label: '💸 เพื่อนยืมเงิน (IOU)' },
+        { id: 'splitter',  label: '🍜 หารค่าข้าว' },
+        { id: 'emergency', label: '🛟 เงินฉุกเฉิน' },
+        { id: 'dca',       label: '📈 จำลอง DCA' }
+      ];
+
+      let body = '';
+      if (sub === 'iou') body = renderIOU();
+      else if (sub === 'splitter') body = renderSplitter();
+      else if (sub === 'emergency') body = renderEmergency();
+      else body = renderDCA();
+
+      return `
+        <div class="space-y-4 fade-in">
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${tabs.map(t => `
+              <button onclick="setSubTab('tools','${t.id}')" class="shrink-0 px-3.5 py-2 rounded-2xl text-xs font-semibold transition ${sub===t.id ? 'app-accent-bg shadow-sm' : 'app-card'}">${t.label}</button>
+            `).join('')}
+          </div>
+          ${body}
+        </div>
+      `;
+    }
+
+    // 3.1 IOU Tracker
+    function renderIOU() {
+      const list = window.state.tools.ious;
+      const totalPending = list.filter(i => !i.paid).reduce((s, i) => s + Number(i.amount), 0);
+
+      return `
+        <div class="space-y-4">
+          <div class="app-card rounded-3xl p-5 space-y-3">
+            <div class="flex justify-between items-center">
+              <div>
+                <h2 class="font-bold text-sm">💸 ระบบจดเพื่อนยืมเงิน (IOU)</h2>
+                <p class="text-xs app-muted">ยอดรอเพื่อนคืนทั้งหมด: <b class="text-amber-600">${fmt(totalPending)} ฿</b></p>
+              </div>
+            </div>
+            <div class="grid grid-cols-12 gap-2 text-sm">
+              <input id="iou-name" type="text" placeholder="ชื่อเพื่อน" class="col-span-4 px-3 py-2 rounded-xl app-input outline-none" />
+              <input id="iou-amt" type="number" placeholder="บาท" class="col-span-3 px-3 py-2 rounded-xl app-input font-bold outline-none" />
+              <input id="iou-reason" type="text" placeholder="เหตุผล" class="col-span-5 px-3 py-2 rounded-xl app-input outline-none" />
+            </div>
+            <button onclick="addIOU()" class="w-full py-2.5 rounded-2xl app-accent-bg font-semibold text-sm">+ จดรายการยืมเงิน</button>
+          </div>
+
+          <div class="space-y-2.5">
+            ${list.length === 0 ? `<div class="app-card rounded-3xl p-8 text-center text-xs app-muted">ไม่มีรายการเพื่อนยืมเงิน</div>` : ''}
+            ${list.map(i => `
+              <div class="app-card rounded-2xl p-4 space-y-2.5">
+                <div class="flex justify-between items-start gap-2">
+                  <div>
+                    <p class="font-bold text-sm ${i.paid ? 'line-through opacity-50' : ''}">${i.name} — ${fmt(i.amount)} ฿</p>
+                    <p class="text-[11px] app-muted">${i.reason || 'ยืมเงิน'} • ${i.date}</p>
+                  </div>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold ${i.paid ? 'bg-emerald-500/15 text-emerald-600' : 'bg-amber-500/15 text-amber-600'}">
+                    ${i.paid ? 'คืนแล้ว' : 'ยังไม่คืน'}
+                  </span>
+                </div>
+                <div class="flex flex-wrap gap-1.5 text-xs">
+                  ${!i.paid ? `
+                    <button onclick="copyIOUReminder(${i.id})" class="px-3 py-1.5 rounded-xl app-soft font-medium">📋 คัดลอกข้อความทวง</button>
+                    <button onclick="openMarkIOUPaidModal(${i.id})" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-600 font-semibold">✅ คืนแล้ว</button>
+                  ` : ''}
+                  <button onclick="delIOU(${i.id})" class="px-2.5 py-1.5 rounded-xl app-soft app-muted ml-auto">🗑️</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    window.addIOU = function() {
+      const name = document.getElementById('iou-name').value.trim();
+      const amount = Number(document.getElementById('iou-amt').value);
+      const reason = document.getElementById('iou-reason').value.trim();
+      if (!name || !amount) return window.showToast('กรุณากรอกชื่อและจำนวนเงิน', '⚠️');
+      window.state.tools.ious.unshift({ id: Date.now(), name, amount, reason, date: getTodayISO(), paid: false });
+      window.saveState();
+      window.showToast(`จด ${name} ยืม ${fmt(amount)}฿ แล้ว`, '💸');
+      window.render();
+    };
+
+    window.copyIOUReminder = function(id) {
+      const i = window.state.tools.ious.find(x => x.id === id);
+      if (!i) return;
+      const msg = `เฮ้ ${i.name} ฝากโอนค่า "${i.reason || 'ที่ออกให้ก่อน'}" ยอด ${fmt(i.amount)} บาท หน่อยนะ ขอบคุณค้าบ 🙏`;
+      window.copyText(msg, 'คัดลอกข้อความทวงเงินแล้ว!');
+    };
+
+    window.openMarkIOUPaidModal = function(id) {
+      const i = window.state.tools.ious.find(x => x.id === id);
+      if (!i) return;
+      window.openModal(`
+        <div class="space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="font-bold text-base">✅ เพื่อนคืนเงินแล้ว!</h3>
+            <button onclick="closeModal()" class="p-1 app-muted">✕</button>
+          </div>
+          <p class="text-sm"><b>${i.name}</b> คืนเงิน <b>${fmt(i.amount)} บาท</b> (${i.reason || 'ยืมเงิน'})</p>
+          <div class="space-y-2">
+            <button onclick="confirmIOUPaid(${i.id}, true)" class="w-full py-3 rounded-2xl app-accent-bg font-semibold text-sm">คืนแล้ว + บวกกลับเข้ายอดรายรับอัตโนมัติ</button>
+            <button onclick="confirmIOUPaid(${i.id}, false)" class="w-full py-2.5 rounded-2xl app-soft font-medium text-sm">ติ๊กคืนแล้วเฉยๆ (ไม่บวกรายรับ)</button>
+          </div>
+        </div>
+      `);
+    };
+
+    window.confirmIOUPaid = function(id, addIncome) {
+      const i = window.state.tools.ious.find(x => x.id === id);
+      if (!i) return;
+      i.paid = true;
+      if (addIncome) {
+        window.state.transactions.unshift({
+          id: Date.now(), date: getTodayISO(), type: 'income', cat: 'income', amount: Number(i.amount), note: `${i.name} คืนเงิน (${i.reason || 'IOU'})`, isBill: false
+        });
+      }
+      window.saveState();
+      window.closeModal();
+      window.showToast(addIncome ? 'บันทึกคืนเงิน + บวกรายรับแล้ว!' : 'อัปเดตสถานะคืนเงินแล้ว', '✅');
+      window.render();
+    };
+
+    window.delIOU = function(id) {
+      window.state.tools.ious = window.state.tools.ious.filter(x => x.id !== id);
+      window.saveState(); window.render();
+    };
+
+    // 3.2 Bill Splitter (Equal or Per-Person + Push to IOU!)
+    function renderSplitter() {
+      const sp = window.state.tools.splitter;
+      const mult = (sp.sc ? 1.10 : 1) * (sp.vat ? 1.07 : 1);
+      const count = Math.max(1, sp.people.length);
+
+      let shares = [];
+      let netTotal = 0;
+      if (sp.mode === 'equal') {
+        netTotal = Number(sp.totalAmount) * mult;
+        const per = netTotal / count;
+        shares = sp.people.map(p => ({ ...p, final: per }));
+      } else {
+        shares = sp.people.map(p => {
+          const fin = Number(p.amount) * mult;
+          netTotal += fin;
+          return { ...p, final: fin };
+        });
+      }
+
+      return `
+        <div class="app-card rounded-3xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-bold text-sm">🍜 หารค่าข้าวกับเพื่อน</h2>
+            <div class="flex p-1 rounded-xl app-soft text-[11px] font-semibold">
+              <button onclick="setSplitMode('equal')" class="px-2.5 py-1 rounded-lg ${sp.mode==='equal'?'app-card shadow-sm':'app-muted'}">หารเท่ากัน</button>
+              <button onclick="setSplitMode('custom')" class="px-2.5 py-1 rounded-lg ${sp.mode==='custom'?'app-card shadow-sm':'app-muted'}">แยกยอดคน</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 text-sm">
+            <div class="${sp.mode==='equal'?'':'col-span-2'}">
+              <label class="text-xs app-muted">ชื่อมื้ออาหาร / ร้าน</label>
+              <input type="text" value="${sp.reason}" oninput="updSplitMeta('reason', this.value)" class="w-full mt-1 px-3 py-2 rounded-xl app-input outline-none" />
+            </div>
+            ${sp.mode === 'equal' ? `
+              <div>
+                <label class="text-xs app-muted">ยอดรวมก่อน SC/VAT (฿)</label>
+                <input type="number" value="${sp.totalAmount}" oninput="updSplitMeta('totalAmount', this.value)" class="w-full mt-1 px-3 py-2 rounded-xl app-input font-bold outline-none" />
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="flex gap-4 text-xs">
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" ${sp.sc?'checked':''} onchange="updSplitMeta('sc', this.checked)" class="accent-indigo-600" />
+              <span>+ SC 10%</span>
+            </label>
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" ${sp.vat?'checked':''} onchange="updSplitMeta('vat', this.checked)" class="accent-indigo-600" />
+              <span>+ VAT 7%</span>
+            </label>
+          </div>
+
+          <!-- People List -->
+          <div class="space-y-2">
+            <div class="flex justify-between items-center text-xs app-muted">
+              <span>รายชื่อคนหาร (${sp.people.length} คน)</span>
+              <button onclick="addSplitPerson()" class="text-indigo-500 font-semibold">+ เพิ่มคน</button>
+            </div>
+            ${shares.map(p => `
+              <div class="p-2.5 rounded-xl app-soft flex items-center justify-between gap-2 text-sm">
+                <input type="text" value="${p.name}" oninput="updSplitPerson(${p.id},'name',this.value)" class="w-28 px-2 py-1 rounded-lg app-input text-xs font-medium outline-none" />
+                ${sp.mode === 'custom' ? `
+                  <input type="number" value="${p.amount}" oninput="updSplitPerson(${p.id},'amount',this.value)" class="w-20 px-2 py-1 rounded-lg app-input text-xs font-bold outline-none" />
+                ` : ''}
+                <span class="font-bold text-xs ml-auto">${fmtDec(p.final)} ฿</span>
+                ${sp.people.length > 1 ? `<button onclick="delSplitPerson(${p.id})" class="app-muted hover:text-rose-500 text-xs px-1">✕</button>` : ''}
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="p-3.5 rounded-2xl app-accent-soft flex justify-between items-center">
+            <span class="text-xs font-medium">ยอดสุทธิรวมทั้งหมด</span>
+            <span class="text-xl font-bold">${fmtDec(netTotal)} ฿</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button onclick="copySplitSummary()" class="py-2.5 rounded-2xl app-soft font-semibold text-xs">📋 คัดลอกสรุปส่งแชท</button>
+            <button onclick="pushSplitToIOU()" class="py-2.5 rounded-2xl app-accent-bg font-semibold text-xs shadow-sm">💸 ส่งยอดไปทวงเพื่อน (IOU)</button>
+          </div>
+        </div>
+      `;
+    }
+
+    window.setSplitMode = function(m) { window.state.tools.splitter.mode = m; window.saveState(); window.render(); };
+    window.updSplitMeta = function(f, v) { window.state.tools.splitter[f] = (f === 'totalAmount') ? (Number(v)||0) : v; window.saveState(); window.render(); };
+    window.addSplitPerson = function() {
+      window.state.tools.splitter.people.push({ id: Date.now(), name: `เพื่อน ${window.state.tools.splitter.people.length}`, amount: 150 });
+      window.saveState(); window.render();
+    };
+    window.updSplitPerson = function(id, f, v) {
+      const p = window.state.tools.splitter.people.find(x => x.id === id);
+      if (p) { p[f] = f === 'amount' ? (Number(v)||0) : v; window.saveState(); window.render(); }
+    };
+    window.delSplitPerson = function(id) {
+      window.state.tools.splitter.people = window.state.tools.splitter.people.filter(x => x.id !== id);
+      window.saveState(); window.render();
+    };
+
+    function getSplitShares() {
+      const sp = window.state.tools.splitter;
+      const mult = (sp.sc ? 1.10 : 1) * (sp.vat ? 1.07 : 1);
+      const count = Math.max(1, sp.people.length);
+      if (sp.mode === 'equal') {
+        const per = (Number(sp.totalAmount) * mult) / count;
+        return sp.people.map(p => ({ ...p, final: Math.ceil(per) }));
+      }
+      return sp.people.map(p => ({ ...p, final: Math.ceil(Number(p.amount) * mult) }));
+    }
+
+    window.copySplitSummary = function() {
+      const sp = window.state.tools.splitter;
+      const shares = getSplitShares();
+      const lines = shares.map(p => `• ${p.name}: ${fmt(p.final)} บาท`).join('\n');
+      const total = shares.reduce((s, p) => s + p.final, 0);
+      const text = `🍜 สรุปยอดหาร "${sp.reason}"\n${lines}\nรวมทั้งหมด ${fmt(total)} บาทครับ`;
+      window.copyText(text, 'คัดลอกสรุปหารค่าข้าวแล้ว!');
+    };
+
+    window.pushSplitToIOU = function() {
+      const sp = window.state.tools.splitter;
+      const shares = getSplitShares().filter(p => p.name.trim() !== 'เรา' && p.final > 0);
+      if (shares.length === 0) return window.showToast('ไม่มีรายชื่อเพื่อนให้ส่งเข้า IOU', '⚠️');
+      shares.forEach((p, idx) => {
+        window.state.tools.ious.unshift({
+          id: Date.now() + idx,
+          name: p.name,
+          amount: p.final,
+          reason: sp.reason || 'หารค่าข้าว',
+          date: getTodayISO(),
+          paid: false
+        });
+      });
+      window.state.subTabs.tools = 'iou';
+      window.saveState();
+      window.showToast(`ส่งยอดเพื่อน ${shares.length} คนเข้า IOU แล้ว!`, '💸');
+      window.render();
+    };
+
+    // 3.3 Emergency Fund
+    function renderEmergency() {
+      const em = window.state.tools.emergency;
+      const monthlyNeed = window.state.monthlyBills.reduce((s, b) => s + Number(b.amount), 0) + 4500; // Bills + est. food
+      const targetAmt = monthlyNeed * Number(em.targetMonths || 6);
+      const pct = targetAmt > 0 ? Math.min(100, Math.round((em.saved / targetAmt) * 100)) : 100;
+
+      return `
+        <div class="app-card rounded-3xl p-5 space-y-4">
+          <h2 class="font-bold text-sm">🛟 เงินสำรองฉุกเฉิน</h2>
+          <p class="text-xs app-muted">คำนวณจากค่าใช้จ่ายรายเดือน (${fmt(window.state.monthlyBills.reduce((s,b)=>s+Number(b.amount),0))}฿) + ค่ากินขั้นต่ำ 4,500฿ = <b>${fmt(monthlyNeed)} ฿/เดือน</b></p>
+
+          <div class="flex gap-2 text-xs font-semibold">
+            ${[3, 6, 12].map(m => `
+              <button onclick="updEm('targetMonths', ${m})" class="flex-1 py-2 rounded-xl ${em.targetMonths===m?'app-accent-bg':'app-soft app-muted'}">เป้า ${m} เดือน</button>
+            `).join('')}
+          </div>
+
+          <div class="space-y-1.5 text-sm">
+            <label class="text-xs app-muted">เงินฉุกเฉินที่มีอยู่ตอนนี้ (บาท)</label>
+            <input type="number" value="${em.saved}" oninput="updEm('saved', this.value)" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-bold outline-none" />
+          </div>
+
+          <div class="p-4 rounded-2xl app-soft space-y-2">
+            <div class="flex justify-between text-xs font-semibold">
+              <span>สะสมแล้ว ${fmt(em.saved)} / ${fmt(targetAmt)} ฿</span>
+              <span class="text-indigo-500">${pct}%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-black/10 overflow-hidden">
+              <div class="h-full bg-emerald-500 transition-all" style="width:${pct}%"></div>
+            </div>
+            <p class="text-xs app-muted">อยู่รอดได้โดยไม่มีรายได้: <b class="text-emerald-600">${fmtDec(em.saved / Math.max(1, monthlyNeed), 1)} เดือน</b></p>
+          </div>
+        </div>
+      `;
+    }
+
+    window.updEm = function(f, v) { window.state.tools.emergency[f] = Number(v) || 0; window.saveState(); window.render(); };
+
+    // 3.4 DCA Simulator
+    function renderDCA() {
+      const d = window.state.tools.dca;
+      const r = (Number(d.annualReturn) || 0) / 100 / 12;
+      const yrs = Math.max(1, Math.min(40, Number(d.years) || 10));
+      const mPay = Number(d.monthly) || 0;
+
+      const pts = [];
+      for (let y = 1; y <= yrs; y++) {
+        const n = y * 12;
+        const prin = mPay * n;
+        const tot = r > 0 ? mPay * ((Math.pow(1 + r, n) - 1) / r) : prin;
+        pts.push({ y, prin, prof: tot - prin, tot });
+      }
+      const last = pts[pts.length - 1];
+      const maxV = Math.max(1, last.tot);
+      const step = Math.max(1, Math.ceil(yrs / 6));
+      const chart = pts.filter((_, i) => (i + 1) % step === 0 || i === pts.length - 1);
+
+      return `
+        <div class="app-card rounded-3xl p-5 space-y-4">
+          <h2 class="font-bold text-sm">📈 จำลองลงทุน DCA ดอกเบี้ยทบต้น</h2>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <div><label class="app-muted">ออม/เดือน (฿)</label><input type="number" value="${d.monthly}" oninput="updDCA('monthly', this.value)" class="w-full mt-1 px-2.5 py-2 rounded-xl app-input font-bold outline-none"/></div>
+            <div><label class="app-muted">ผลตอบแทน %/ปี</label><input type="number" step="0.5" value="${d.annualReturn}" oninput="updDCA('annualReturn', this.value)" class="w-full mt-1 px-2.5 py-2 rounded-xl app-input font-bold outline-none"/></div>
+            <div><label class="app-muted">ระยะเวลา (ปี)</label><input type="number" min="1" max="40" value="${d.years}" oninput="updDCA('years', this.value)" class="w-full mt-1 px-2.5 py-2 rounded-xl app-input font-bold outline-none"/></div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="p-2.5 rounded-2xl app-soft"><p class="text-[10px] app-muted">เงินต้นรวม</p><p class="text-sm font-bold">${fmt(last.prin)}฿</p></div>
+            <div class="p-2.5 rounded-2xl bg-emerald-500/15"><p class="text-[10px] text-emerald-600">กำไรทบต้น</p><p class="text-sm font-bold text-emerald-600">+${fmt(last.prof)}฿</p></div>
+            <div class="p-2.5 rounded-2xl app-accent-soft"><p class="text-[10px]">มูลค่ารวม</p><p class="text-sm font-bold">${fmt(last.tot)}฿</p></div>
+          </div>
+
+          <svg viewBox="0 0 360 150" class="w-full h-40 overflow-visible">
+            ${chart.map((p, idx) => {
+              const w = 32;
+              const gap = (360 - chart.length * w) / (chart.length + 1);
+              const x = gap + idx * (w + gap);
+              const totH = Math.max(6, (p.tot / maxV) * 105);
+              const prinH = (p.prin / maxV) * 105;
+              return `
+                <g>
+                  <rect x="${x}" y="${120 - totH}" width="${w}" height="${totH - prinH}" rx="4" fill="#10b981" />
+                  <rect x="${x}" y="${120 - prinH}" width="${w}" height="${prinH}" rx="4" fill="var(--accent)" />
+                  <text x="${x+w/2}" y="${114 - totH}" text-anchor="middle" font-size="9" fill="var(--text-muted)" font-weight="600">${p.tot >= 1e6 ? fmtDec(p.tot/1e6,1)+'M' : fmt(Math.round(p.tot/1000))+'k'}</text>
+                  <text x="${x+w/2}" y="138" text-anchor="middle" font-size="10" fill="var(--text-muted)">ปี ${p.y}</text>
+                </g>
+              `;
+            }).join('')}
+          </svg>
+        </div>
+      `;
+    }
+
+    window.updDCA = function(f, v) { window.state.tools.dca[f] = Number(v) || 0; window.saveState(); window.render(); };
+
+    // =========================================================
+    // 8. SETTINGS MODAL (Export / Import / Demo / Clear)
+    // =========================================================
+    window.openSettingsModal = function() {
+      window.openModal(`
+        <div class="space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="font-bold text-base">⚙️ ตั้งค่า & จัดการข้อมูล</h3>
+            <button onclick="closeModal()" class="p-1 app-muted">✕</button>
+          </div>
+          <p class="text-xs app-muted">ข้อมูลของคุณถูกบันทึกอัตโนมัติ (รองรับทั้งคลาวด์และ LocalStorage บน GitHub Pages) สามารถสำรองเป็นไฟล์ JSON ได้ตลอดเวลา</p>
+
+          <div class="grid grid-cols-2 gap-2.5 text-sm">
+            <button onclick="exportJSON()" class="p-3 rounded-2xl app-soft font-medium flex items-center justify-center gap-1.5">📤 ส่งออก JSON</button>
+            <label class="p-3 rounded-2xl app-soft font-medium flex items-center justify-center gap-1.5 cursor-pointer">
+              📥 นำเข้า JSON
+              <input type="file" accept=".json" class="hidden" onchange="importJSON(event)" />
+            </label>
+          </div>
+
+          <hr class="app-border" />
+
+          <div class="space-y-2 text-sm">
+            <button onclick="showConfirmSettings('demo')" class="w-full py-2.5 rounded-2xl app-accent-soft font-semibold">✨ โหลดข้อมูลตัวอย่าง</button>
+            <button onclick="showConfirmSettings('clear')" class="w-full py-2.5 rounded-2xl bg-rose-500/15 text-rose-500 font-semibold">🗑️ ล้างข้อมูลตัวอย่างเพื่อเริ่มใช้จริง</button>
+          </div>
+
+          <div id="set-confirm" class="hidden p-3.5 rounded-2xl bg-amber-500/15 border border-amber-500/30 space-y-2.5">
+            <p id="set-confirm-txt" class="text-xs font-semibold text-amber-600"></p>
+            <div class="flex gap-2 text-xs">
+              <button onclick="execSettingsConfirm()" class="flex-1 py-2 rounded-xl bg-amber-600 text-white font-bold">ยืนยัน</button>
+              <button onclick="document.getElementById('set-confirm').classList.add('hidden')" class="flex-1 py-2 rounded-xl app-card font-medium">ยกเลิก</button>
+            </div>
+          </div>
+        </div>
+      `);
+    };
+
+    let _pendingSetAction = null;
+    window.showConfirmSettings = function(act) {
+      _pendingSetAction = act;
+      document.getElementById('set-confirm-txt').textContent = act === 'demo'
+        ? 'ยืนยันโหลดข้อมูลตัวอย่าง? (ข้อมูลเดิมจะถูกแทนที่)'
+        : 'ยืนยันล้างข้อมูลทั้งหมดเป็นค่าว่างเพื่อเริ่มใช้จริง?';
+      document.getElementById('set-confirm').classList.remove('hidden');
+    };
+
+    window.execSettingsConfirm = function() {
+      if (_pendingSetAction === 'demo') {
+        window.state = getDemoState();
+        window.showToast('โหลดข้อมูลตัวอย่างแล้ว', '✨');
+      } else if (_pendingSetAction === 'clear') {
+        window.state = getEmptyState();
+        window.showToast('ล้างข้อมูลเรียบร้อย พร้อมเริ่มใช้งานจริง!', '🗑️');
+      }
+      window.saveState();
+      window.closeModal();
+      window.render();
+    };
+
+    window.exportJSON = function() {
+      const blob = new Blob([JSON.stringify(window.state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `rodnae-backup-${getTodayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      window.showToast('ส่งออกไฟล์ JSON แล้ว', '📤');
+    };
+
+    window.importJSON = function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.home) {
+            window.state = mergeState(parsed);
+            window.saveState();
+            window.closeModal();
+            window.render();
+            window.showToast('นำเข้าข้อมูลสำเร็จ!', '📥');
+          } else {
+            window.showToast('ไฟล์ JSON ไม่ถูกต้อง', '⚠️');
+          }
+        } catch (err) {
+          window.showToast('ไม่สามารถอ่านไฟล์ได้', '⚠️');
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    // =========================================================
+    // 9. MAIN RENDER & BOOTSTRAP
+    // =========================================================
+    window.render = function() {
+      applyTheme();
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === window.state.activeTab;
+        btn.className = `nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-xs transition-all ${
+          active ? 'app-accent-soft font-bold' : 'app-muted font-medium'
+        }`;
+      });
+
+      const main = document.getElementById('main-content');
+      if (window.state.activeTab === 'home') main.innerHTML = renderHome();
+      else if (window.state.activeTab === 'study') main.innerHTML = renderStudy();
+      else main.innerHTML = renderTools();
+    };
+
+    window.render();
+    initStorage();
+  </script>
+</body>
+</html>
