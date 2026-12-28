@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>รอดแน่! (RodNae) — เด็กมหาลัยจัดเต็ม</title>
+  <title>รอดแน่! (RodNae)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f1f5f9;
@@ -19,22 +19,22 @@
       --input-bg: #f1f5f9;
       --accent: #4f46e5;
       --accent-soft: rgba(79, 70, 229, 0.12);
-      --hero-bg: linear-gradient(135deg, #312e81 0%, #4338ca 55%, #6366f1 100%);
-      --nav-bg: rgba(255, 255, 255, 0.94);
+      --hero-bg: linear-gradient(145deg, #2e2a72 0%, #3f37b8 55%, #5b54e8 100%);
+      --nav-bg: rgba(255, 255, 255, 0.92);
     }
 
     body[data-theme="dark"] {
       --bg: #0b1120;
       --card: #111827;
-      --card-2: #1e293b;
+      --card-2: #1a2335;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: #1f2937;
-      --input-bg: #1e293b;
+      --border: #1e293b;
+      --input-bg: #1a2335;
       --accent: #6366f1;
-      --accent-soft: rgba(99, 102, 241, 0.2);
-      --hero-bg: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #4338ca 100%);
-      --nav-bg: rgba(17, 24, 39, 0.94);
+      --accent-soft: rgba(99, 102, 241, 0.18);
+      --hero-bg: linear-gradient(145deg, #1b1846 0%, #2c2776 55%, #4138b8 100%);
+      --nav-bg: rgba(17, 24, 39, 0.92);
     }
 
     body[data-theme="vibrant"] {
@@ -47,8 +47,8 @@
       --input-bg: #fff7ed;
       --accent: #ea580c;
       --accent-soft: rgba(234, 88, 12, 0.14);
-      --hero-bg: linear-gradient(135deg, #c2410c 0%, #ea580c 52%, #f59e0b 100%);
-      --nav-bg: rgba(255, 255, 255, 0.95);
+      --hero-bg: linear-gradient(145deg, #b83b0a 0%, #e1520c 55%, #f59e0b 100%);
+      --nav-bg: rgba(255, 255, 255, 0.94);
     }
 
     * {
@@ -61,8 +61,12 @@
       background: var(--bg);
       color: var(--text);
       margin: 0;
-      padding-bottom: 92px;
-      transition: background 0.25s ease, color 0.25s ease;
+      padding-bottom: 88px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
     }
 
     .app-card {
@@ -104,16 +108,15 @@
       color: #ffffff;
     }
 
-    /* High-contrast glass buttons on hero card across all themes */
     .hero-btn {
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.38);
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       color: #ffffff !important;
       backdrop-filter: blur(8px);
       transition: transform 0.12s ease, background 0.15s ease;
     }
     .hero-btn:hover {
-      background: rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.24);
     }
     .hero-btn:active {
       transform: scale(0.97);
@@ -122,8 +125,8 @@
     .hero-btn-solid {
       background: #ffffff;
       color: #1e1b4b !important;
-      font-weight: 700;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      font-weight: 600;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
     }
     body[data-theme="vibrant"] .hero-btn-solid {
       color: #9a3412 !important;
@@ -132,7 +135,7 @@
     .bottom-nav {
       background: var(--nav-bg);
       border-top: 1px solid var(--border);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
     }
 
     .no-scrollbar::-webkit-scrollbar {
@@ -144,11 +147,11 @@
     }
 
     @keyframes popIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .animate-pop {
-      animation: popIn 0.2s ease-out;
+      animation: popIn 0.18s ease-out;
     }
   </style>
 </head>
@@ -158,43 +161,45 @@
   <header class="sticky top-0 z-30 backdrop-blur-md border-b" style="background: var(--nav-bg); border-color: var(--border);">
     <div class="max-w-lg mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-2xl app-accent-bg flex items-center justify-center text-lg font-extrabold shadow-sm shrink-0">ร</div>
+        <div class="w-8 h-8 rounded-xl app-accent-bg flex items-center justify-center text-sm font-bold shrink-0">ร</div>
         <div class="min-w-0">
-          <div class="flex items-center gap-1.5">
-            <h1 class="font-bold text-base leading-tight truncate">รอดแน่!</h1>
-            <span id="sync-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 font-semibold shrink-0">● บันทึกแล้ว</span>
+          <div class="flex items-center gap-2">
+            <h1 class="font-bold text-sm leading-tight truncate">รอดแน่!</h1>
+            <span id="sync-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 font-medium shrink-0">● บันทึกแล้ว</span>
           </div>
           <p class="text-[11px] app-muted truncate" id="header-date-text">โหมดเด็กมหาลัย</p>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="cycleTheme()" title="สลับธีม" class="px-2.5 py-2 rounded-xl app-card-2 text-xs font-semibold flex items-center gap-1 active:scale-95 transition">
+        <button onclick="cycleTheme()" title="สลับธีม" class="px-2.5 py-1.5 rounded-xl app-card-2 text-xs font-medium flex items-center gap-1.5 active:scale-95 transition">
           <span id="theme-icon">🌙</span>
           <span class="hidden sm:inline" id="theme-label">มืด</span>
         </button>
-        <button onclick="openSettingsModal()" title="ตั้งค่าและสำรองข้อมูล" class="p-2 rounded-xl app-card-2 text-sm active:scale-95 transition">⚙️</button>
+        <button onclick="openSettingsModal()" title="ตั้งค่า" class="p-2 rounded-xl app-card-2 active:scale-95 transition" aria-label="ตั้งค่า">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main id="app-root" class="max-w-lg mx-auto px-3.5 pt-3.5 pb-6 space-y-4"></main>
+  <main id="app-root" class="max-w-lg mx-auto px-4 pt-4 pb-6 space-y-4"></main>
 
-  <!-- Bottom Navigation (3 Tabs, One-Hand Friendly) -->
+  <!-- Bottom Navigation (Clean Minimal SVG Icons) -->
   <nav class="bottom-nav fixed bottom-0 left-0 right-0 z-30">
-    <div class="max-w-lg mx-auto px-3 py-2 grid grid-cols-3 gap-2">
-      <button onclick="setTab('home')" id="nav-home" class="py-2 rounded-2xl flex flex-col items-center justify-center gap-0.5 transition">
-        <span class="text-xl leading-none">🏠</span>
-        <span class="text-[11px] font-semibold">หน้าหลัก</span>
+    <div class="max-w-lg mx-auto px-4 py-2 grid grid-cols-3 gap-2">
+      <button onclick="setTab('home')" id="nav-home" class="py-2 rounded-2xl flex flex-col items-center justify-center gap-1 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5"/></svg>
+        <span class="text-[11px] font-medium">หน้าหลัก</span>
       </button>
-      <button onclick="setTab('study')" id="nav-study" class="py-2 rounded-2xl flex flex-col items-center justify-center gap-0.5 transition">
-        <span class="text-xl leading-none">🎓</span>
-        <span class="text-[11px] font-semibold">เรื่องเรียน</span>
+      <button onclick="setTab('study')" id="nav-study" class="py-2 rounded-2xl flex flex-col items-center justify-center gap-1 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 12v5c0 1.657 2.686 3 6 3s6-1.343 6-3v-5"/></svg>
+        <span class="text-[11px] font-medium">เรื่องเรียน</span>
       </button>
-      <button onclick="setTab('tools')" id="nav-tools" class="py-2 rounded-2xl flex flex-col items-center justify-center gap-0.5 transition">
-        <span class="text-xl leading-none">🧰</span>
-        <span class="text-[11px] font-semibold">เครื่องมือ</span>
+      <button onclick="setTab('tools')" id="nav-tools" class="py-2 rounded-2xl flex flex-col items-center justify-center gap-1 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+        <span class="text-[11px] font-medium">เครื่องมือ</span>
       </button>
     </div>
   </nav>
@@ -206,8 +211,8 @@
 
   <!-- Toast Container -->
   <div id="toast-box" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-200 opacity-0 -translate-y-2">
-    <div class="px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-semibold shadow-xl border border-white/15 flex items-center gap-2 whitespace-nowrap">
-      <span id="toast-icon">✅</span>
+    <div class="px-4 py-2 rounded-2xl bg-slate-900 text-white text-xs font-medium shadow-xl border border-white/15 flex items-center gap-2 whitespace-nowrap">
+      <span id="toast-icon">✓</span>
       <span id="toast-msg">บันทึกเรียบร้อย</span>
     </div>
   </div>
@@ -226,7 +231,7 @@
       study:     { label: 'เรื่องเรียน', icon: '📚', color: '#06b6d4', type: 'expense' },
       bill:      { label: 'บิลรายเดือน', icon: '🧾', color: '#64748b', type: 'expense' },
       saving:    { label: 'เก็บออม',    icon: '🐷', color: '#14b8a6', type: 'expense' },
-      iou:       { label: 'เพื่อนยืม/ออกให้ก่อน', icon: '💸', color: '#f43f5e', type: 'expense' },
+      iou:       { label: 'เพื่อนยืม',  icon: '💸', color: '#f43f5e', type: 'expense' },
       income:    { label: 'รายรับเสริม', icon: '💵', color: '#10b981', type: 'income'  }
     };
 
@@ -235,19 +240,13 @@
 
     function getTodayISO() {
       const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
     function addDaysISO(offset) {
       const d = new Date();
       d.setDate(d.getDate() + offset);
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
     function daysUntil(isoDate) {
@@ -285,9 +284,9 @@
       ta.select();
       try {
         document.execCommand('copy');
-        window.showToast('คัดลอกข้อความแล้ว!', '📋');
+        window.showToast('คัดลอกแล้ว');
       } catch (e) {
-        window.showToast('คัดลอกไม่สำเร็จ', '⚠️');
+        window.showToast('คัดลอกไม่สำเร็จ', '!');
       }
       document.body.removeChild(ta);
     }
@@ -316,7 +315,7 @@
         },
         quickPresets: [
           { id: 1, label: 'ข้าว', icon: '🍚', cat: 'food', amount: 60 },
-          { id: 2, label: 'ชานม/กาแฟ', icon: '🧋', cat: 'drink', amount: 45 },
+          { id: 2, label: 'กาแฟ', icon: '🧋', cat: 'drink', amount: 45 },
           { id: 3, label: 'ค่ารถ', icon: '🚆', cat: 'transport', amount: 25 },
           { id: 4, label: 'เซเว่น', icon: '🛍️', cat: 'shopping', amount: 50 }
         ],
@@ -327,7 +326,7 @@
         ],
         goals: [
           { id: 1, name: 'ค่าหนังสือ/ชีทเรียน', target: 1500, saved: 600, dueDate: addDaysISO(20), deductDaily: true },
-          { id: 2, name: 'ทริปปิดเทอมกับเพื่อน', target: 3000, saved: 1200, dueDate: addDaysISO(45), deductDaily: false }
+          { id: 2, name: 'ทริปปิดเทอม', target: 3000, saved: 1200, dueDate: addDaysISO(45), deductDaily: false }
         ],
         transactions: [
           { id: 101, date: today, type: 'expense', cat: 'food', amount: 60, note: 'ข้าวกะเพราไข่ดาว', isBill: false, isIOU: false, isPrincipalAlloc: false },
@@ -367,9 +366,9 @@
           emergencyMonths: 3,
           pots: [
             { id: 'emergency', name: 'เงินสำรองฉุกเฉิน', icon: '🛡️', balance: 4500, color: '#10b981', target: 20000, isCore: true },
-            { id: 'invest', name: 'เงินลงทุน / DCA', icon: '📈', balance: 2500, color: '#6366f1', target: 15000, isCore: true },
-            { id: 'cold', name: 'เงินเย็น (ห้ามแตะ)', icon: '🧊', balance: 3000, color: '#06b6d4', target: 10000, isCore: true },
-            { id: 'wish', name: 'ซื้อของ / รางวัลตัวเอง', icon: '🛍️', balance: 1200, color: '#f59e0b', target: 5000, isCore: true }
+            { id: 'invest', name: 'เงินลงทุน', icon: '📈', balance: 2500, color: '#6366f1', target: 15000, isCore: true },
+            { id: 'cold', name: 'เงินเย็น', icon: '🧊', balance: 3000, color: '#06b6d4', target: 10000, isCore: true },
+            { id: 'wish', name: 'ซื้อของ', icon: '🛍️', balance: 1200, color: '#f59e0b', target: 5000, isCore: true }
           ],
           dca: { monthly: 1000, rate: 7, years: 5 },
           ious: [
@@ -407,7 +406,7 @@
         },
         quickPresets: [
           { id: 1, label: 'ข้าว', icon: '🍚', cat: 'food', amount: 60 },
-          { id: 2, label: 'น้ำ/กาแฟ', icon: '🧋', cat: 'drink', amount: 45 },
+          { id: 2, label: 'กาแฟ', icon: '🧋', cat: 'drink', amount: 45 },
           { id: 3, label: 'ค่ารถ', icon: '🚆', cat: 'transport', amount: 25 }
         ],
         monthlyBills: [],
@@ -425,9 +424,9 @@
           emergencyMonths: 3,
           pots: [
             { id: 'emergency', name: 'เงินสำรองฉุกเฉิน', icon: '🛡️', balance: 0, color: '#10b981', target: 15000, isCore: true },
-            { id: 'invest', name: 'เงินลงทุน / DCA', icon: '📈', balance: 0, color: '#6366f1', target: 10000, isCore: true },
-            { id: 'cold', name: 'เงินเย็น (ห้ามแตะ)', icon: '🧊', balance: 0, color: '#06b6d4', target: 10000, isCore: true },
-            { id: 'wish', name: 'ซื้อของ / รางวัลตัวเอง', icon: '🛍️', balance: 0, color: '#f59e0b', target: 5000, isCore: true }
+            { id: 'invest', name: 'เงินลงทุน', icon: '📈', balance: 0, color: '#6366f1', target: 10000, isCore: true },
+            { id: 'cold', name: 'เงินเย็น', icon: '🧊', balance: 0, color: '#06b6d4', target: 10000, isCore: true },
+            { id: 'wish', name: 'ซื้อของ', icon: '🛍️', balance: 0, color: '#f59e0b', target: 5000, isCore: true }
           ],
           dca: { monthly: 1000, rate: 7, years: 5 },
           ious: [],
@@ -459,7 +458,7 @@
           ...(saved.tools || {}),
           dca: { ...def.tools.dca, ...(saved.tools?.dca || {}) },
           splitter: { ...def.tools.splitter, ...(saved.tools?.splitter || {}) },
-          pots: Array.isArray(saved.tools?.pots) && saved.tools.pots.length > 0 ? saved.tools.pots : def.tools.pots
+          pots: Array.isArray(saved.tools?.pots) ? saved.tools.pots : def.tools.pots
         }
       };
     }
@@ -472,9 +471,7 @@
     function initStorage() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          window.state = mergeState(JSON.parse(raw));
-        }
+        if (raw) window.state = mergeState(JSON.parse(raw));
       } catch (e) {
         console.error('Load storage failed:', e);
       }
@@ -489,7 +486,7 @@
         const badge = document.getElementById('sync-badge');
         if (badge) {
           badge.textContent = '● บันทึกแล้ว';
-          badge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 font-semibold shrink-0';
+          badge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 font-medium shrink-0';
         }
       } catch (e) {
         console.error('Save storage failed:', e);
@@ -500,8 +497,8 @@
       const t = window.state.theme || 'dark';
       document.body.setAttribute('data-theme', t);
       const map = {
-        light: { icon: '☀️', label: 'สว่าง' },
-        dark:  { icon: '🌙', label: 'มืด' },
+        light:   { icon: '☀️', label: 'สว่าง' },
+        dark:    { icon: '🌙', label: 'มืด' },
         vibrant: { icon: '🌈', label: 'สดใส' }
       };
       const info = map[t] || map.dark;
@@ -517,11 +514,11 @@
       window.state.theme = next;
       applyTheme();
       window.saveState();
-      window.showToast(`เปลี่ยนเป็นธีม${next === 'dark' ? 'มืด' : next === 'light' ? 'สว่าง' : 'สดใส'}แล้ว`, '🎨');
+      window.showToast(`ธีม${next === 'dark' ? 'มืด' : next === 'light' ? 'สว่าง' : 'สดใส'}`);
     };
 
     let toastTimer = null;
-    window.showToast = function(msg, icon = '✅') {
+    window.showToast = function(msg, icon = '✓') {
       const box = document.getElementById('toast-box');
       document.getElementById('toast-icon').textContent = icon;
       document.getElementById('toast-msg').textContent = msg;
@@ -531,7 +528,7 @@
       toastTimer = setTimeout(() => {
         box.classList.add('opacity-0', '-translate-y-2');
         box.classList.remove('opacity-100', 'translate-y-0');
-      }, 2400);
+      }, 2200);
     };
 
     window.openModal = function(html) {
@@ -594,27 +591,22 @@
         .filter(t => t.type === 'income')
         .reduce((s, t) => s + Number(t.amount), 0);
 
-      // General expenses EXCLUDING monthly bills (isBill), principal savings allocations (isPrincipalAlloc), and friend loans (isIOU)
       const generalExpense = window.state.transactions
         .filter(t => t.type === 'expense' && !t.isBill && !t.isPrincipalAlloc && !t.isIOU)
         .reduce((s, t) => s + Number(t.amount), 0);
 
-      // Principal savings allocations (deducts from total pool, not today's food budget)
       const principalAllocTotal = window.state.transactions
         .filter(t => t.type === 'expense' && t.isPrincipalAlloc)
         .reduce((s, t) => s + Number(t.amount), 0);
 
-      // Money lent to friends (deducts from total pool & recalculates daily average without breaking today's food budget)
       const iouLentTotal = window.state.transactions
         .filter(t => t.type === 'expense' && t.isIOU)
         .reduce((s, t) => s + Number(t.amount), 0);
 
-      // Monthly bills total (all bills with includeInBudget=true, paid or unpaid)
       const monthlyBillsTotal = window.state.monthlyBills
         .filter(b => b.includeInBudget)
         .reduce((s, b) => s + Number(b.amount), 0);
 
-      // Daily savings goals deduction
       const dailyGoalDeduction = window.state.goals
         .filter(g => g.deductDaily)
         .reduce((s, g) => {
@@ -623,10 +615,14 @@
           return s + Math.ceil(left / d);
         }, 0);
 
-      // Today's general expenses list & total
       const todayExpenses = window.state.transactions
         .filter(t => t.date === today && t.type === 'expense' && !t.isBill && !t.isPrincipalAlloc && !t.isIOU);
       const todayGeneralSpent = todayExpenses.reduce((s, t) => s + Number(t.amount), 0);
+
+      const todayTxs = window.state.transactions.filter(t => t.date === today);
+      const todayIncomeTotal = todayTxs
+        .filter(t => t.type === 'income')
+        .reduce((s, t) => s + Number(t.amount), 0);
 
       const pastGeneralSpent = generalExpense - todayGeneralSpent;
       const netPoolStartOfToday = Number(h.principal) + extraIncome - pastGeneralSpent - monthlyBillsTotal - principalAllocTotal - iouLentTotal;
@@ -644,6 +640,8 @@
         dailyGoalDeduction,
         daysLeft,
         todayExpenses,
+        todayTxs,
+        todayIncomeTotal,
         todayGeneralSpent,
         dailyAllowance,
         remainingToday,
@@ -656,15 +654,15 @@
     // =========================================================
     window.render = function() {
       const headerDate = document.getElementById('header-date-text');
-      if (headerDate) headerDate.textContent = `วันนี้ ${fmtDateTH(getTodayISO())} • โหมดเด็กมหาลัย`;
+      if (headerDate) headerDate.textContent = fmtDateTH(getTodayISO());
 
       ['home', 'study', 'tools'].forEach(t => {
         const el = document.getElementById('nav-' + t);
         if (!el) return;
         if (window.state.activeTab === t) {
-          el.className = 'py-2 rounded-2xl flex flex-col items-center justify-center gap-0.5 transition app-accent-bg shadow-sm';
+          el.className = 'py-2 rounded-2xl flex flex-col items-center justify-center gap-1 transition app-accent-text bg-indigo-500/10';
         } else {
-          el.className = 'py-2 rounded-2xl flex flex-col items-center justify-center gap-0.5 transition app-muted hover:opacity-80';
+          el.className = 'py-2 rounded-2xl flex flex-col items-center justify-center gap-1 transition app-muted hover:opacity-80';
         }
       });
 
@@ -681,20 +679,17 @@
       const m = calcBudgetMetrics();
       const h = window.state.home;
 
-      // Mascot mood
-      let mascot = '😎', statusTxt = 'รอดชิลล์ๆ', statusBadge = 'bg-emerald-400/25 text-emerald-100';
+      let statusTxt = 'ปกติ', statusDot = 'bg-emerald-300';
       if (m.dailyAllowance < 80 || m.remainingToday < 0) {
-        mascot = '🥵'; statusTxt = 'ต้องประหยัดด่วน!'; statusBadge = 'bg-rose-500/35 text-rose-100';
+        statusTxt = 'ประหยัดด่วน'; statusDot = 'bg-rose-400';
       } else if (m.dailyAllowance < 160) {
-        mascot = '🙂'; statusTxt = 'คุมงบได้ดี'; statusBadge = 'bg-amber-400/30 text-amber-100';
+        statusTxt = 'คุมงบ'; statusDot = 'bg-amber-300';
       }
 
-      // Upcoming deadlines <= 7 days
       const urgentDeadlines = (window.state.study.deadlines || [])
         .filter(d => !d.done && daysUntil(d.dueDate) >= 0 && daysUntil(d.dueDate) <= 7)
         .sort((a, b) => daysUntil(a.dueDate) - daysUntil(b.dueDate));
 
-      // Weekly 7-day chart data
       const shortDays = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
       const weekData = [];
       for (let i = 6; i >= 0; i--) {
@@ -706,16 +701,13 @@
         weekData.push({ iso, label: i === 0 ? 'วันนี้' : shortDays[dt.getDay()], total });
       }
       const maxWeek = Math.max(100, ...weekData.map(w => w.total));
-      const peakDay = weekData.reduce((best, cur) => cur.total > best.total ? cur : best, weekData[0]);
 
-      // Category breakdown
       const genExpList = window.state.transactions.filter(t => t.type === 'expense' && !t.isBill && !t.isPrincipalAlloc && !t.isIOU);
       const totalGenExp = genExpList.reduce((s, t) => s + Number(t.amount), 0);
       const catTotals = {};
       genExpList.forEach(t => { catTotals[t.cat] = (catTotals[t.cat] || 0) + Number(t.amount); });
       const topCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]).slice(0, 4);
 
-      // Filtered transactions
       const filteredTx = window.state.transactions.filter(t => {
         if (h.txFilter === 'all') return true;
         if (h.txFilter === 'expense') return t.type === 'expense';
@@ -725,136 +717,116 @@
 
       const totalBills = window.state.monthlyBills.reduce((s, b) => s + Number(b.amount), 0);
       const paidBills = window.state.monthlyBills.filter(b => b.paid).reduce((s, b) => s + Number(b.amount), 0);
+      const todayPctLeft = m.dailyAllowance > 0 ? Math.max(0, Math.min(100, Math.round((m.remainingToday / m.dailyAllowance) * 100))) : 0;
 
       return `
         <div class="space-y-4">
           ${urgentDeadlines.length > 0 ? `
-            <button onclick="window.state.subTabs.study='deadlines'; setTab('study')" class="w-full p-3 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-between gap-2 text-left active:scale-[0.99] transition">
+            <button onclick="window.state.subTabs.study='deadlines'; setTab('study')" class="w-full px-3.5 py-2.5 rounded-2xl app-card flex items-center justify-between gap-2 text-left active:scale-[0.99] transition">
               <div class="flex items-center gap-2.5 min-w-0">
-                <span class="text-xl shrink-0">⏰</span>
-                <div class="min-w-0">
-                  <p class="text-xs font-bold text-amber-500">เดดไลน์ใกล้ถึง (${urgentDeadlines.length} รายการ)</p>
-                  <p class="text-xs truncate">${escapeHtml(urgentDeadlines[0].title)} • อีก ${daysUntil(urgentDeadlines[0].dueDate)} วัน</p>
-                </div>
+                <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+                <p class="text-xs truncate"><span class="font-semibold text-amber-500">อีก ${daysUntil(urgentDeadlines[0].dueDate)} วัน</span> • ${escapeHtml(urgentDeadlines[0].title)}</p>
               </div>
-              <span class="text-xs font-semibold text-amber-500 shrink-0">ดูทั้งหมด ›</span>
+              <span class="text-[11px] app-muted shrink-0">ดูทั้งหมด ›</span>
             </button>
           ` : ''}
 
-          <!-- HERO BUDGET CARD -->
-          <section class="app-hero rounded-3xl p-4 sm:p-5 shadow-xl space-y-3.5">
-            <div class="flex items-start justify-between gap-3">
-              <div>
-                <div class="flex items-center gap-2 mb-1">
-                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${statusBadge}">${statusTxt}</span>
-                  <span class="text-[11px] text-white/80">เหลืออีก ${m.daysLeft} วัน</span>
-                </div>
-                <p class="text-xs text-white/80">ใช้ได้จริงวันละ</p>
-                <div class="flex items-baseline gap-1.5">
-                  <span class="text-4xl font-extrabold tracking-tight">${fmt(m.dailyAllowance)}</span>
-                  <span class="text-sm font-semibold text-white/90">฿/วัน</span>
-                </div>
+          <!-- HERO CARD: MINIMAL MONEY MANAGER -->
+          <section class="app-hero rounded-3xl p-5 shadow-lg space-y-4">
+            <!-- Top Row -->
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-[11px] text-white/85">
+                <span class="w-2 h-2 rounded-full ${statusDot}"></span>
+                <span>${statusTxt} • เหลือ ${m.daysLeft} วัน</span>
               </div>
-              <div class="flex flex-col items-end gap-1.5">
-                <div class="w-14 h-14 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-3xl shadow-inner">${mascot}</div>
-                <div class="text-right">
-                  <p class="text-[10px] text-white/75">วันนี้ใช้ได้อีก</p>
-                  <p class="text-sm font-extrabold ${m.remainingToday < 0 ? 'text-rose-200' : 'text-emerald-200'}">${fmt(m.remainingToday)} ฿</p>
-                </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="openAddPrincipalModal()" class="hero-btn-solid px-2.5 py-1 rounded-xl text-[11px] active:scale-95 transition">+ เงินต้น</button>
+                <button onclick="openEditCycleModal()" class="hero-btn px-2.5 py-1 rounded-xl text-[11px] font-medium">แก้ไขรอบ</button>
               </div>
             </div>
 
-            <!-- Locked Principal & Cycle Controls -->
-            <div class="grid grid-cols-2 gap-2">
-              <div class="p-2.5 rounded-2xl bg-black/20 border border-white/10 flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <p class="text-[10px] text-white/75">เงินต้นรอบนี้ (ล็อก)</p>
-                  <p class="text-sm font-bold text-white truncate">${fmt(m.principal)} ฿</p>
-                </div>
-                <button onclick="openAddPrincipalModal()" class="hero-btn-solid px-2.5 py-1.5 rounded-xl text-[11px] shrink-0 active:scale-95 transition">+ เพิ่ม</button>
-              </div>
-              <div class="p-2.5 rounded-2xl bg-black/20 border border-white/10 flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <p class="text-[10px] text-white/75">ต้องอยู่ไปอีก</p>
-                  <p class="text-sm font-bold text-white truncate">${m.daysLeft} วัน</p>
-                </div>
-                <button onclick="openEditCycleModal()" class="hero-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold shrink-0">✏️ แก้ไข</button>
+            <!-- Primary Focus: Total Remaining This Month -->
+            <div>
+              <p class="text-xs text-white/70">เงินคงเหลือเดือนนี้</p>
+              <div class="flex items-baseline gap-1.5 mt-0.5 num">
+                <span class="text-4xl font-bold tracking-tight ${m.netPoolNow < 0 ? 'text-rose-200' : 'text-white'}">${fmt(m.netPoolNow)}</span>
+                <span class="text-sm text-white/80">฿</span>
               </div>
             </div>
 
-            <!-- Transparent Formula Box + Today's Daily Expenses -->
-            <div class="p-3 rounded-2xl bg-black/25 border border-white/10 text-[11px] text-white/95 space-y-1.5">
-              <div class="flex justify-between gap-2">
-                <span>เงินต้น (${fmt(m.principal)}) + รายรับเสริม (${fmt(m.extraIncome)})</span>
-                <span class="font-semibold shrink-0">${fmt(m.principal + m.extraIncome)} ฿</span>
-              </div>
-              <div class="flex justify-between gap-2 text-white/85">
-                <span>หักรายจ่ายทั่วไป (${fmt(m.generalExpense)}) + บิลรายเดือน (${fmt(m.monthlyBillsTotal)})</span>
-                <span class="font-semibold shrink-0">คงเหลือสุทธิ ${fmt(m.netPoolNow)} ฿</span>
-              </div>
-              ${m.principalAllocTotal > 0 ? `
-                <div class="flex justify-between gap-2 text-sky-200">
-                  <span>หักแบ่งออมจากเงินต้น</span>
-                  <span class="font-semibold shrink-0">-${fmt(m.principalAllocTotal)} ฿</span>
-                </div>
-              ` : ''}
-              ${m.iouLentTotal > 0 ? `
-                <div class="flex justify-between gap-2 text-rose-200">
-                  <span>หักเพื่อนยืม / ออกให้ก่อน</span>
-                  <span class="font-semibold shrink-0">-${fmt(m.iouLentTotal)} ฿</span>
-                </div>
-              ` : ''}
-              ${m.dailyGoalDeduction > 0 ? `
-                <div class="flex justify-between gap-2 text-amber-200">
-                  <span>หักเก็บเป้าหมายพ่วงรายวัน</span>
-                  <span class="font-semibold shrink-0">-${fmt(m.dailyGoalDeduction)} ฿/วัน</span>
-                </div>
-              ` : ''}
-
-              <!-- Today's Daily Expenses Summary inside Hero Box -->
-              <div class="pt-2 mt-1 border-t border-white/15 space-y-1.5">
-                <div class="flex justify-between items-center gap-2">
-                  <span class="font-semibold text-white">🧾 รายจ่ายวันนี้ (รีเซ็ต 00:00 น.)</span>
-                  <span class="font-bold ${m.remainingToday < 0 ? 'text-rose-200' : 'text-emerald-200'}">ใช้ไป ${fmt(m.todayGeneralSpent)} ฿</span>
-                </div>
-                ${m.todayExpenses.length > 0 ? `
-                  <div class="flex flex-wrap gap-1">
-                    ${m.todayExpenses.slice(0, 5).map(t => {
-                      const c = CATEGORIES[t.cat] || { icon: '📌', label: 'อื่นๆ' };
-                      return `<span class="px-2 py-0.5 rounded-lg bg-white/15 text-[10px] text-white">${c.icon} ${escapeHtml(t.note || c.label)} -${fmt(t.amount)}฿</span>`;
-                    }).join('')}
-                    ${m.todayExpenses.length > 5 ? `<span class="px-2 py-0.5 rounded-lg bg-white/15 text-[10px] text-white/90">+อีก ${m.todayExpenses.length - 5} รายการ</span>` : ''}
+            <!-- Secondary Focus: Remaining Budget Today -->
+            <div class="p-3.5 rounded-2xl bg-black/20 border border-white/10 space-y-2">
+              <div class="flex items-end justify-between gap-2">
+                <div>
+                  <p class="text-[11px] text-white/75">วันนี้เหลือใช้ได้อีก</p>
+                  <div class="flex items-baseline gap-1 mt-0.5 num">
+                    <span class="text-3xl font-bold tracking-tight ${m.remainingToday < 0 ? 'text-rose-200' : 'text-emerald-200'}">${fmt(m.remainingToday)}</span>
+                    <span class="text-xs text-white/80">฿</span>
                   </div>
-                ` : `<p class="text-[10px] text-white/75">ยังไม่มีรายจ่ายวันนี้ เยี่ยมมาก!</p>`}
+                </div>
+                <div class="text-right text-[11px] text-white/75 space-y-0.5 num">
+                  <p>งบเฉลี่ย <span class="font-semibold text-white">${fmt(m.dailyAllowance)} ฿/วัน</span></p>
+                  <p>ใช้ไปแล้ว <span class="font-medium text-white/95">${fmt(m.todayGeneralSpent)} ฿</span></p>
+                </div>
+              </div>
+              <div class="h-1.5 rounded-full bg-white/15 overflow-hidden">
+                <div class="h-full rounded-full transition-all ${m.remainingToday < 0 ? 'bg-rose-400' : todayPctLeft <= 30 ? 'bg-amber-300' : 'bg-emerald-300'}" style="width:${todayPctLeft}%"></div>
               </div>
             </div>
 
-            <!-- Hero Action Buttons (High Contrast White Text) -->
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="openSaveLeftoverModal()" class="hero-btn py-2.5 px-3 rounded-2xl text-xs font-semibold flex items-center justify-center gap-1.5">
-                <span>🐷</span><span>เก็บเงินเหลือวันนี้</span>
-              </button>
-              <button onclick="openCloseCycleModal()" class="hero-btn py-2.5 px-3 rounded-2xl text-xs font-semibold flex items-center justify-center gap-1.5">
-                <span>🔄</span><span>ปิดรอบเดือน</span>
-              </button>
+            <!-- Today's Daily Transactions List -->
+            <div class="p-3 rounded-2xl bg-black/20 border border-white/10 space-y-2">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-medium text-white/90">รายรับ-รายจ่ายวันนี้</span>
+                <div class="flex items-center gap-2 num">
+                  ${m.todayIncomeTotal > 0 ? `<span class="text-emerald-200 font-medium">+${fmt(m.todayIncomeTotal)}฿</span>` : ''}
+                  <span class="${m.remainingToday < 0 ? 'text-rose-200' : 'text-white/80'}">ใช้ไป ${fmt(m.todayGeneralSpent)} ฿</span>
+                </div>
+              </div>
+              ${m.todayTxs.length > 0 ? `
+                <div class="divide-y divide-white/10 max-h-40 overflow-y-auto no-scrollbar">
+                  ${m.todayTxs.map(t => {
+                    const c = CATEGORIES[t.cat] || { icon: '📌', label: 'อื่นๆ' };
+                    const tag = t.isBill ? 'บิล' : t.isIOU ? 'เพื่อนยืม' : t.isPrincipalAlloc ? 'แบ่งออม' : '';
+                    return `
+                      <div onclick="openEditTxModal(${t.id})" class="py-1.5 flex items-center justify-between gap-2 text-xs cursor-pointer hover:bg-white/5 rounded-lg px-1 transition">
+                        <div class="flex items-center gap-2 min-w-0">
+                          <span class="text-sm shrink-0">${c.icon}</span>
+                          <span class="truncate text-white/95">${escapeHtml(t.note || c.label)}</span>
+                          ${tag ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-white/15 text-white/80 shrink-0">${tag}</span>` : ''}
+                        </div>
+                        <span class="font-semibold num shrink-0 ${t.type === 'income' ? 'text-emerald-200' : 'text-white'}">
+                          ${t.type === 'income' ? '+' : '-'}${fmt(t.amount)} ฿
+                        </span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              ` : `
+                <p class="text-[11px] text-white/60 py-1">ยังไม่มีรายการวันนี้ (รีเซ็ต 00:00 น.)</p>
+              `}
             </div>
-            <button onclick="openPrincipalAllocModal()" class="hero-btn w-full py-2.5 px-3 rounded-2xl text-xs font-semibold flex items-center justify-center gap-1.5">
-              <span>💸</span><span>แบ่งออมจากเงินต้น (ฉุกเฉิน / ลงทุน / เงินเย็น / ซื้อของ)</span>
-            </button>
+
+            <!-- 3 Clean Action Buttons -->
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="openSaveLeftoverModal()" class="hero-btn py-2 px-2 rounded-xl text-xs font-medium text-center">เก็บเงินเหลือ</button>
+              <button onclick="openPrincipalAllocModal()" class="hero-btn py-2 px-2 rounded-xl text-xs font-medium text-center">แบ่งออม</button>
+              <button onclick="openCloseCycleModal()" class="hero-btn py-2 px-2 rounded-xl text-xs font-medium text-center">ปิดรอบ</button>
+            </div>
           </section>
 
           <!-- QUICK PRESETS (1-TAP) -->
           <section class="app-card rounded-3xl p-4 space-y-2.5">
             <div class="flex items-center justify-between">
-              <h2 class="text-sm font-bold flex items-center gap-1.5">⚡ จดไว 1 แตะ</h2>
-              <button onclick="openManagePresetsModal()" class="text-xs font-semibold app-accent-text">+ จัดการปุ่มลัด</button>
+              <h2 class="text-xs font-semibold app-muted">จดไว 1 แตะ</h2>
+              <button onclick="openManagePresetsModal()" class="text-xs font-medium app-accent-text">จัดการ</button>
             </div>
-            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            <div class="flex gap-2 overflow-x-auto no-scrollbar">
               ${window.state.quickPresets.map(p => `
-                <button onclick="quickTapPreset(${p.id})" class="shrink-0 px-3.5 py-2 rounded-2xl app-card-2 text-xs font-semibold flex items-center gap-1.5 active:scale-95 transition">
+                <button onclick="quickTapPreset(${p.id})" class="shrink-0 px-3 py-2 rounded-2xl app-card-2 text-xs font-medium flex items-center gap-1.5 active:scale-95 transition">
                   <span>${p.icon}</span>
                   <span>${escapeHtml(p.label)}</span>
-                  <span class="text-rose-500 font-bold">-${fmt(p.amount)}฿</span>
+                  <span class="text-rose-500 font-semibold num">-${fmt(p.amount)}</span>
                 </button>
               `).join('')}
             </div>
@@ -863,10 +835,10 @@
           <!-- FAST LOGGER -->
           <section class="app-card rounded-3xl p-4 space-y-3">
             <div class="flex items-center justify-between">
-              <h2 class="text-sm font-bold">📝 บันทึกรับ-จ่าย</h2>
-              <div class="flex p-1 rounded-xl app-card-2 text-xs font-semibold">
+              <h2 class="text-sm font-semibold">บันทึกรับ-จ่าย</h2>
+              <div class="flex p-0.5 rounded-xl app-card-2 text-xs font-medium">
                 <button onclick="setTxType('expense')" class="px-3 py-1 rounded-lg transition ${h.txType === 'expense' ? 'bg-rose-500 text-white' : 'app-muted'}">รายจ่าย</button>
-                <button onclick="setTxType('income')" class="px-3 py-1 rounded-lg transition ${h.txType === 'income' ? 'bg-emerald-500 text-white' : 'app-muted'}">รายรับเสริม</button>
+                <button onclick="setTxType('income')" class="px-3 py-1 rounded-lg transition ${h.txType === 'income' ? 'bg-emerald-500 text-white' : 'app-muted'}">รายรับ</button>
               </div>
             </div>
 
@@ -876,8 +848,8 @@
                   const c = CATEGORIES[k];
                   const active = h.selectedCat === k;
                   return `
-                    <button onclick="selectCat('${k}')" class="p-2 rounded-2xl flex flex-col items-center gap-0.5 text-[11px] font-medium transition ${active ? 'app-accent-bg shadow-sm' : 'app-card-2'}">
-                      <span class="text-lg">${c.icon}</span>
+                    <button onclick="selectCat('${k}')" class="py-2 px-1 rounded-2xl flex flex-col items-center gap-0.5 text-[11px] font-medium transition ${active ? 'app-accent-bg' : 'app-card-2'}">
+                      <span class="text-base">${c.icon}</span>
                       <span class="truncate w-full text-center">${c.label}</span>
                     </button>
                   `;
@@ -886,50 +858,45 @@
             ` : ''}
 
             <div class="grid grid-cols-5 gap-2">
-              <input id="tx-amount" type="number" inputmode="decimal" placeholder="จำนวนเงิน" class="col-span-2 px-3.5 py-2.5 rounded-2xl app-input text-sm font-bold outline-none" />
-              <input id="tx-note" type="text" placeholder="โน้ต เช่น กะเพรา, ชีท" class="col-span-3 px-3.5 py-2.5 rounded-2xl app-input text-sm outline-none" />
+              <input id="tx-amount" type="number" inputmode="decimal" placeholder="จำนวนเงิน" class="col-span-2 px-3.5 py-2.5 rounded-2xl app-input text-sm font-semibold outline-none num" />
+              <input id="tx-note" type="text" placeholder="รายละเอียด" class="col-span-3 px-3.5 py-2.5 rounded-2xl app-input text-sm outline-none" />
             </div>
-            <button onclick="addTransaction()" class="w-full py-3 rounded-2xl font-bold text-sm text-white shadow-sm active:scale-[0.99] transition ${h.txType === 'expense' ? 'bg-rose-500 hover:bg-rose-600' : 'bg-emerald-500 hover:bg-emerald-600'}">
-              ${h.txType === 'expense' ? '+ บันทึกรายจ่าย' : '+ บันทึกรายรับเสริม'}
+            <button onclick="addTransaction()" class="w-full py-2.5 rounded-2xl font-semibold text-sm text-white active:scale-[0.99] transition ${h.txType === 'expense' ? 'bg-rose-500 hover:bg-rose-600' : 'bg-emerald-500 hover:bg-emerald-600'}">
+              ${h.txType === 'expense' ? 'บันทึกรายจ่าย' : 'บันทึกรายรับ'}
             </button>
           </section>
 
           <!-- WEEKLY EXPENSE CHART -->
           <section class="app-card rounded-3xl p-4 space-y-3">
             <div class="flex items-center justify-between">
-              <div>
-                <h2 class="text-sm font-bold">📊 รายจ่ายทั่วไป 7 วันล่าสุด</h2>
-                <p class="text-[11px] app-muted">วันจ่ายหนักสุด: ${peakDay.label} (${fmt(peakDay.total)} ฿)</p>
-              </div>
-              <span class="text-xs font-bold app-accent-text">รวม ${fmt(weekData.reduce((s, w) => s + w.total, 0))} ฿</span>
+              <h2 class="text-sm font-semibold">รายจ่าย 7 วันล่าสุด</h2>
+              <span class="text-xs font-semibold app-accent-text num">รวม ${fmt(weekData.reduce((s, w) => s + w.total, 0))} ฿</span>
             </div>
-            <div class="grid grid-cols-7 gap-1.5 items-end h-28 pt-3">
+            <div class="grid grid-cols-7 gap-1.5 items-end h-24 pt-2">
               ${weekData.map((w, idx) => {
                 const pct = Math.max(8, Math.round((w.total / maxWeek) * 100));
                 const isToday = idx === 6;
                 return `
                   <div class="flex flex-col items-center gap-1 h-full justify-end">
-                    <span class="text-[9px] app-muted font-medium">${w.total > 0 ? fmt(w.total) : ''}</span>
-                    <div class="w-full rounded-t-xl transition-all ${isToday ? 'bg-indigo-500' : 'bg-indigo-500/35'}" style="height:${pct}%"></div>
-                    <span class="text-[10px] ${isToday ? 'font-bold app-accent-text' : 'app-muted'}">${w.label}</span>
+                    <span class="text-[9px] app-muted num">${w.total > 0 ? fmt(w.total) : ''}</span>
+                    <div class="w-full rounded-t-lg transition-all ${isToday ? 'bg-indigo-500' : 'bg-indigo-500/30'}" style="height:${pct}%"></div>
+                    <span class="text-[10px] ${isToday ? 'font-semibold app-accent-text' : 'app-muted'}">${w.label}</span>
                   </div>
                 `;
               }).join('')}
             </div>
             ${topCats.length > 0 ? `
-              <div class="pt-2 border-t space-y-1.5" style="border-color: var(--border);">
+              <div class="pt-2.5 border-t space-y-1.5" style="border-color: var(--border);">
                 ${topCats.map(([catKey, amt]) => {
                   const c = CATEGORIES[catKey] || { icon: '📌', label: catKey, color: '#64748b' };
                   const pct = totalGenExp > 0 ? Math.round((amt / totalGenExp) * 100) : 0;
                   return `
-                    <div class="space-y-0.5">
-                      <div class="flex justify-between text-[11px]">
-                        <span>${c.icon} ${c.label}</span>
-                        <span class="font-semibold">${fmt(amt)} ฿ (${pct}%)</span>
-                      </div>
-                      <div class="h-1.5 rounded-full bg-slate-500/15 overflow-hidden">
+                    <div class="flex items-center gap-2.5 text-xs">
+                      <span class="w-20 truncate app-muted">${c.icon} ${c.label}</span>
+                      <div class="flex-1 h-1.5 rounded-full bg-slate-500/15 overflow-hidden">
                         <div class="h-full rounded-full" style="width:${pct}%; background:${c.color}"></div>
                       </div>
+                      <span class="w-16 text-right font-medium num">${fmt(amt)} ฿</span>
                     </div>
                   `;
                 }).join('')}
@@ -941,37 +908,34 @@
           <section class="app-card rounded-3xl p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <h2 class="text-sm font-bold">🏠 ค่าใช้จ่ายรายเดือน</h2>
-                <p class="text-[11px] app-muted">จ่ายแล้ว ${fmt(paidBills)} / ${fmt(totalBills)} ฿ (หักจากก้อนรวม ไม่ทำให้งบวันนี้ติดลบ)</p>
+                <h2 class="text-sm font-semibold">ค่าใช้จ่ายรายเดือน</h2>
+                <p class="text-[11px] app-muted num">จ่ายแล้ว ${fmt(paidBills)} / ${fmt(totalBills)} ฿</p>
               </div>
               <div class="flex gap-1.5 shrink-0">
-                <button onclick="openUtilityCalcModal()" class="px-2.5 py-1.5 rounded-xl app-card-2 text-[11px] font-semibold">💡 น้ำ-ไฟ</button>
-                <button onclick="openAddBillModal()" class="px-2.5 py-1.5 rounded-xl app-accent-bg text-[11px] font-semibold">+ เพิ่ม</button>
+                <button onclick="openUtilityCalcModal()" class="px-2.5 py-1.5 rounded-xl app-card-2 text-[11px] font-medium">น้ำ-ไฟ</button>
+                <button onclick="openAddBillModal()" class="px-2.5 py-1.5 rounded-xl app-accent-bg text-[11px] font-medium">+ เพิ่ม</button>
               </div>
             </div>
             ${window.state.monthlyBills.length === 0 ? `
-              <p class="text-xs app-muted text-center py-3">ยังไม่มีบิลรายเดือน กด "+ เพิ่ม" เพื่อเพิ่มค่าหอ/ค่าเน็ตได้เลย</p>
+              <p class="text-xs app-muted text-center py-3">ยังไม่มีรายการ</p>
             ` : `
               <div class="space-y-2">
                 ${window.state.monthlyBills.map(b => `
                   <div class="p-3 rounded-2xl app-card-2 flex items-center justify-between gap-2">
                     <div class="min-w-0">
-                      <div class="flex items-center gap-1.5">
-                        <p class="text-sm font-semibold truncate ${b.paid ? 'line-through opacity-60' : ''}">${escapeHtml(b.name)}</p>
-                        ${b.paid ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-500 font-semibold">จ่ายแล้ว</span>` : ''}
-                      </div>
+                      <p class="text-sm font-medium truncate ${b.paid ? 'line-through opacity-55' : ''}">${escapeHtml(b.name)}</p>
                       <div class="flex items-center gap-2 mt-0.5">
-                        <span class="text-xs font-bold">${fmt(b.amount)} ฿</span>
-                        <button onclick="toggleBillInclude(${b.id})" class="text-[10px] px-2 py-0.5 rounded-lg ${b.includeInBudget ? 'bg-indigo-500/20 text-indigo-400 font-semibold' : 'bg-slate-500/20 app-muted'}">
-                          ${b.includeInBudget ? '✓ หักจากงบเดือน' : 'ไม่หักงบ'}
+                        <span class="text-xs font-semibold num">${fmt(b.amount)} ฿</span>
+                        <button onclick="toggleBillInclude(${b.id})" class="text-[10px] px-2 py-0.5 rounded-lg ${b.includeInBudget ? 'bg-indigo-500/15 text-indigo-400 font-medium' : 'bg-slate-500/15 app-muted'}">
+                          ${b.includeInBudget ? 'หักงบเดือน' : 'ไม่หักงบ'}
                         </button>
                       </div>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
-                      <button onclick="toggleBillPaid(${b.id})" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold ${b.paid ? 'bg-slate-500/20 app-muted' : 'bg-emerald-500 text-white'}">
-                        ${b.paid ? 'ยกเลิก' : '✓ จ่ายแล้ว'}
+                      <button onclick="toggleBillPaid(${b.id})" class="px-2.5 py-1.5 rounded-xl text-[11px] font-medium ${b.paid ? 'bg-slate-500/15 app-muted' : 'bg-emerald-500 text-white'}">
+                        ${b.paid ? 'ยกเลิก' : 'จ่ายแล้ว'}
                       </button>
-                      <button onclick="delBill(${b.id})" class="p-1.5 rounded-xl text-rose-500 hover:bg-rose-500/10 text-xs">🗑️</button>
+                      <button onclick="delBill(${b.id})" class="p-1.5 app-muted hover:text-rose-500 text-xs">✕</button>
                     </div>
                   </div>
                 `).join('')}
@@ -979,17 +943,14 @@
             `}
           </section>
 
-          <!-- SAVINGS GOALS (LINKED TO DAILY BUDGET) -->
+          <!-- SAVINGS GOALS -->
           <section class="app-card rounded-3xl p-4 space-y-3">
             <div class="flex items-center justify-between">
-              <div>
-                <h2 class="text-sm font-bold">🎯 เก็บเงินเป้าหมาย (พ่วงงบรายวัน)</h2>
-                <p class="text-[11px] app-muted">เปิดพ่วงเพื่อกันเงินรายวันอัตโนมัติ</p>
-              </div>
-              <button onclick="openAddGoalModal()" class="px-2.5 py-1.5 rounded-xl app-accent-bg text-[11px] font-semibold">+ เป้าหมาย</button>
+              <h2 class="text-sm font-semibold">เป้าหมายเก็บเงิน</h2>
+              <button onclick="openAddGoalModal()" class="px-2.5 py-1.5 rounded-xl app-accent-bg text-[11px] font-medium">+ เพิ่ม</button>
             </div>
             ${window.state.goals.length === 0 ? `
-              <p class="text-xs app-muted text-center py-3">ยังไม่มีเป้าหมายเก็บเงิน</p>
+              <p class="text-xs app-muted text-center py-3">ยังไม่มีเป้าหมาย</p>
             ` : `
               <div class="space-y-2.5">
                 ${window.state.goals.map(g => {
@@ -1001,21 +962,21 @@
                     <div class="p-3 rounded-2xl app-card-2 space-y-2">
                       <div class="flex items-start justify-between gap-2">
                         <div class="min-w-0">
-                          <p class="text-sm font-bold truncate">${escapeHtml(g.name)}</p>
-                          <p class="text-[11px] app-muted">เก็บแล้ว ${fmt(g.saved)} / ${fmt(g.target)} ฿ • อีก ${dLeft} วัน (${fmt(perDay)} ฿/วัน)</p>
+                          <p class="text-sm font-semibold truncate">${escapeHtml(g.name)}</p>
+                          <p class="text-[11px] app-muted num">${fmt(g.saved)} / ${fmt(g.target)} ฿ • อีก ${dLeft} วัน</p>
                         </div>
                         <div class="flex items-center gap-1 shrink-0">
-                          <button onclick="openTopupGoalModal(${g.id})" class="px-2.5 py-1 rounded-xl bg-emerald-500/20 text-emerald-500 text-[11px] font-bold">+ เติม</button>
-                          <button onclick="delGoal(${g.id})" class="p-1 text-rose-500 text-xs">🗑️</button>
+                          <button onclick="openTopupGoalModal(${g.id})" class="px-2.5 py-1 rounded-xl bg-emerald-500/15 text-emerald-500 text-[11px] font-semibold">+ เติม</button>
+                          <button onclick="delGoal(${g.id})" class="p-1 app-muted hover:text-rose-500 text-xs">✕</button>
                         </div>
                       </div>
-                      <div class="h-2 rounded-full bg-slate-500/20 overflow-hidden">
+                      <div class="h-1.5 rounded-full bg-slate-500/15 overflow-hidden">
                         <div class="h-full rounded-full bg-emerald-500 transition-all" style="width:${pct}%"></div>
                       </div>
                       <div class="flex items-center justify-between text-[11px]">
-                        <span class="font-semibold text-emerald-500">${pct}%</span>
-                        <button onclick="toggleGoalDeduct(${g.id})" class="px-2 py-0.5 rounded-lg ${g.deductDaily ? 'bg-amber-500/20 text-amber-500 font-semibold' : 'bg-slate-500/20 app-muted'}">
-                          ${g.deductDaily ? `✓ พ่วงหัก -${fmt(perDay)}฿/วัน` : 'ไม่พ่วงรายวัน'}
+                        <span class="font-medium text-emerald-500 num">${pct}%</span>
+                        <button onclick="toggleGoalDeduct(${g.id})" class="px-2 py-0.5 rounded-lg ${g.deductDaily ? 'bg-amber-500/15 text-amber-500 font-medium' : 'bg-slate-500/15 app-muted'}">
+                          ${g.deductDaily ? `พ่วงหัก -${fmt(perDay)}฿/วัน` : 'ไม่พ่วงรายวัน'}
                         </button>
                       </div>
                     </div>
@@ -1028,8 +989,8 @@
           <!-- HISTORY SECTION -->
           <section class="app-card rounded-3xl p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <h2 class="text-sm font-bold">📜 ประวัติทั้งหมด</h2>
-              <div class="flex p-1 rounded-xl app-card-2 text-[11px] font-semibold">
+              <h2 class="text-sm font-semibold">ประวัติ</h2>
+              <div class="flex p-0.5 rounded-xl app-card-2 text-[11px] font-medium">
                 <button onclick="setHistoryView('tx')" class="px-2.5 py-1 rounded-lg ${h.historyView === 'tx' ? 'app-accent-bg' : 'app-muted'}">รับ-จ่าย</button>
                 <button onclick="setHistoryView('cycles')" class="px-2.5 py-1 rounded-lg ${h.historyView === 'cycles' ? 'app-accent-bg' : 'app-muted'}">รอบเดือน</button>
                 <button onclick="setHistoryView('principal')" class="px-2.5 py-1 rounded-lg ${h.historyView === 'principal' ? 'app-accent-bg' : 'app-muted'}">เงินต้น</button>
@@ -1037,48 +998,48 @@
             </div>
 
             ${h.historyView === 'tx' ? `
-              <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+              <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                 ${[
                   { id: 'all', label: 'ทั้งหมด' },
                   { id: 'expense', label: 'รายจ่าย' },
                   { id: 'income', label: 'รายรับ' },
-                  { id: 'food', label: '🍚 อาหาร' },
-                  { id: 'drink', label: '🧋 น้ำ' },
-                  { id: 'transport', label: '🚆 เดินทาง' },
-                  { id: 'bill', label: '🧾 บิล' },
-                  { id: 'iou', label: '💸 เพื่อนยืม' },
-                  { id: 'saving', label: '🐷 เก็บออม' }
+                  { id: 'food', label: 'อาหาร' },
+                  { id: 'drink', label: 'น้ำ' },
+                  { id: 'transport', label: 'เดินทาง' },
+                  { id: 'bill', label: 'บิล' },
+                  { id: 'iou', label: 'เพื่อนยืม' },
+                  { id: 'saving', label: 'เก็บออม' }
                 ].map(f => `
-                  <button onclick="setTxFilter('${f.id}')" class="shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-semibold transition ${h.txFilter === f.id ? 'app-accent-bg' : 'app-card-2 app-muted'}">${f.label}</button>
+                  <button onclick="setTxFilter('${f.id}')" class="shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-medium transition ${h.txFilter === f.id ? 'app-accent-bg' : 'app-card-2 app-muted'}">${f.label}</button>
                 `).join('')}
               </div>
 
               ${filteredTx.length === 0 ? `
-                <p class="text-xs app-muted text-center py-4">ไม่พบรายการในหมวดนี้</p>
+                <p class="text-xs app-muted text-center py-4">ไม่พบรายการ</p>
               ` : `
-                <div class="space-y-2 max-h-80 overflow-y-auto pr-0.5">
+                <div class="space-y-1.5 max-h-80 overflow-y-auto pr-0.5">
                   ${filteredTx.map(t => {
                     const c = CATEGORIES[t.cat] || { icon: '📌', label: 'อื่นๆ' };
                     return `
                       <div class="p-2.5 rounded-2xl app-card-2 flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5 min-w-0">
-                          <div class="w-9 h-9 rounded-xl app-card flex items-center justify-center text-base shrink-0">${c.icon}</div>
+                          <div class="w-8 h-8 rounded-xl app-card flex items-center justify-center text-sm shrink-0">${c.icon}</div>
                           <div class="min-w-0">
-                            <div class="flex items-center gap-1.5 flex-wrap">
+                            <div class="flex items-center gap-1.5">
                               <p class="text-sm font-medium truncate">${escapeHtml(t.note || c.label)}</p>
-                              ${t.isBill ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-500/20 app-muted shrink-0">บิลรายเดือน</span>` : ''}
-                              ${t.isIOU ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-500 font-semibold shrink-0">เพื่อนยืม</span>` : ''}
-                              ${t.isPrincipalAlloc ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-400 font-semibold shrink-0">แบ่งออมจากเงินต้น</span>` : ''}
+                              ${t.isBill ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-500/15 app-muted shrink-0">บิล</span>` : ''}
+                              ${t.isIOU ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-500 shrink-0">เพื่อนยืม</span>` : ''}
+                              ${t.isPrincipalAlloc ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-400 shrink-0">แบ่งออม</span>` : ''}
                             </div>
                             <p class="text-[10px] app-muted">${fmtDateTH(t.date)} • ${c.label}</p>
                           </div>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
-                          <span class="text-sm font-bold ${t.type === 'income' ? 'text-emerald-500' : 'text-rose-500'}">
+                          <span class="text-sm font-semibold num ${t.type === 'income' ? 'text-emerald-500' : 'text-rose-500'}">
                             ${t.type === 'income' ? '+' : '-'}${fmt(t.amount)}฿
                           </span>
-                          <button onclick="openEditTxModal(${t.id})" class="p-1 app-muted hover:text-indigo-400 text-xs">✏️</button>
-                          <button onclick="delTx(${t.id})" class="p-1 text-rose-500/80 hover:text-rose-500 text-xs">✕</button>
+                          <button onclick="openEditTxModal(${t.id})" class="p-1 app-muted hover:text-indigo-400 text-xs">✎</button>
+                          <button onclick="delTx(${t.id})" class="p-1 app-muted hover:text-rose-500 text-xs">✕</button>
                         </div>
                       </div>
                     `;
@@ -1087,37 +1048,77 @@
               `}
             ` : h.historyView === 'cycles' ? `
               ${window.state.cycleHistory.length === 0 ? `
-                <p class="text-xs app-muted text-center py-4">ยังไม่มีประวัติปิดรอบเดือน (กด "ปิดรอบเดือน" เมื่อสิ้นรอบ)</p>
+                <p class="text-xs app-muted text-center py-4">ยังไม่มีประวัติปิดรอบ</p>
               ` : `
                 <div class="space-y-2">
                   ${window.state.cycleHistory.map(c => `
                     <div class="p-3 rounded-2xl app-card-2 text-xs space-y-1">
-                      <div class="flex justify-between font-bold">
-                        <span>📅 ปิดรอบ ${fmtDateTH(c.closedDate)}</span>
-                        <span class="${c.leftover >= 0 ? 'text-emerald-500' : 'text-rose-500'}">เหลือ ${fmt(c.leftover)} ฿</span>
+                      <div class="flex justify-between font-semibold">
+                        <span>ปิดรอบ ${fmtDateTH(c.closedDate)}</span>
+                        <span class="num ${c.leftover >= 0 ? 'text-emerald-500' : 'text-rose-500'}">เหลือ ${fmt(c.leftover)} ฿</span>
                       </div>
-                      <p class="app-muted">เงินต้น+รับ ${fmt(c.totalIn)} ฿ • ใช้จ่าย+บิล ${fmt(c.totalOut)} ฿ • ปลายทาง: ${escapeHtml(c.destination)}</p>
+                      <p class="app-muted num">รับ ${fmt(c.totalIn)} ฿ • จ่าย ${fmt(c.totalOut)} ฿ • ${escapeHtml(c.destination)}</p>
                     </div>
                   `).join('')}
                 </div>
               `}
             ` : `
               ${(h.principalLogs || []).length === 0 ? `
-                <p class="text-xs app-muted text-center py-4">ยังไม่มีประวัติการเพิ่มเงินต้น</p>
+                <p class="text-xs app-muted text-center py-4">ยังไม่มีประวัติเงินต้น</p>
               ` : `
-                <div class="space-y-2">
+                <div class="space-y-1.5">
                   ${h.principalLogs.map(p => `
                     <div class="p-2.5 rounded-2xl app-card-2 flex justify-between items-center text-xs">
                       <div>
-                        <p class="font-semibold">${escapeHtml(p.note || 'เพิ่มเงินต้น')}</p>
+                        <p class="font-medium">${escapeHtml(p.note || 'เพิ่มเงินต้น')}</p>
                         <p class="text-[10px] app-muted">${fmtDateTH(p.date)}</p>
                       </div>
-                      <span class="font-bold text-emerald-500">+${fmt(p.amount)} ฿</span>
+                      <span class="font-semibold text-emerald-500 num">+${fmt(p.amount)} ฿</span>
                     </div>
                   `).join('')}
                 </div>
               `}
             `}
+          </section>
+
+          <!-- QUICK REVIEW: MONTHLY SUMMARY (BOTTOM OF HOME) -->
+          <section class="app-card rounded-3xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xs font-semibold app-muted">สรุปภาพรวมรอบเดือน</h2>
+              <span class="text-[11px] app-muted num">เหลือ ${m.daysLeft} วัน</span>
+            </div>
+            <div class="p-3.5 rounded-2xl app-card-2 text-xs space-y-1.5 num">
+              <div class="flex justify-between gap-2">
+                <span class="app-muted">เงินต้น (${fmt(m.principal)}) + รายรับเสริม (${fmt(m.extraIncome)})</span>
+                <span class="font-semibold shrink-0">${fmt(m.principal + m.extraIncome)} ฿</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="app-muted">หักรายจ่ายทั่วไป (${fmt(m.generalExpense)}) + บิลรายเดือน (${fmt(m.monthlyBillsTotal)})</span>
+                <span class="font-semibold text-rose-500 shrink-0">-${fmt(m.generalExpense + m.monthlyBillsTotal)} ฿</span>
+              </div>
+              ${m.principalAllocTotal > 0 ? `
+                <div class="flex justify-between gap-2">
+                  <span class="app-muted">หักแบ่งออม</span>
+                  <span class="font-semibold text-indigo-400 shrink-0">-${fmt(m.principalAllocTotal)} ฿</span>
+                </div>
+              ` : ''}
+              ${m.iouLentTotal > 0 ? `
+                <div class="flex justify-between gap-2">
+                  <span class="app-muted">หักเพื่อนยืม</span>
+                  <span class="font-semibold text-rose-400 shrink-0">-${fmt(m.iouLentTotal)} ฿</span>
+                </div>
+              ` : ''}
+              ${m.dailyGoalDeduction > 0 ? `
+                <div class="flex justify-between gap-2">
+                  <span class="app-muted">หักเป้าหมายพ่วงรายวัน</span>
+                  <span class="font-semibold text-amber-500 shrink-0">-${fmt(m.dailyGoalDeduction)} ฿/วัน</span>
+                </div>
+              ` : ''}
+              <div class="flex justify-between gap-2 pt-2 mt-1 border-t font-bold" style="border-color: var(--border);">
+                <span>คงเหลือสุทธิ</span>
+                <span class="${m.netPoolNow < 0 ? 'text-rose-500' : 'text-emerald-500'}">${fmt(m.netPoolNow)} ฿</span>
+              </div>
+            </div>
           </section>
         </div>
       `;
@@ -1150,11 +1151,11 @@
       const st = window.state.study;
 
       const tabs = [
-        { id: 'timetable', label: '📅 ตารางเรียน' },
-        { id: 'pomodoro',  label: '⏱️ โฟกัส' },
-        { id: 'attendance',label: '🚨 ขาดเรียน' },
-        { id: 'gpa',       label: '🎓 ดรอปดีไหม' },
-        { id: 'deadlines', label: '📌 เดดไลน์' }
+        { id: 'timetable',  label: 'ตารางเรียน' },
+        { id: 'pomodoro',   label: 'โฟกัส' },
+        { id: 'attendance', label: 'ขาดเรียน' },
+        { id: 'gpa',        label: 'ดรอปดีไหม' },
+        { id: 'deadlines',  label: 'เดดไลน์' }
       ];
 
       let content = '';
@@ -1169,21 +1170,21 @@
         content = `
           <div class="app-card rounded-3xl p-4 space-y-3">
             <div class="flex justify-between items-center">
-              <h2 class="text-sm font-bold">📅 ตารางเรียนรายสัปดาห์</h2>
-              <button onclick="openAddClassModal()" class="px-3 py-1.5 rounded-xl app-accent-bg text-xs font-semibold">+ เพิ่มวิชา</button>
+              <h2 class="text-sm font-semibold">ตารางเรียน</h2>
+              <button onclick="openAddClassModal()" class="px-3 py-1.5 rounded-xl app-accent-bg text-xs font-medium">+ เพิ่มวิชา</button>
             </div>
-            ${grouped.length === 0 ? `<p class="text-xs app-muted text-center py-6">ยังไม่มีตารางเรียน กด "+ เพิ่มวิชา" เพื่อเริ่มต้น</p>` : `
+            ${grouped.length === 0 ? `<p class="text-xs app-muted text-center py-6">ยังไม่มีตารางเรียน</p>` : `
               <div class="space-y-3">
                 ${grouped.map(g => `
                   <div class="space-y-1.5">
-                    <p class="text-xs font-bold app-accent-text">วัน${g.name}</p>
+                    <p class="text-xs font-semibold app-accent-text">วัน${g.name}</p>
                     ${g.items.map(c => `
                       <div class="p-3 rounded-2xl app-card-2 flex items-center justify-between gap-2">
                         <div class="min-w-0">
-                          <p class="text-sm font-bold truncate">${escapeHtml(c.subject)}</p>
-                          <p class="text-[11px] app-muted">🕒 ${escapeHtml(c.time)} • 📍 ${escapeHtml(c.room || '-')}</p>
+                          <p class="text-sm font-medium truncate">${escapeHtml(c.subject)}</p>
+                          <p class="text-[11px] app-muted">${escapeHtml(c.time)} • ${escapeHtml(c.room || '-')}</p>
                         </div>
-                        <button onclick="delClass(${c.id})" class="p-1.5 text-rose-500 text-xs shrink-0">🗑️</button>
+                        <button onclick="delClass(${c.id})" class="p-1.5 app-muted hover:text-rose-500 text-xs shrink-0">✕</button>
                       </div>
                     `).join('')}
                   </div>
@@ -1198,22 +1199,22 @@
         content = `
           <div class="app-card rounded-3xl p-5 text-center space-y-4">
             <div class="flex justify-center gap-2">
-              <button onclick="setPomoPreset(25,5)" class="px-3 py-1 rounded-xl text-xs font-semibold ${pomoState.workMin === 25 ? 'app-accent-bg' : 'app-card-2 app-muted'}">25 / 5 นาที</button>
-              <button onclick="setPomoPreset(50,10)" class="px-3 py-1 rounded-xl text-xs font-semibold ${pomoState.workMin === 50 ? 'app-accent-bg' : 'app-card-2 app-muted'}">50 / 10 นาที</button>
-              <button onclick="setPomoPreset(15,3)" class="px-3 py-1 rounded-xl text-xs font-semibold ${pomoState.workMin === 15 ? 'app-accent-bg' : 'app-card-2 app-muted'}">15 / 3 นาที</button>
+              <button onclick="setPomoPreset(25,5)" class="px-3 py-1 rounded-xl text-xs font-medium ${pomoState.workMin === 25 ? 'app-accent-bg' : 'app-card-2 app-muted'}">25 / 5</button>
+              <button onclick="setPomoPreset(50,10)" class="px-3 py-1 rounded-xl text-xs font-medium ${pomoState.workMin === 50 ? 'app-accent-bg' : 'app-card-2 app-muted'}">50 / 10</button>
+              <button onclick="setPomoPreset(15,3)" class="px-3 py-1 rounded-xl text-xs font-medium ${pomoState.workMin === 15 ? 'app-accent-bg' : 'app-card-2 app-muted'}">15 / 3</button>
             </div>
             <div class="py-4">
-              <span class="text-xs font-bold px-3 py-1 rounded-full ${pomoState.mode === 'focus' ? 'bg-indigo-500/20 text-indigo-400' : 'bg-emerald-500/20 text-emerald-500'}">
-                ${pomoState.mode === 'focus' ? '🔥 โหมดอ่านหนังสือ / โฟกัส' : '☕ โหมดพักสายตา'}
+              <span class="text-xs font-medium px-3 py-1 rounded-full ${pomoState.mode === 'focus' ? 'bg-indigo-500/15 text-indigo-400' : 'bg-emerald-500/15 text-emerald-500'}">
+                ${pomoState.mode === 'focus' ? 'โฟกัส' : 'พักสายตา'}
               </span>
-              <div id="pomo-display" class="text-6xl font-extrabold tracking-wider mt-3 font-mono">${mm}:${ss}</div>
-              <p class="text-xs app-muted mt-2">ทำสำเร็จไปแล้วทั้งหมด <span class="font-bold app-accent-text">${st.pomodoroCount || 0}</span> รอบ</p>
+              <div id="pomo-display" class="text-6xl font-bold tracking-wider mt-3 num">${mm}:${ss}</div>
+              <p class="text-xs app-muted mt-2">สำเร็จแล้ว <span class="font-semibold app-accent-text">${st.pomodoroCount || 0}</span> รอบ</p>
             </div>
             <div class="flex justify-center gap-2.5">
-              <button onclick="togglePomo()" class="px-6 py-3 rounded-2xl app-accent-bg font-bold text-sm shadow-sm active:scale-95 transition">
-                ${pomoState.running ? '⏸️ หยุดชั่วคราว' : '▶️ เริ่มจับเวลา'}
+              <button onclick="togglePomo()" class="px-6 py-2.5 rounded-2xl app-accent-bg font-semibold text-sm active:scale-95 transition">
+                ${pomoState.running ? 'หยุดชั่วคราว' : 'เริ่มจับเวลา'}
               </button>
-              <button onclick="resetPomo()" class="px-4 py-3 rounded-2xl app-card-2 font-semibold text-sm">🔄 รีเซ็ต</button>
+              <button onclick="resetPomo()" class="px-4 py-2.5 rounded-2xl app-card-2 font-medium text-sm">รีเซ็ต</button>
             </div>
           </div>
         `;
@@ -1222,10 +1223,10 @@
           <div class="app-card rounded-3xl p-4 space-y-3">
             <div class="flex justify-between items-center">
               <div>
-                <h2 class="text-sm font-bold">🚨 เช็กขาดเรียนก่อนหมดสิทธิ์สอบ</h2>
+                <h2 class="text-sm font-semibold">เช็กขาดเรียน</h2>
                 <p class="text-[11px] app-muted">สาย 3 ครั้ง = ขาด 1 ครั้ง</p>
               </div>
-              <button onclick="openAddAttendModal()" class="px-3 py-1.5 rounded-xl app-accent-bg text-xs font-semibold">+ เพิ่มวิชา</button>
+              <button onclick="openAddAttendModal()" class="px-3 py-1.5 rounded-xl app-accent-bg text-xs font-medium">+ เพิ่มวิชา</button>
             </div>
             ${(st.attendance || []).length === 0 ? `<p class="text-xs app-muted text-center py-5">ยังไม่มีรายวิชา</p>` : `
               <div class="space-y-2.5">
@@ -1237,17 +1238,17 @@
                     <div class="p-3.5 rounded-2xl app-card-2 space-y-2.5">
                       <div class="flex justify-between items-start gap-2">
                         <div>
-                          <p class="text-sm font-bold">${escapeHtml(a.subject)}</p>
-                          <p class="text-[11px] app-muted">ขาด ${a.absent} • สาย ${a.late} (ใช้ไป ${effectiveAbsent}/${a.maxAbsent} ครั้ง)</p>
+                          <p class="text-sm font-semibold">${escapeHtml(a.subject)}</p>
+                          <p class="text-[11px] app-muted num">ขาด ${a.absent} • สาย ${a.late} (${effectiveAbsent}/${a.maxAbsent})</p>
                         </div>
-                        <span class="text-xs font-bold px-2.5 py-1 rounded-xl ${remain <= 1 ? 'bg-rose-500/20 text-rose-500' : remain <= 2 ? 'bg-amber-500/20 text-amber-500' : 'bg-emerald-500/20 text-emerald-500'}">
-                          ${remain > 0 ? `ขาดได้อีก ${remain}` : 'เกินโควต้า!'}
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-xl ${remain <= 1 ? 'bg-rose-500/15 text-rose-500' : remain <= 2 ? 'bg-amber-500/15 text-amber-500' : 'bg-emerald-500/15 text-emerald-500'}">
+                          ${remain > 0 ? `ขาดได้อีก ${remain}` : 'เกินโควต้า'}
                         </span>
                       </div>
-                      <div class="h-2 rounded-full bg-slate-500/20 overflow-hidden">
+                      <div class="h-1.5 rounded-full bg-slate-500/15 overflow-hidden">
                         <div class="h-full rounded-full ${remain <= 1 ? 'bg-rose-500' : remain <= 2 ? 'bg-amber-500' : 'bg-emerald-500'}" style="width:${pct}%"></div>
                       </div>
-                      <div class="grid grid-cols-4 gap-1.5 text-xs font-semibold">
+                      <div class="grid grid-cols-4 gap-1.5 text-xs font-medium">
                         <button onclick="updAttend(${a.id},'absent',1)" class="py-1.5 rounded-xl bg-rose-500/15 text-rose-500">+ ขาด</button>
                         <button onclick="updAttend(${a.id},'late',1)" class="py-1.5 rounded-xl bg-amber-500/15 text-amber-500">+ สาย</button>
                         <button onclick="updAttend(${a.id},'absent',-1)" class="py-1.5 rounded-xl app-card app-muted">- แก้</button>
@@ -1289,33 +1290,33 @@
         content = `
           <div class="space-y-3">
             <div class="app-card rounded-3xl p-4 space-y-3">
-              <h2 class="text-sm font-bold">🎓 จำลองเกรด & ดรอปดีไหม (W)</h2>
+              <h2 class="text-sm font-semibold">จำลองเกรด</h2>
               <div class="grid grid-cols-2 gap-2.5 text-xs">
                 <div>
-                  <label class="app-muted block mb-1">GPAX สะสมเดิม</label>
-                  <input type="number" step="0.01" value="${g.currentGPAX}" onchange="updGpaBase('currentGPAX', this.value)" class="w-full px-3 py-2 rounded-xl app-input font-bold outline-none" />
+                  <label class="app-muted block mb-1">GPAX เดิม</label>
+                  <input type="number" step="0.01" value="${g.currentGPAX}" onchange="updGpaBase('currentGPAX', this.value)" class="w-full px-3 py-2 rounded-xl app-input font-semibold outline-none num" />
                 </div>
                 <div>
-                  <label class="app-muted block mb-1">หน่วยกิตสะสมเดิม</label>
-                  <input type="number" value="${g.currentCredits}" onchange="updGpaBase('currentCredits', this.value)" class="w-full px-3 py-2 rounded-xl app-input font-bold outline-none" />
+                  <label class="app-muted block mb-1">หน่วยกิตสะสม</label>
+                  <input type="number" value="${g.currentCredits}" onchange="updGpaBase('currentCredits', this.value)" class="w-full px-3 py-2 rounded-xl app-input font-semibold outline-none num" />
                 </div>
               </div>
 
               ${focusCourse ? `
                 <div class="p-3.5 rounded-2xl app-card-2 space-y-2">
-                  <p class="text-xs font-bold">เทียบ 3 ทาง สำหรับวิชา: <span class="app-accent-text">${escapeHtml(focusCourse.name)}</span></p>
-                  <div class="grid grid-cols-3 gap-2 text-center">
+                  <p class="text-xs font-medium">เทียบผลลัพธ์: <span class="app-accent-text font-semibold">${escapeHtml(focusCourse.name)}</span></p>
+                  <div class="grid grid-cols-3 gap-2 text-center num">
                     <div class="p-2.5 rounded-xl app-card">
                       <p class="text-[10px] app-muted">เรียนต่อ (${focusCourse.grade})</p>
-                      <p class="text-lg font-extrabold text-emerald-500">${fmtDec(gpaxNormal)}</p>
+                      <p class="text-lg font-bold text-emerald-500">${fmtDec(gpaxNormal)}</p>
                     </div>
                     <div class="p-2.5 rounded-xl app-card border border-amber-500/40">
-                      <p class="text-[10px] app-muted">ดรอปได้ W</p>
-                      <p class="text-lg font-extrabold text-amber-500">${fmtDec(gpaxDrop)}</p>
+                      <p class="text-[10px] app-muted">ดรอป (W)</p>
+                      <p class="text-lg font-bold text-amber-500">${fmtDec(gpaxDrop)}</p>
                     </div>
                     <div class="p-2.5 rounded-xl app-card">
-                      <p class="text-[10px] app-muted">ฝืนต่อได้ F</p>
-                      <p class="text-lg font-extrabold text-rose-500">${fmtDec(gpaxF)}</p>
+                      <p class="text-[10px] app-muted">ติด F</p>
+                      <p class="text-lg font-bold text-rose-500">${fmtDec(gpaxF)}</p>
                     </div>
                   </div>
                 </div>
@@ -1324,20 +1325,20 @@
 
             <div class="app-card rounded-3xl p-4 space-y-2.5">
               <div class="flex justify-between items-center">
-                <h3 class="text-xs font-bold">วิชาเทอมนี้ (แตะเลือกวิชาที่ลังเล)</h3>
-                <button onclick="openAddCourseModal()" class="px-2.5 py-1 rounded-xl app-accent-bg text-xs font-semibold">+ เพิ่มวิชา</button>
+                <h3 class="text-xs font-semibold">วิชาเทอมนี้</h3>
+                <button onclick="openAddCourseModal()" class="px-2.5 py-1 rounded-xl app-accent-bg text-xs font-medium">+ เพิ่มวิชา</button>
               </div>
               ${courses.map(c => `
-                <div onclick="setFocusCourse(${c.id})" class="p-3 rounded-2xl flex items-center justify-between gap-2 cursor-pointer transition ${c.id === focusId ? 'border-2 border-indigo-500 app-card-2' : 'app-card-2'}">
+                <div onclick="setFocusCourse(${c.id})" class="p-3 rounded-2xl flex items-center justify-between gap-2 cursor-pointer transition ${c.id === focusId ? 'border border-indigo-500 app-card-2' : 'app-card-2'}">
                   <div class="min-w-0">
-                    <p class="text-sm font-semibold truncate">${escapeHtml(c.name)}</p>
+                    <p class="text-sm font-medium truncate">${escapeHtml(c.name)}</p>
                     <p class="text-[11px] app-muted">${c.credits} หน่วยกิต</p>
                   </div>
                   <div class="flex items-center gap-2 shrink-0" onclick="event.stopPropagation()">
-                    <select onchange="updCourseGrade(${c.id}, this.value)" class="px-2 py-1 rounded-xl app-input text-xs font-bold outline-none">
+                    <select onchange="updCourseGrade(${c.id}, this.value)" class="px-2 py-1 rounded-xl app-input text-xs font-semibold outline-none">
                       ${Object.keys(GRADE_POINTS).map(gr => `<option value="${gr}" ${c.grade === gr ? 'selected' : ''}>${gr}</option>`).join('')}
                     </select>
-                    <button onclick="delCourse(${c.id})" class="text-rose-500 text-xs p-1">✕</button>
+                    <button onclick="delCourse(${c.id})" class="app-muted hover:text-rose-500 text-xs p-1">✕</button>
                   </div>
                 </div>
               `).join('')}
@@ -1349,27 +1350,27 @@
         content = `
           <div class="app-card rounded-3xl p-4 space-y-3">
             <div class="flex justify-between items-center">
-              <h2 class="text-sm font-bold">📌 นับถอยหลังสอบ & ส่งงาน</h2>
-              <button onclick="openAddDeadlineModal()" class="px-3 py-1.5 rounded-xl app-accent-bg text-xs font-semibold">+ เพิ่มเดดไลน์</button>
+              <h2 class="text-sm font-semibold">เดดไลน์</h2>
+              <button onclick="openAddDeadlineModal()" class="px-3 py-1.5 rounded-xl app-accent-bg text-xs font-medium">+ เพิ่ม</button>
             </div>
-            ${list.length === 0 ? `<p class="text-xs app-muted text-center py-5">ไม่มีงานค้าง สบายใจได้!</p>` : `
+            ${list.length === 0 ? `<p class="text-xs app-muted text-center py-5">ไม่มีงานค้าง</p>` : `
               <div class="space-y-2">
                 ${list.map(d => {
                   const left = daysUntil(d.dueDate);
                   return `
-                    <div class="p-3 rounded-2xl app-card-2 flex items-center justify-between gap-2 ${d.done ? 'opacity-55' : ''}">
+                    <div class="p-3 rounded-2xl app-card-2 flex items-center justify-between gap-2 ${d.done ? 'opacity-50' : ''}">
                       <div class="flex items-center gap-2.5 min-w-0">
                         <input type="checkbox" ${d.done ? 'checked' : ''} onchange="toggleDeadline(${d.id})" class="w-4 h-4 accent-indigo-600 rounded shrink-0" />
                         <div class="min-w-0">
-                          <p class="text-sm font-semibold truncate ${d.done ? 'line-through' : ''}">${escapeHtml(d.title)}</p>
+                          <p class="text-sm font-medium truncate ${d.done ? 'line-through' : ''}">${escapeHtml(d.title)}</p>
                           <p class="text-[11px] app-muted">${escapeHtml(d.subject || '')} • ${fmtDateTH(d.dueDate)}</p>
                         </div>
                       </div>
                       <div class="flex items-center gap-1.5 shrink-0">
-                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg ${left <= 3 && !d.done ? 'bg-rose-500/20 text-rose-500' : 'bg-indigo-500/15 text-indigo-400'}">
-                          ${d.done ? 'เสร็จแล้ว' : left < 0 ? 'เลยกำหนด' : left === 0 ? 'วันนี้!' : `อีก ${left} วัน`}
+                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg ${left <= 3 && !d.done ? 'bg-rose-500/15 text-rose-500' : 'bg-indigo-500/15 text-indigo-400'}">
+                          ${d.done ? 'เสร็จ' : left < 0 ? 'เลยกำหนด' : left === 0 ? 'วันนี้' : `อีก ${left} วัน`}
                         </span>
-                        <button onclick="delDeadline(${d.id})" class="text-rose-500 text-xs p-1">🗑️</button>
+                        <button onclick="delDeadline(${d.id})" class="app-muted hover:text-rose-500 text-xs p-1">✕</button>
                       </div>
                     </div>
                   `;
@@ -1382,9 +1383,9 @@
 
       return `
         <div class="space-y-3.5">
-          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             ${tabs.map(t => `
-              <button onclick="setSubTab('study','${t.id}')" class="shrink-0 px-3.5 py-2 rounded-2xl text-xs font-semibold transition ${sub === t.id ? 'app-accent-bg shadow-sm' : 'app-card app-muted'}">${t.label}</button>
+              <button onclick="setSubTab('study','${t.id}')" class="shrink-0 px-3.5 py-2 rounded-2xl text-xs font-medium transition ${sub === t.id ? 'app-accent-bg' : 'app-card app-muted'}">${t.label}</button>
             `).join('')}
           </div>
           ${content}
@@ -1400,10 +1401,10 @@
       const tl = window.state.tools;
 
       const tabs = [
-        { id: 'pots',  label: '🐷 กระปุกออม & ฉุกเฉิน' },
-        { id: 'iou',   label: '💸 เพื่อนยืมเงิน' },
-        { id: 'split', label: '🍽️ หารค่าข้าว' },
-        { id: 'dca',   label: '📈 จำลอง DCA' }
+        { id: 'pots',  label: 'กระปุกออม' },
+        { id: 'iou',   label: 'เพื่อนยืมเงิน' },
+        { id: 'split', label: 'หารค่าข้าว' },
+        { id: 'dca',   label: 'จำลอง DCA' }
       ];
 
       let content = '';
@@ -1419,59 +1420,59 @@
 
         content = `
           <div class="space-y-3.5">
-            <!-- Total Savings Summary -->
             <div class="app-hero rounded-3xl p-4 space-y-3">
               <div class="flex justify-between items-start">
                 <div>
-                  <p class="text-xs text-white/80">เงินเก็บรวมทุกกระปุก</p>
-                  <p class="text-3xl font-extrabold">${fmt(totalSaved)} <span class="text-sm font-semibold">฿</span></p>
+                  <p class="text-xs text-white/75">เงินเก็บรวม</p>
+                  <p class="text-3xl font-bold num">${fmt(totalSaved)} <span class="text-sm font-medium">฿</span></p>
                 </div>
-                <button onclick="openAddPotModal()" class="hero-btn px-3 py-1.5 rounded-xl text-xs font-semibold">+ กระปุกใหม่</button>
+                <button onclick="openAddPotModal()" class="hero-btn px-3 py-1.5 rounded-xl text-xs font-medium">+ กระปุก</button>
               </div>
-              <button onclick="openPrincipalAllocModal()" class="hero-btn w-full py-2.5 rounded-2xl text-xs font-semibold flex items-center justify-center gap-1.5">
-                <span>💸</span><span>หักจากเงินต้นเดือนนี้เข้ากระปุก (เลือก 1 กระปุก / Quick Split)</span>
-              </button>
+              <button onclick="openPrincipalAllocModal()" class="hero-btn w-full py-2.5 rounded-2xl text-xs font-medium text-center">แบ่งออมจากเงินต้น</button>
             </div>
 
-            <!-- Emergency Target Planner -->
             <div class="app-card rounded-3xl p-4 space-y-2.5">
               <div class="flex justify-between items-center">
-                <h3 class="text-xs font-bold">🛡️ เป้าหมายเงินสำรองฉุกเฉิน (${tl.emergencyMonths} เดือน)</h3>
+                <h3 class="text-xs font-semibold">เงินสำรองฉุกเฉิน (${tl.emergencyMonths} เดือน)</h3>
                 <div class="flex gap-1">
                   ${[3, 6, 12].map(mo => `
-                    <button onclick="setEmergencyMonths(${mo})" class="px-2 py-0.5 rounded-lg text-[11px] font-semibold ${tl.emergencyMonths === mo ? 'app-accent-bg' : 'app-card-2 app-muted'}">${mo} ด.</button>
+                    <button onclick="setEmergencyMonths(${mo})" class="px-2 py-0.5 rounded-lg text-[11px] font-medium ${tl.emergencyMonths === mo ? 'app-accent-bg' : 'app-card-2 app-muted'}">${mo} ด.</button>
                   `).join('')}
                 </div>
               </div>
-              <p class="text-[11px] app-muted">ประเมินรายจ่ายจำเป็น ~${fmt(estMonthlyLiving)} ฿/เดือน → ควรมี <span class="font-bold text-emerald-500">${fmt(emTarget)} ฿</span> (ตอนนี้ ${emPct}%)</p>
-              <div class="h-2 rounded-full bg-slate-500/20 overflow-hidden">
+              <p class="text-[11px] app-muted num">ควรมี ~<span class="font-semibold text-emerald-500">${fmt(emTarget)} ฿</span> (ตอนนี้ ${emPct}%)</p>
+              <div class="h-1.5 rounded-full bg-slate-500/15 overflow-hidden">
                 <div class="h-full rounded-full bg-emerald-500" style="width:${emPct}%"></div>
               </div>
             </div>
 
-            <!-- Pots List -->
-            <div class="grid grid-cols-1 gap-2.5">
-              ${pots.map(p => {
+            <div class="space-y-2.5">
+              ${pots.length === 0 ? `
+                <div class="app-card rounded-3xl p-6 text-center text-xs app-muted">ยังไม่มีกระปุกออม</div>
+              ` : pots.map(p => {
                 const pct = Math.min(100, Math.round((Number(p.balance) / Math.max(1, Number(p.target || 10000))) * 100));
                 return `
                   <div class="app-card rounded-3xl p-4 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                       <div class="flex items-center gap-2.5 min-w-0">
-                        <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-xl shrink-0" style="background:${p.color}22">${p.icon}</div>
+                        <div class="w-9 h-9 rounded-2xl flex items-center justify-center text-lg shrink-0" style="background:${p.color}20">${p.icon}</div>
                         <div class="min-w-0">
-                          <p class="text-sm font-bold truncate">${escapeHtml(p.name)}</p>
-                          <p class="text-[11px] app-muted">เป้า ${fmt(p.target || 10000)} ฿ (${pct}%)</p>
+                          <p class="text-sm font-semibold truncate">${escapeHtml(p.name)}</p>
+                          <p class="text-[11px] app-muted num">เป้า ${fmt(p.target || 10000)} ฿ (${pct}%)</p>
                         </div>
                       </div>
-                      <p class="text-base font-extrabold shrink-0" style="color:${p.color}">${fmt(p.balance)} ฿</p>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <p class="text-base font-bold num" style="color:${p.color}">${fmt(p.balance)} ฿</p>
+                        <button onclick="openEditPotModal('${p.id}')" class="p-1.5 rounded-xl app-card-2 text-xs app-muted">✎</button>
+                        <button onclick="openDeletePotModal('${p.id}')" class="p-1.5 rounded-xl app-card-2 text-rose-500 text-xs">✕</button>
+                      </div>
                     </div>
                     <div class="h-1.5 rounded-full bg-slate-500/15 overflow-hidden">
                       <div class="h-full rounded-full" style="width:${pct}%; background:${p.color}"></div>
                     </div>
-                    <div class="flex gap-1.5 text-xs font-semibold">
-                      <button onclick="openPotAdjustModal('${p.id}','add')" class="flex-1 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-500">+ ฝากเพิ่ม</button>
-                      <button onclick="openPotAdjustModal('${p.id}','sub')" class="flex-1 py-1.5 rounded-xl bg-rose-500/15 text-rose-500">- ถอนใช้</button>
-                      ${!p.isCore ? `<button onclick="delPot('${p.id}')" class="px-3 py-1.5 rounded-xl app-card-2 text-rose-500">ลบ</button>` : ''}
+                    <div class="flex gap-1.5 text-xs font-medium">
+                      <button onclick="openPotAdjustModal('${p.id}','add')" class="flex-1 py-2 rounded-xl bg-emerald-500/15 text-emerald-500">+ ฝากเพิ่ม</button>
+                      <button onclick="openPotAdjustModal('${p.id}','sub')" class="flex-1 py-2 rounded-xl bg-rose-500/15 text-rose-500">- ถอนใช้</button>
                     </div>
                   </div>
                 `;
@@ -1488,29 +1489,29 @@
           <div class="app-card rounded-3xl p-4 space-y-3">
             <div class="flex justify-between items-center">
               <div>
-                <h2 class="text-sm font-bold">💸 เพื่อนยืมเงิน / ออกให้ก่อน</h2>
-                <p class="text-[11px] app-muted">รอเก็บคืนทั้งหมด <span class="font-bold text-rose-500">${fmt(totalUnpaid)} ฿</span></p>
+                <h2 class="text-sm font-semibold">เพื่อนยืมเงิน</h2>
+                <p class="text-[11px] app-muted num">รอเก็บคืน <span class="font-semibold text-rose-500">${fmt(totalUnpaid)} ฿</span></p>
               </div>
-              <button onclick="openAddIOUModal()" class="px-3 py-1.5 rounded-xl app-accent-bg text-xs font-semibold">+ จดยืมเงิน</button>
+              <button onclick="openAddIOUModal()" class="px-3 py-1.5 rounded-xl app-accent-bg text-xs font-medium">+ จดยืม</button>
             </div>
 
-            ${(tl.ious || []).length === 0 ? `<p class="text-xs app-muted text-center py-6">ไม่มีรายการเพื่อนยืมเงิน</p>` : `
+            ${(tl.ious || []).length === 0 ? `<p class="text-xs app-muted text-center py-6">ไม่มีรายการ</p>` : `
               <div class="space-y-2">
                 ${[...unpaid, ...paid].map(i => `
-                  <div class="p-3 rounded-2xl app-card-2 space-y-2 ${i.paid ? 'opacity-60' : ''}">
+                  <div class="p-3 rounded-2xl app-card-2 space-y-2 ${i.paid ? 'opacity-55' : ''}">
                     <div class="flex justify-between items-start gap-2">
                       <div>
-                        <p class="text-sm font-bold ${i.paid ? 'line-through' : ''}">${escapeHtml(i.name)} <span class="text-rose-500">${fmt(i.amount)} ฿</span></p>
+                        <p class="text-sm font-semibold ${i.paid ? 'line-through' : ''}">${escapeHtml(i.name)} <span class="text-rose-500 num">${fmt(i.amount)} ฿</span></p>
                         <p class="text-[11px] app-muted">${escapeHtml(i.reason)} • ${fmtDateTH(i.date)}</p>
                       </div>
-                      <button onclick="delIOU(${i.id})" class="text-rose-500 text-xs p-1">🗑️</button>
+                      <button onclick="delIOU(${i.id})" class="app-muted hover:text-rose-500 text-xs p-1">✕</button>
                     </div>
                     ${!i.paid ? `
-                      <div class="grid grid-cols-2 gap-1.5 text-xs font-semibold">
-                        <button onclick="markIOUPaid(${i.id})" class="py-2 rounded-xl bg-emerald-500 text-white">✅ คืนเงินแล้ว (+บวกคืน)</button>
-                        <button onclick="copyIOUReminder(${i.id})" class="py-2 rounded-xl app-card app-accent-text">📋 ก๊อปข้อความทวง</button>
+                      <div class="grid grid-cols-2 gap-1.5 text-xs font-medium">
+                        <button onclick="markIOUPaid(${i.id})" class="py-2 rounded-xl bg-emerald-500 text-white">คืนแล้ว</button>
+                        <button onclick="copyIOUReminder(${i.id})" class="py-2 rounded-xl app-card app-accent-text">คัดลอกทวง</button>
                       </div>
-                    ` : `<span class="inline-block text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-500 font-semibold">✓ คืนเงินเรียบร้อยแล้ว</span>`}
+                    ` : `<span class="inline-block text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-500 font-medium">คืนเงินแล้ว</span>`}
                   </div>
                 `).join('')}
               </div>
@@ -1525,33 +1526,33 @@
         content = `
           <div class="app-card rounded-3xl p-4 space-y-3.5">
             <div class="flex justify-between items-center">
-              <h2 class="text-sm font-bold">🍽️ หารค่าข้าวกับเพื่อน</h2>
-              <span class="text-xs font-bold app-accent-text">รวมสุทธิ ${fmt(grandTotal)} ฿</span>
+              <h2 class="text-sm font-semibold">หารค่าข้าว</h2>
+              <span class="text-xs font-semibold app-accent-text num">รวม ${fmt(grandTotal)} ฿</span>
             </div>
 
-            <input type="text" value="${escapeHtml(sp.reason)}" onchange="updSplitMeta('reason', this.value)" placeholder="ชื่อมื้อ เช่น ชาบู, หมูกระทะ" class="w-full px-3.5 py-2 rounded-2xl app-input text-sm outline-none" />
+            <input type="text" value="${escapeHtml(sp.reason)}" onchange="updSplitMeta('reason', this.value)" placeholder="ชื่อมื้อ" class="w-full px-3.5 py-2 rounded-2xl app-input text-sm outline-none" />
 
-            <div class="flex gap-2 text-xs font-semibold">
-              <button onclick="toggleSplitFlag('sc')" class="flex-1 py-2 rounded-xl transition ${sp.sc ? 'app-accent-bg' : 'app-card-2 app-muted'}">${sp.sc ? '✓ ' : ''}+SC 10%</button>
-              <button onclick="toggleSplitFlag('vat')" class="flex-1 py-2 rounded-xl transition ${sp.vat ? 'app-accent-bg' : 'app-card-2 app-muted'}">${sp.vat ? '✓ ' : ''}+VAT 7%</button>
+            <div class="flex gap-2 text-xs font-medium">
+              <button onclick="toggleSplitFlag('sc')" class="flex-1 py-2 rounded-xl transition ${sp.sc ? 'app-accent-bg' : 'app-card-2 app-muted'}">${sp.sc ? '✓ ' : ''}SC 10%</button>
+              <button onclick="toggleSplitFlag('vat')" class="flex-1 py-2 rounded-xl transition ${sp.vat ? 'app-accent-bg' : 'app-card-2 app-muted'}">${sp.vat ? '✓ ' : ''}VAT 7%</button>
             </div>
 
             <div class="space-y-2">
               ${shares.map(p => `
                 <div class="p-2.5 rounded-2xl app-card-2 flex items-center gap-2">
-                  <input type="text" value="${escapeHtml(p.name)}" onchange="updSplitPerson(${p.id},'name',this.value)" class="w-24 px-2.5 py-1.5 rounded-xl app-input text-xs font-semibold outline-none" />
-                  <input type="number" value="${p.amount}" onchange="updSplitPerson(${p.id},'amount',this.value)" placeholder="ยอดดิบ" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl app-input text-xs font-bold outline-none" />
-                  <span class="text-xs font-extrabold text-emerald-500 w-16 text-right shrink-0">${fmt(p.final)}฿</span>
-                  <button onclick="delSplitPerson(${p.id})" class="text-rose-500 text-xs px-1">✕</button>
+                  <input type="text" value="${escapeHtml(p.name)}" onchange="updSplitPerson(${p.id},'name',this.value)" class="w-24 px-2.5 py-1.5 rounded-xl app-input text-xs font-medium outline-none" />
+                  <input type="number" value="${p.amount}" onchange="updSplitPerson(${p.id},'amount',this.value)" placeholder="ยอดดิบ" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl app-input text-xs font-semibold outline-none num" />
+                  <span class="text-xs font-bold text-emerald-500 w-16 text-right shrink-0 num">${fmt(p.final)}฿</span>
+                  <button onclick="delSplitPerson(${p.id})" class="app-muted hover:text-rose-500 text-xs px-1">✕</button>
                 </div>
               `).join('')}
             </div>
 
-            <button onclick="addSplitPerson()" class="w-full py-2 rounded-2xl app-card-2 text-xs font-semibold">+ เพิ่มคน</button>
+            <button onclick="addSplitPerson()" class="w-full py-2 rounded-2xl app-card-2 text-xs font-medium">+ เพิ่มคน</button>
 
             <div class="grid grid-cols-2 gap-2 pt-1">
-              <button onclick="copySplitSummary()" class="py-2.5 rounded-2xl app-card-2 text-xs font-bold">📋 ก๊อปส่งกลุ่ม</button>
-              <button onclick="pushSplitToIOU()" class="py-2.5 rounded-2xl app-accent-bg text-xs font-bold">💸 ส่งยอดเข้า IOU</button>
+              <button onclick="copySplitSummary()" class="py-2.5 rounded-2xl app-card-2 text-xs font-semibold">คัดลอกสรุป</button>
+              <button onclick="pushSplitToIOU()" class="py-2.5 rounded-2xl app-accent-bg text-xs font-semibold">ส่งเข้า IOU</button>
             </div>
           </div>
         `;
@@ -1563,9 +1564,7 @@
         const yearlyBars = [];
         let bal = 0;
         for (let y = 1; y <= years; y++) {
-          for (let m = 0; m < 12; m++) {
-            bal = (bal + monthly) * (1 + r);
-          }
+          for (let m = 0; m < 12; m++) bal = (bal + monthly) * (1 + r);
           yearlyBars.push({ year: y, total: Math.round(bal), invested: monthly * 12 * y });
         }
         const finalObj = yearlyBars[yearlyBars.length - 1] || { total: 0, invested: 0 };
@@ -1574,26 +1573,26 @@
 
         content = `
           <div class="app-card rounded-3xl p-4 space-y-4">
-            <h2 class="text-sm font-bold">📈 จำลองลงทุน DCA รายเดือน</h2>
+            <h2 class="text-sm font-semibold">จำลองลงทุน DCA</h2>
             <div class="grid grid-cols-3 gap-2 text-xs">
               <div>
-                <label class="app-muted block mb-1">ออม/เดือน (฿)</label>
-                <input type="number" value="${monthly}" onchange="updDCA('monthly', this.value)" class="w-full px-2.5 py-2 rounded-xl app-input font-bold outline-none" />
+                <label class="app-muted block mb-1">ออม/เดือน</label>
+                <input type="number" value="${monthly}" onchange="updDCA('monthly', this.value)" class="w-full px-2.5 py-2 rounded-xl app-input font-semibold outline-none num" />
               </div>
               <div>
-                <label class="app-muted block mb-1">ผลตอบแทน %/ปี</label>
-                <input type="number" step="0.5" value="${dca.rate}" onchange="updDCA('rate', this.value)" class="w-full px-2.5 py-2 rounded-xl app-input font-bold outline-none" />
+                <label class="app-muted block mb-1">ผลตอบแทน %</label>
+                <input type="number" step="0.5" value="${dca.rate}" onchange="updDCA('rate', this.value)" class="w-full px-2.5 py-2 rounded-xl app-input font-semibold outline-none num" />
               </div>
               <div>
-                <label class="app-muted block mb-1">ระยะเวลา (ปี)</label>
-                <input type="number" min="1" max="30" value="${years}" onchange="updDCA('years', this.value)" class="w-full px-2.5 py-2 rounded-xl app-input font-bold outline-none" />
+                <label class="app-muted block mb-1">จำนวนปี</label>
+                <input type="number" min="1" max="30" value="${years}" onchange="updDCA('years', this.value)" class="w-full px-2.5 py-2 rounded-xl app-input font-semibold outline-none num" />
               </div>
             </div>
 
             <div class="p-4 rounded-2xl app-hero text-center space-y-1">
-              <p class="text-xs text-white/80">มูลค่ารวมเมื่อครบ ${years} ปี</p>
-              <p class="text-3xl font-extrabold">${fmt(finalObj.total)} ฿</p>
-              <p class="text-[11px] text-white/90">เงินต้น ${fmt(finalObj.invested)} ฿ • กำไรดอกเบี้ยทบต้น <span class="font-bold text-emerald-200">+${fmt(profit)} ฿</span></p>
+              <p class="text-xs text-white/75">มูลค่ารวมเมื่อครบ ${years} ปี</p>
+              <p class="text-3xl font-bold num">${fmt(finalObj.total)} ฿</p>
+              <p class="text-[11px] text-white/85 num">เงินต้น ${fmt(finalObj.invested)} ฿ • กำไร <span class="font-semibold text-emerald-200">+${fmt(profit)} ฿</span></p>
             </div>
 
             <div class="flex items-end gap-1 h-28 pt-2 overflow-x-auto no-scrollbar">
@@ -1620,9 +1619,9 @@
 
       return `
         <div class="space-y-3.5">
-          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             ${tabs.map(t => `
-              <button onclick="setSubTab('tools','${t.id}')" class="shrink-0 px-3.5 py-2 rounded-2xl text-xs font-semibold transition ${sub === t.id ? 'app-accent-bg shadow-sm' : 'app-card app-muted'}">${t.label}</button>
+              <button onclick="setSubTab('tools','${t.id}')" class="shrink-0 px-3.5 py-2 rounded-2xl text-xs font-medium transition ${sub === t.id ? 'app-accent-bg' : 'app-card app-muted'}">${t.label}</button>
             `).join('')}
           </div>
           ${content}
@@ -1642,7 +1641,7 @@
       const amtEl = document.getElementById('tx-amount');
       const noteEl = document.getElementById('tx-note');
       const amount = Number(amtEl?.value);
-      if (!amount || amount <= 0) return window.showToast('กรุณากรอกจำนวนเงิน', '⚠️');
+      if (!amount || amount <= 0) return window.showToast('กรุณากรอกจำนวนเงิน', '!');
       const type = window.state.home.txType;
       const cat = type === 'income' ? 'income' : (window.state.home.selectedCat || 'food');
       const note = (noteEl?.value || '').trim();
@@ -1658,7 +1657,7 @@
         isPrincipalAlloc: false
       });
       window.saveState();
-      window.showToast(type === 'income' ? `บันทึกรายรับ +${fmt(amount)}฿` : `บันทึกรายจ่าย -${fmt(amount)}฿`, type === 'income' ? '💵' : '✅');
+      window.showToast(type === 'income' ? `รายรับ +${fmt(amount)}฿` : `รายจ่าย -${fmt(amount)}฿`);
       window.render();
     };
 
@@ -1677,32 +1676,31 @@
         isPrincipalAlloc: false
       });
       window.saveState();
-      window.showToast(`จดไว: ${p.label} -${fmt(p.amount)}฿`, p.icon);
+      window.showToast(`${p.label} -${fmt(p.amount)}฿`);
       window.render();
     };
 
     window.openManagePresetsModal = function() {
       window.openModal(`
         <div class="space-y-4">
-          <div class="flex justify-between items-center"><h3 class="font-bold text-base">⚡ จัดการปุ่มลัด 1 แตะ</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
+          <div class="flex justify-between items-center"><h3 class="font-semibold text-base">จัดการปุ่มลัด</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
           <div class="space-y-2 max-h-48 overflow-y-auto">
             ${window.state.quickPresets.map(p => `
               <div class="p-2.5 rounded-2xl app-card-2 flex justify-between items-center text-xs">
                 <span>${p.icon} <b>${escapeHtml(p.label)}</b> (${fmt(p.amount)}฿)</span>
-                <button onclick="delPreset(${p.id})" class="text-rose-500 font-semibold">ลบ</button>
+                <button onclick="delPreset(${p.id})" class="text-rose-500 font-medium">ลบ</button>
               </div>
             `).join('')}
           </div>
           <div class="pt-3 border-t space-y-2.5 text-sm" style="border-color: var(--border);">
-            <p class="text-xs font-bold">เพิ่มปุ่มลัดใหม่</p>
             <div class="grid grid-cols-2 gap-2">
-              <input id="pr-label" type="text" placeholder="ชื่อ เช่น ก๋วยเตี๋ยว" class="px-3 py-2 rounded-xl app-input outline-none" />
-              <input id="pr-amt" type="number" placeholder="ราคา (฿)" class="px-3 py-2 rounded-xl app-input font-bold outline-none" />
+              <input id="pr-label" type="text" placeholder="ชื่อรายการ" class="px-3 py-2 rounded-xl app-input outline-none" />
+              <input id="pr-amt" type="number" placeholder="ราคา (฿)" class="px-3 py-2 rounded-xl app-input font-semibold outline-none" />
             </div>
             <select id="pr-cat" class="w-full px-3 py-2 rounded-xl app-input outline-none">
               ${['food', 'drink', 'transport', 'shopping', 'study'].map(k => `<option value="${k}">${CATEGORIES[k].icon} ${CATEGORIES[k].label}</option>`).join('')}
             </select>
-            <button onclick="confirmAddPreset()" class="w-full py-2.5 rounded-2xl app-accent-bg font-semibold">+ เพิ่มปุ่มลัด</button>
+            <button onclick="confirmAddPreset()" class="w-full py-2.5 rounded-2xl app-accent-bg font-medium">+ เพิ่มปุ่มลัด</button>
           </div>
         </div>
       `);
@@ -1712,8 +1710,8 @@
       const label = document.getElementById('pr-label').value.trim();
       const amount = Number(document.getElementById('pr-amt').value);
       const cat = document.getElementById('pr-cat').value;
-      if (!label || !amount) return window.showToast('กรอกชื่อและราคาให้ครบ', '⚠️');
-      window.state.quickPresets.push({ id: Date.now(), label, amount, cat, icon: CATEGORIES[cat]?.icon || '⚡' });
+      if (!label || !amount) return window.showToast('กรอกชื่อและราคาให้ครบ', '!');
+      window.state.quickPresets.push({ id: Date.now(), label, amount, cat, icon: CATEGORIES[cat]?.icon || '📌' });
       window.saveState();
       window.openManagePresetsModal();
       window.render();
@@ -1729,11 +1727,11 @@
     window.openAddPrincipalModal = function() {
       window.openModal(`
         <div class="space-y-4">
-          <div class="flex justify-between items-center"><h3 class="font-bold text-base">💵 เพิ่มเงินต้นรอบนี้</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
+          <div class="flex justify-between items-center"><h3 class="font-semibold text-base">เพิ่มเงินต้น</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
           <div class="space-y-3 text-sm">
-            <input id="ap-amt" type="number" placeholder="จำนวนเงินที่เพิ่ม (บาท)" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-bold outline-none" />
-            <input id="ap-note" type="text" placeholder="แหล่งที่มา เช่น ที่บ้านโอนเพิ่ม, พาร์ทไทม์" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
-            <button onclick="confirmAddPrincipal()" class="w-full py-3 rounded-2xl app-accent-bg font-bold">+ เพิ่มเข้าเงินต้น</button>
+            <input id="ap-amt" type="number" placeholder="จำนวนเงิน (บาท)" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-semibold outline-none" />
+            <input id="ap-note" type="text" placeholder="ที่มา เช่น ที่บ้านโอนเพิ่ม" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
+            <button onclick="confirmAddPrincipal()" class="w-full py-2.5 rounded-2xl app-accent-bg font-semibold">เพิ่มเงินต้น</button>
           </div>
         </div>
       `);
@@ -1742,13 +1740,13 @@
     window.confirmAddPrincipal = function() {
       const amt = Number(document.getElementById('ap-amt').value);
       const note = document.getElementById('ap-note').value.trim() || 'เพิ่มเงินต้น';
-      if (!amt || amt <= 0) return window.showToast('กรุณากรอกจำนวนเงิน', '⚠️');
+      if (!amt || amt <= 0) return window.showToast('กรุณากรอกจำนวนเงิน', '!');
       window.state.home.principal = Number(window.state.home.principal || 0) + amt;
       window.state.home.principalLogs = window.state.home.principalLogs || [];
       window.state.home.principalLogs.unshift({ id: Date.now(), date: getTodayISO(), amount: amt, note });
       window.saveState();
       window.closeModal();
-      window.showToast(`เพิ่มเงินต้น +${fmt(amt)}฿ แล้ว`, '💵');
+      window.showToast(`เพิ่มเงินต้น +${fmt(amt)}฿`);
       window.render();
     };
 
@@ -1756,17 +1754,17 @@
       const h = window.state.home;
       window.openModal(`
         <div class="space-y-4">
-          <div class="flex justify-between items-center"><h3 class="font-bold text-base">✏️ แก้ไขเงินต้น & จำนวนวัน</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
+          <div class="flex justify-between items-center"><h3 class="font-semibold text-base">แก้ไขรอบเดือน</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
           <div class="space-y-3 text-sm">
             <div>
               <label class="text-xs app-muted block mb-1">เงินต้นรอบนี้ (บาท)</label>
-              <input id="ec-prin" type="number" value="${h.principal}" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-bold outline-none" />
+              <input id="ec-prin" type="number" value="${h.principal}" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-semibold outline-none" />
             </div>
             <div>
-              <label class="text-xs app-muted block mb-1">ต้องอยู่ไปอีก (วัน) — ลดอัตโนมัติทุกเที่ยงคืน</label>
-              <input id="ec-days" type="number" min="1" value="${h.daysLeft}" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-bold outline-none" />
+              <label class="text-xs app-muted block mb-1">จำนวนวันที่เหลือ (ลดอัตโนมัติ 00:00 น.)</label>
+              <input id="ec-days" type="number" min="1" value="${h.daysLeft}" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-semibold outline-none" />
             </div>
-            <button onclick="confirmEditCycle()" class="w-full py-3 rounded-2xl app-accent-bg font-bold">บันทึกการแก้ไข</button>
+            <button onclick="confirmEditCycle()" class="w-full py-2.5 rounded-2xl app-accent-bg font-semibold">บันทึก</button>
           </div>
         </div>
       `);
@@ -1780,7 +1778,7 @@
       window.state.home.lastDate = getTodayISO();
       window.saveState();
       window.closeModal();
-      window.showToast('อัปเดตค่ารอบเดือนแล้ว', '✏️');
+      window.showToast('อัปเดตรอบเดือนแล้ว');
       window.render();
     };
 
@@ -1790,10 +1788,10 @@
       const goals = window.state.goals || [];
       window.openModal(`
         <div class="space-y-4">
-          <div class="flex justify-between items-center"><h3 class="font-bold text-base">🐷 เก็บเงินเหลือวันนี้</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
-          <p class="text-xs app-muted">วันนี้คุณมีงบเหลืออยู่ <b class="text-emerald-500">${fmt(Math.max(0, m.remainingToday))} ฿</b></p>
+          <div class="flex justify-between items-center"><h3 class="font-semibold text-base">เก็บเงินเหลือวันนี้</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
+          <p class="text-xs app-muted">งบคงเหลือวันนี้ <b class="text-emerald-500">${fmt(Math.max(0, m.remainingToday))} ฿</b></p>
           <div class="space-y-3 text-sm">
-            <input id="sl-amt" type="number" value="${Math.max(0, m.remainingToday)}" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-bold outline-none" />
+            <input id="sl-amt" type="number" value="${Math.max(0, m.remainingToday)}" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-semibold outline-none" />
             <select id="sl-dest" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none">
               <optgroup label="กระปุกออม">
                 ${pots.map(p => `<option value="pot:${p.id}">${p.icon} ${escapeHtml(p.name)}</option>`).join('')}
@@ -1804,7 +1802,7 @@
                 </optgroup>
               ` : ''}
             </select>
-            <button onclick="confirmSaveLeftover()" class="w-full py-3 rounded-2xl bg-emerald-500 text-white font-bold">โอนเก็บเข้ากระปุกเลย!</button>
+            <button onclick="confirmSaveLeftover()" class="w-full py-2.5 rounded-2xl bg-emerald-500 text-white font-semibold">โอนเก็บ</button>
           </div>
         </div>
       `);
@@ -1813,7 +1811,7 @@
     window.confirmSaveLeftover = function() {
       const amt = Number(document.getElementById('sl-amt').value);
       const dest = document.getElementById('sl-dest').value;
-      if (!amt || amt <= 0) return window.showToast('จำนวนเงินต้องมากกว่า 0', '⚠️');
+      if (!amt || amt <= 0) return window.showToast('จำนวนเงินต้องมากกว่า 0', '!');
       const [kind, id] = dest.split(':');
       let destName = 'กระปุกออม';
       if (kind === 'pot') {
@@ -1829,14 +1827,14 @@
         type: 'expense',
         cat: 'saving',
         amount: amt,
-        note: `เก็บเงินเหลือวันนี้ → ${destName}`,
+        note: `เก็บเงินเหลือ → ${destName}`,
         isBill: false,
         isIOU: false,
         isPrincipalAlloc: false
       });
       window.saveState();
       window.closeModal();
-      window.showToast(`เก็บเงิน ${fmt(amt)}฿ เข้า ${destName} แล้ว!`, '🐷');
+      window.showToast(`เก็บ ${fmt(amt)}฿ เข้า ${destName}`);
       window.render();
     };
 
@@ -1845,32 +1843,32 @@
       const pots = window.state.tools.pots || [];
       window.openModal(`
         <div class="space-y-4">
-          <div class="flex justify-between items-center"><h3 class="font-bold text-base">🔄 ปิดรอบเดือน & เริ่มรอบใหม่</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
-          <div class="p-3 rounded-2xl app-card-2 text-xs space-y-1">
-            <div class="flex justify-between"><span>เงินต้น + รายรับเสริม</span><b>${fmt(m.principal + m.extraIncome)} ฿</b></div>
-            <div class="flex justify-between"><span>ใช้จ่าย + บิล + แบ่งออม</span><b>${fmt(m.generalExpense + m.monthlyBillsTotal + m.principalAllocTotal)} ฿</b></div>
-            <div class="flex justify-between text-emerald-500 font-bold pt-1 border-t" style="border-color: var(--border);"><span>เงินคงเหลือสุทธิรอบนี้</span><span>${fmt(m.netPoolNow)} ฿</span></div>
+          <div class="flex justify-between items-center"><h3 class="font-semibold text-base">ปิดรอบเดือน</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
+          <div class="p-3 rounded-2xl app-card-2 text-xs space-y-1 num">
+            <div class="flex justify-between"><span>รับรวม</span><b>${fmt(m.principal + m.extraIncome)} ฿</b></div>
+            <div class="flex justify-between"><span>จ่าย + บิล + แบ่งออม</span><b>${fmt(m.generalExpense + m.monthlyBillsTotal + m.principalAllocTotal)} ฿</b></div>
+            <div class="flex justify-between text-emerald-500 font-semibold pt-1 border-t" style="border-color: var(--border);"><span>คงเหลือสุทธิ</span><span>${fmt(m.netPoolNow)} ฿</span></div>
           </div>
           <div class="space-y-3 text-sm">
             <div>
-              <label class="text-xs app-muted block mb-1">เงินเหลือรอบนี้เอาไปไหนดี?</label>
+              <label class="text-xs app-muted block mb-1">จัดการเงินคงเหลือ</label>
               <select id="cc-dest" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none">
-                <option value="carry">ทบไปรวมเป็นเงินต้นรอบใหม่</option>
+                <option value="carry">ทบเป็นเงินต้นรอบใหม่</option>
                 ${pots.map(p => `<option value="pot:${p.id}">โอนเข้า ${p.icon} ${escapeHtml(p.name)}</option>`).join('')}
-                <option value="none">ไม่ทบ (เริ่มนับใหม่หมด)</option>
+                <option value="none">ไม่ทบ (เริ่มใหม่)</option>
               </select>
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="text-xs app-muted block mb-1">เงินต้นรอบใหม่ (฿)</label>
-                <input id="cc-prin" type="number" value="${m.principal}" class="w-full px-3 py-2 rounded-xl app-input font-bold outline-none" />
+                <label class="text-xs app-muted block mb-1">เงินต้นรอบใหม่</label>
+                <input id="cc-prin" type="number" value="${m.principal}" class="w-full px-3 py-2 rounded-xl app-input font-semibold outline-none" />
               </div>
               <div>
-                <label class="text-xs app-muted block mb-1">จำนวนวันรอบใหม่</label>
-                <input id="cc-days" type="number" value="30" class="w-full px-3 py-2 rounded-xl app-input font-bold outline-none" />
+                <label class="text-xs app-muted block mb-1">จำนวนวัน</label>
+                <input id="cc-days" type="number" value="30" class="w-full px-3 py-2 rounded-xl app-input font-semibold outline-none" />
               </div>
             </div>
-            <button onclick="confirmCloseCycle()" class="w-full py-3 rounded-2xl app-accent-bg font-bold">ยืนยันปิดรอบ & เริ่มเดือนใหม่</button>
+            <button onclick="confirmCloseCycle()" class="w-full py-2.5 rounded-2xl app-accent-bg font-semibold">ยืนยันปิดรอบ</button>
           </div>
         </div>
       `);
@@ -1910,54 +1908,53 @@
       window.state.home.principal = startPrincipal;
       window.state.home.daysLeft = newDays;
       window.state.home.lastDate = getTodayISO();
-      window.state.home.principalLogs = [{ id: Date.now(), date: getTodayISO(), amount: startPrincipal, note: 'ตั้งต้นรอบเดือนใหม่' }];
+      window.state.home.principalLogs = [{ id: Date.now(), date: getTodayISO(), amount: startPrincipal, note: 'ตั้งต้นรอบใหม่' }];
 
       window.saveState();
       window.closeModal();
-      window.showToast('ปิดรอบเดือนและเริ่มรอบใหม่แล้ว!', '🎉');
+      window.showToast('เริ่มรอบเดือนใหม่แล้ว');
       window.render();
     };
 
-    // PRINCIPAL ALLOCATION MODAL (SINGLE POT OR QUICK SPLIT)
     window.openPrincipalAllocModal = function(mode = 'single') {
       const pots = window.state.tools.pots || [];
       const m = calcBudgetMetrics();
       window.openModal(`
         <div class="space-y-4">
-          <div class="flex justify-between items-center"><h3 class="font-bold text-base">💸 แบ่งเงินเก็บจากเงินต้นเดือนนี้</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
-          <p class="text-xs app-muted">ยอดนี้จะหักจากก้อนรวมทั้งเดือนและเฉลี่ยรายวันใหม่ (ไม่ทำให้งบกินวันนี้ติดลบ) • คงเหลือสุทธิ ${fmt(m.netPoolNow)} ฿</p>
-          <div class="flex p-1 rounded-xl app-card-2 text-xs font-semibold">
-            <button onclick="openPrincipalAllocModal('single')" class="flex-1 py-1.5 rounded-lg ${mode === 'single' ? 'app-accent-bg' : 'app-muted'}">เลือก 1 กระปุก</button>
-            <button onclick="openPrincipalAllocModal('split')" class="flex-1 py-1.5 rounded-lg ${mode === 'split' ? 'app-accent-bg' : 'app-muted'}">⚡ แบ่งหลายกระปุก</button>
+          <div class="flex justify-between items-center"><h3 class="font-semibold text-base">แบ่งออมจากเงินต้น</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
+          <p class="text-xs app-muted">หักจากก้อนรวมทั้งเดือน (ไม่หักงบวันนี้) • คงเหลือ ${fmt(m.netPoolNow)} ฿</p>
+          <div class="flex p-0.5 rounded-xl app-card-2 text-xs font-medium">
+            <button onclick="openPrincipalAllocModal('single')" class="flex-1 py-1.5 rounded-lg ${mode === 'single' ? 'app-accent-bg' : 'app-muted'}">1 กระปุก</button>
+            <button onclick="openPrincipalAllocModal('split')" class="flex-1 py-1.5 rounded-lg ${mode === 'split' ? 'app-accent-bg' : 'app-muted'}">แบ่งหลายกระปุก</button>
           </div>
 
           ${mode === 'single' ? `
             <div class="space-y-3 text-sm">
               <select id="pa-pot" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none">
-                ${pots.map(p => `<option value="${p.id}">${p.icon} ${escapeHtml(p.name)} (มีอยู่ ${fmt(p.balance)}฿)</option>`).join('')}
+                ${pots.map(p => `<option value="${p.id}">${p.icon} ${escapeHtml(p.name)} (${fmt(p.balance)}฿)</option>`).join('')}
               </select>
-              <input id="pa-amt" type="number" placeholder="จำนวนเงินที่จะแบ่งออม (บาท)" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-bold outline-none" />
-              <button onclick="confirmPrincipalAllocSingle()" class="w-full py-3 rounded-2xl app-accent-bg font-bold">ยืนยันหักจากเงินต้นเข้ากระปุก</button>
+              <input id="pa-amt" type="number" placeholder="จำนวนเงิน (บาท)" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-semibold outline-none" />
+              <button onclick="confirmPrincipalAllocSingle()" class="w-full py-2.5 rounded-2xl app-accent-bg font-semibold">ยืนยันแบ่งออม</button>
             </div>
           ` : `
             <div class="space-y-3 text-sm">
               <div>
-                <label class="text-xs app-muted block mb-1">ยอดรวมที่จะแบ่งจากเงินต้น (บาท)</label>
-                <input id="ps-total" type="number" value="1000" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-bold outline-none" />
+                <label class="text-xs app-muted block mb-1">ยอดรวมที่จะแบ่ง (บาท)</label>
+                <input id="ps-total" type="number" value="1000" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-semibold outline-none" />
               </div>
               <div class="space-y-2">
-                <p class="text-xs font-semibold">กำหนดสัดส่วน (%) ให้รวมกันได้ 100%</p>
+                <p class="text-xs font-medium app-muted">สัดส่วนรวมกัน 100%</p>
                 ${pots.map((p, idx) => `
                   <div class="flex items-center justify-between gap-2 text-xs">
                     <span class="truncate">${p.icon} ${escapeHtml(p.name)}</span>
                     <div class="flex items-center gap-1 shrink-0">
-                      <input id="ps-pct-${p.id}" type="number" min="0" max="100" value="${idx === 0 ? 40 : idx === 1 ? 30 : idx === 2 ? 20 : idx === 3 ? 10 : 0}" class="w-16 px-2 py-1 rounded-lg app-input text-right font-bold outline-none" />
+                      <input id="ps-pct-${p.id}" type="number" min="0" max="100" value="${idx === 0 ? 40 : idx === 1 ? 30 : idx === 2 ? 20 : idx === 3 ? 10 : 0}" class="w-16 px-2 py-1 rounded-lg app-input text-right font-semibold outline-none" />
                       <span>%</span>
                     </div>
                   </div>
                 `).join('')}
               </div>
-              <button onclick="confirmPrincipalAllocSplit()" class="w-full py-3 rounded-2xl app-accent-bg font-bold">⚡ แบ่งเข้าทุกกระปุกเลย</button>
+              <button onclick="confirmPrincipalAllocSplit()" class="w-full py-2.5 rounded-2xl app-accent-bg font-semibold">แบ่งเข้ากระปุก</button>
             </div>
           `}
         </div>
@@ -1967,7 +1964,7 @@
     window.confirmPrincipalAllocSingle = function() {
       const pid = document.getElementById('pa-pot').value;
       const amt = Number(document.getElementById('pa-amt').value);
-      if (!amt || amt <= 0) return window.showToast('กรุณากรอกจำนวนเงิน', '⚠️');
+      if (!amt || amt <= 0) return window.showToast('กรุณากรอกจำนวนเงิน', '!');
       const pot = window.state.tools.pots.find(p => String(p.id) === pid);
       if (!pot) return;
       pot.balance = Number(pot.balance) + amt;
@@ -1977,20 +1974,20 @@
         type: 'expense',
         cat: 'saving',
         amount: amt,
-        note: `แบ่งออมจากเงินต้น → ${pot.name}`,
+        note: `แบ่งออม → ${pot.name}`,
         isBill: false,
         isIOU: false,
         isPrincipalAlloc: true
       });
       window.saveState();
       window.closeModal();
-      window.showToast(`แบ่งออม ${fmt(amt)}฿ เข้า ${pot.name} แล้ว!`, pot.icon);
+      window.showToast(`แบ่งออม ${fmt(amt)}฿ → ${pot.name}`);
       window.render();
     };
 
     window.confirmPrincipalAllocSplit = function() {
       const total = Number(document.getElementById('ps-total').value);
-      if (!total || total <= 0) return window.showToast('กรุณากรอกยอดรวม', '⚠️');
+      if (!total || total <= 0) return window.showToast('กรุณากรอกยอดรวม', '!');
       const pots = window.state.tools.pots || [];
       let pctSum = 0;
       const plan = pots.map(p => {
@@ -1998,7 +1995,7 @@
         pctSum += pct;
         return { pot: p, pct };
       });
-      if (pctSum !== 100) return window.showToast(`ผลรวมเปอร์เซ็นต์ต้องเท่ากับ 100% (ตอนนี้ ${pctSum}%)`, '⚠️');
+      if (pctSum !== 100) return window.showToast(`เปอร์เซ็นต์รวมต้องได้ 100% (ตอนนี้ ${pctSum}%)`, '!');
 
       plan.forEach((item, idx) => {
         const amt = Math.round((total * item.pct) / 100);
@@ -2010,7 +2007,7 @@
             type: 'expense',
             cat: 'saving',
             amount: amt,
-            note: `Quick Split (${item.pct}%) → ${item.pot.name}`,
+            note: `แบ่งออม (${item.pct}%) → ${item.pot.name}`,
             isBill: false,
             isIOU: false,
             isPrincipalAlloc: true
@@ -2019,25 +2016,27 @@
       });
       window.saveState();
       window.closeModal();
-      window.showToast(`แบ่งออมรวม ${fmt(total)}฿ เข้ากระปุกเรียบร้อย!`, '⚡');
+      window.showToast(`แบ่งออมรวม ${fmt(total)}฿ แล้ว`);
       window.render();
     };
 
-    // EDIT / DELETE TRANSACTIONS
     window.openEditTxModal = function(id) {
       const t = window.state.transactions.find(x => x.id === id);
       if (!t) return;
       window.openModal(`
         <div class="space-y-4">
-          <div class="flex justify-between items-center"><h3 class="font-bold text-base">✏️ แก้ไขรายการ</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
+          <div class="flex justify-between items-center"><h3 class="font-semibold text-base">แก้ไขรายการ</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
           <div class="space-y-3 text-sm">
-            <input id="et-amt" type="number" value="${t.amount}" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-bold outline-none" />
+            <input id="et-amt" type="number" value="${t.amount}" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-semibold outline-none" />
             <input id="et-note" type="text" value="${escapeHtml(t.note)}" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
             <input id="et-date" type="date" value="${t.date}" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
             <select id="et-cat" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none">
               ${Object.entries(CATEGORIES).map(([k, c]) => `<option value="${k}" ${t.cat === k ? 'selected' : ''}>${c.icon} ${c.label}</option>`).join('')}
             </select>
-            <button onclick="confirmEditTx(${t.id})" class="w-full py-3 rounded-2xl app-accent-bg font-bold">บันทึกการแก้ไข</button>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="delTx(${t.id}); closeModal();" class="py-2.5 rounded-2xl bg-rose-500/15 text-rose-500 font-semibold">ลบ</button>
+              <button onclick="confirmEditTx(${t.id})" class="col-span-2 py-2.5 rounded-2xl app-accent-bg font-semibold">บันทึก</button>
+            </div>
           </div>
         </div>
       `);
@@ -2053,7 +2052,7 @@
       t.type = t.cat === 'income' ? 'income' : 'expense';
       window.saveState();
       window.closeModal();
-      window.showToast('แก้ไขรายการแล้ว', '✏️');
+      window.showToast('แก้ไขแล้ว');
       window.render();
     };
 
@@ -2067,11 +2066,11 @@
     window.openAddBillModal = function() {
       window.openModal(`
         <div class="space-y-4">
-          <div class="flex justify-between items-center"><h3 class="font-bold text-base">🏠 เพิ่มค่าใช้จ่ายรายเดือน</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
+          <div class="flex justify-between items-center"><h3 class="font-semibold text-base">เพิ่มค่าใช้จ่ายรายเดือน</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
           <div class="space-y-3 text-sm">
-            <input id="ab-name" type="text" placeholder="ชื่อรายการ เช่น ค่าหอ, ค่าเน็ต, ฟิตเนส" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
-            <input id="ab-amt" type="number" placeholder="จำนวนเงิน (บาท)" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-bold outline-none" />
-            <button onclick="confirmAddBill()" class="w-full py-3 rounded-2xl app-accent-bg font-bold">+ เพิ่มบิล</button>
+            <input id="ab-name" type="text" placeholder="ชื่อรายการ เช่น ค่าหอ, ค่าเน็ต" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
+            <input id="ab-amt" type="number" placeholder="จำนวนเงิน (บาท)" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-semibold outline-none" />
+            <button onclick="confirmAddBill()" class="w-full py-2.5 rounded-2xl app-accent-bg font-semibold">เพิ่มบิล</button>
           </div>
         </div>
       `);
@@ -2080,7 +2079,7 @@
     window.confirmAddBill = function() {
       const name = document.getElementById('ab-name').value.trim();
       const amount = Number(document.getElementById('ab-amt').value);
-      if (!name || !amount) return window.showToast('กรอกชื่อและจำนวนเงิน', '⚠️');
+      if (!name || !amount) return window.showToast('กรอกชื่อและจำนวนเงิน', '!');
       window.state.monthlyBills.push({ id: Date.now(), name, amount, includeInBudget: true, paid: false });
       window.saveState();
       window.closeModal();
@@ -2109,7 +2108,7 @@
           isIOU: false,
           isPrincipalAlloc: false
         });
-        window.showToast(`จ่ายบิล "${b.name}" แล้ว (ไม่หักงบวันนี้)`, '🧾');
+        window.showToast(`จ่ายบิล ${b.name} แล้ว`);
       } else {
         window.state.transactions = window.state.transactions.filter(t => !(t.isBill && t.billId === b.id));
       }
@@ -2126,19 +2125,19 @@
     window.openUtilityCalcModal = function() {
       window.openModal(`
         <div class="space-y-4">
-          <div class="flex justify-between items-center"><h3 class="font-bold text-base">💡 เครื่องคิดเลขค่าน้ำ-ไฟหอพัก</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
+          <div class="flex justify-between items-center"><h3 class="font-semibold text-base">คำนวณค่าน้ำ-ไฟ</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
           <div class="space-y-3 text-xs">
             <div class="grid grid-cols-2 gap-2">
-              <div><label class="app-muted block mb-1">หน่วยไฟที่ใช้</label><input id="ut-eu" type="number" value="80" oninput="calcUtilityPreview()" class="w-full px-3 py-2 rounded-xl app-input font-bold outline-none" /></div>
-              <div><label class="app-muted block mb-1">บาท/หน่วยไฟ</label><input id="ut-er" type="number" value="7" oninput="calcUtilityPreview()" class="w-full px-3 py-2 rounded-xl app-input font-bold outline-none" /></div>
-              <div><label class="app-muted block mb-1">หน่วยน้ำที่ใช้</label><input id="ut-wu" type="number" value="5" oninput="calcUtilityPreview()" class="w-full px-3 py-2 rounded-xl app-input font-bold outline-none" /></div>
-              <div><label class="app-muted block mb-1">บาท/หน่วยน้ำ</label><input id="ut-wr" type="number" value="18" oninput="calcUtilityPreview()" class="w-full px-3 py-2 rounded-xl app-input font-bold outline-none" /></div>
+              <div><label class="app-muted block mb-1">หน่วยไฟ</label><input id="ut-eu" type="number" value="80" oninput="calcUtilityPreview()" class="w-full px-3 py-2 rounded-xl app-input font-semibold outline-none" /></div>
+              <div><label class="app-muted block mb-1">บาท/หน่วยไฟ</label><input id="ut-er" type="number" value="7" oninput="calcUtilityPreview()" class="w-full px-3 py-2 rounded-xl app-input font-semibold outline-none" /></div>
+              <div><label class="app-muted block mb-1">หน่วยน้ำ</label><input id="ut-wu" type="number" value="5" oninput="calcUtilityPreview()" class="w-full px-3 py-2 rounded-xl app-input font-semibold outline-none" /></div>
+              <div><label class="app-muted block mb-1">บาท/หน่วยน้ำ</label><input id="ut-wr" type="number" value="18" oninput="calcUtilityPreview()" class="w-full px-3 py-2 rounded-xl app-input font-semibold outline-none" /></div>
             </div>
             <div class="p-3 rounded-2xl app-card-2 text-center">
-              <p class="app-muted">รวมค่าน้ำ-ไฟเดือนนี้</p>
-              <p id="ut-total" class="text-2xl font-extrabold app-accent-text">650 ฿</p>
+              <p class="app-muted">รวมค่าน้ำ-ไฟ</p>
+              <p id="ut-total" class="text-2xl font-bold app-accent-text num">650 ฿</p>
             </div>
-            <button onclick="applyUtilityToBill()" class="w-full py-3 rounded-2xl app-accent-bg font-bold text-sm">เพิ่ม/อัปเดตลงบิลรายเดือน</button>
+            <button onclick="applyUtilityToBill()" class="w-full py-2.5 rounded-2xl app-accent-bg font-semibold text-sm">อัปเดตลงบิลรายเดือน</button>
           </div>
         </div>
       `);
@@ -2159,7 +2158,7 @@
       else window.state.monthlyBills.push({ id: Date.now(), name: 'ค่าน้ำ-ค่าไฟ', amount: total, includeInBudget: true, paid: false });
       window.saveState();
       window.closeModal();
-      window.showToast(`อัปเดตค่าน้ำ-ไฟ ${fmt(total)}฿ แล้ว`, '💡');
+      window.showToast(`ค่าน้ำ-ไฟ ${fmt(total)}฿`);
       window.render();
     };
 
@@ -2167,14 +2166,14 @@
     window.openAddGoalModal = function() {
       window.openModal(`
         <div class="space-y-4">
-          <div class="flex justify-between items-center"><h3 class="font-bold text-base">🎯 เพิ่มเป้าหมายเก็บเงิน</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
+          <div class="flex justify-between items-center"><h3 class="font-semibold text-base">เพิ่มเป้าหมายเก็บเงิน</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
           <div class="space-y-3 text-sm">
-            <input id="ag-name" type="text" placeholder="ชื่อเป้าหมาย เช่น ค่าเทอม, ไอแพด" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
-            <input id="ag-target" type="number" placeholder="ยอดเป้าหมาย (บาท)" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-bold outline-none" />
+            <input id="ag-name" type="text" placeholder="ชื่อเป้าหมาย" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
+            <input id="ag-target" type="number" placeholder="ยอดเป้าหมาย (บาท)" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-semibold outline-none" />
             <input id="ag-saved" type="number" value="0" placeholder="เก็บได้แล้ว (บาท)" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
             <div><label class="text-xs app-muted block mb-1">วันที่ต้องการใช้เงิน</label><input id="ag-date" type="date" value="${addDaysISO(30)}" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" /></div>
-            <label class="flex items-center gap-2 text-xs app-muted"><input id="ag-deduct" type="checkbox" checked class="w-4 h-4 accent-indigo-600" /> พ่วงหักงบรายวันอัตโนมัติ</label>
-            <button onclick="confirmAddGoal()" class="w-full py-3 rounded-2xl app-accent-bg font-bold">+ เพิ่มเป้าหมาย</button>
+            <label class="flex items-center gap-2 text-xs app-muted"><input id="ag-deduct" type="checkbox" checked class="w-4 h-4 accent-indigo-600" /> พ่วงหักงบรายวัน</label>
+            <button onclick="confirmAddGoal()" class="w-full py-2.5 rounded-2xl app-accent-bg font-semibold">เพิ่มเป้าหมาย</button>
           </div>
         </div>
       `);
@@ -2186,7 +2185,7 @@
       const saved = Number(document.getElementById('ag-saved').value) || 0;
       const dueDate = document.getElementById('ag-date').value || addDaysISO(30);
       const deductDaily = document.getElementById('ag-deduct').checked;
-      if (!name || !target) return window.showToast('กรอกชื่อและยอดเป้าหมาย', '⚠️');
+      if (!name || !target) return window.showToast('กรอกชื่อและยอดเป้าหมาย', '!');
       window.state.goals.push({ id: Date.now(), name, target, saved, dueDate, deductDaily });
       window.saveState(); window.closeModal(); window.render();
     };
@@ -2196,10 +2195,10 @@
       if (!g) return;
       window.openModal(`
         <div class="space-y-4">
-          <div class="flex justify-between items-center"><h3 class="font-bold text-base">🎯 เติมเงินเข้า: ${escapeHtml(g.name)}</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
+          <div class="flex justify-between items-center"><h3 class="font-semibold text-base">เติมเงิน: ${escapeHtml(g.name)}</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
           <div class="space-y-3 text-sm">
-            <input id="tg-amt" type="number" placeholder="จำนวนเงิน (บาท)" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-bold outline-none" />
-            <button onclick="confirmTopupGoal(${id})" class="w-full py-3 rounded-2xl bg-emerald-500 text-white font-bold">+ เติมเงิน</button>
+            <input id="tg-amt" type="number" placeholder="จำนวนเงิน (บาท)" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-semibold outline-none" />
+            <button onclick="confirmTopupGoal(${id})" class="w-full py-2.5 rounded-2xl bg-emerald-500 text-white font-semibold">เติมเงิน</button>
           </div>
         </div>
       `);
@@ -2211,7 +2210,7 @@
       if (!g || !amt || amt <= 0) return;
       g.saved = Number(g.saved) + amt;
       window.saveState(); window.closeModal();
-      window.showToast(`เติมเข้า ${g.name} +${fmt(amt)}฿`, '🎯');
+      window.showToast(`เติมเข้า ${g.name} +${fmt(amt)}฿`);
       window.render();
     };
 
@@ -2231,15 +2230,15 @@
     window.openAddClassModal = function() {
       window.openModal(`
         <div class="space-y-4">
-          <div class="flex justify-between items-center"><h3 class="font-bold text-base">📅 เพิ่มวิชาในตารางเรียน</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
+          <div class="flex justify-between items-center"><h3 class="font-semibold text-base">เพิ่มวิชาเรียน</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
           <div class="space-y-3 text-sm">
             <select id="cl-day" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none">
               ${DAYS_TH.map((d, i) => `<option value="${i}">วัน${d}</option>`).join('')}
             </select>
             <input id="cl-sub" type="text" placeholder="ชื่อวิชา" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
             <input id="cl-time" type="text" placeholder="เวลา เช่น 09:00 - 12:00" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
-            <input id="cl-room" type="text" placeholder="ห้องเรียน / อาคาร" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
-            <button onclick="confirmAddClass()" class="w-full py-3 rounded-2xl app-accent-bg font-bold">+ เพิ่มวิชา</button>
+            <input id="cl-room" type="text" placeholder="ห้องเรียน" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
+            <button onclick="confirmAddClass()" class="w-full py-2.5 rounded-2xl app-accent-bg font-semibold">เพิ่มวิชา</button>
           </div>
         </div>
       `);
@@ -2250,7 +2249,7 @@
       const subject = document.getElementById('cl-sub').value.trim();
       const time = document.getElementById('cl-time').value.trim() || '09:00 - 12:00';
       const room = document.getElementById('cl-room').value.trim();
-      if (!subject) return window.showToast('กรุณากรอกชื่อวิชา', '⚠️');
+      if (!subject) return window.showToast('กรุณากรอกชื่อวิชา', '!');
       window.state.study.timetable.push({ id: Date.now(), day, subject, time, room });
       window.saveState(); window.closeModal(); window.render();
     };
@@ -2282,11 +2281,11 @@
               window.saveState();
               pomoState.mode = 'break';
               pomoState.secondsLeft = pomoState.breakMin * 60;
-              window.showToast('ครบเวลาโฟกัสแล้ว! พักสายตาสักครู่', '☕');
+              window.showToast('ครบเวลาโฟกัสแล้ว พักสายตาได้เลย');
             } else {
               pomoState.mode = 'focus';
               pomoState.secondsLeft = pomoState.workMin * 60;
-              window.showToast('หมดเวลาพัก ลุยรอบต่อไปเลย!', '🔥');
+              window.showToast('หมดเวลาพัก ลุยต่อ!');
             }
           }
           const el = document.getElementById('pomo-display');
@@ -2311,11 +2310,11 @@
     window.openAddAttendModal = function() {
       window.openModal(`
         <div class="space-y-4">
-          <div class="flex justify-between items-center"><h3 class="font-bold text-base">🚨 เพิ่มวิชาเช็กขาดเรียน</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
+          <div class="flex justify-between items-center"><h3 class="font-semibold text-base">เพิ่มวิชาเช็กขาดเรียน</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
           <div class="space-y-3 text-sm">
             <input id="at-sub" type="text" placeholder="ชื่อวิชา" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
-            <input id="at-max" type="number" value="6" placeholder="ขาดได้สูงสุดกี่ครั้ง" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-bold outline-none" />
-            <button onclick="confirmAddAttend()" class="w-full py-3 rounded-2xl app-accent-bg font-bold">+ เพิ่มวิชา</button>
+            <input id="at-max" type="number" value="6" placeholder="ขาดได้สูงสุดกี่ครั้ง" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-semibold outline-none" />
+            <button onclick="confirmAddAttend()" class="w-full py-2.5 rounded-2xl app-accent-bg font-semibold">เพิ่มวิชา</button>
           </div>
         </div>
       `);
@@ -2324,7 +2323,7 @@
     window.confirmAddAttend = function() {
       const subject = document.getElementById('at-sub').value.trim();
       const maxAbsent = Math.max(1, Number(document.getElementById('at-max').value) || 6);
-      if (!subject) return window.showToast('กรอกชื่อวิชา', '⚠️');
+      if (!subject) return window.showToast('กรอกชื่อวิชา', '!');
       window.state.study.attendance.push({ id: Date.now(), subject, total: 30, maxAbsent, absent: 0, late: 0 });
       window.saveState(); window.closeModal(); window.render();
     };
@@ -2359,11 +2358,11 @@
     window.openAddCourseModal = function() {
       window.openModal(`
         <div class="space-y-4">
-          <div class="flex justify-between items-center"><h3 class="font-bold text-base">🎓 เพิ่มวิชาจำลองเกรด</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
+          <div class="flex justify-between items-center"><h3 class="font-semibold text-base">เพิ่มวิชาจำลองเกรด</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
           <div class="space-y-3 text-sm">
             <input id="gc-name" type="text" placeholder="ชื่อวิชา" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
-            <input id="gc-cred" type="number" value="3" placeholder="หน่วยกิต" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-bold outline-none" />
-            <button onclick="confirmAddCourse()" class="w-full py-3 rounded-2xl app-accent-bg font-bold">+ เพิ่มวิชา</button>
+            <input id="gc-cred" type="number" value="3" placeholder="หน่วยกิต" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-semibold outline-none" />
+            <button onclick="confirmAddCourse()" class="w-full py-2.5 rounded-2xl app-accent-bg font-semibold">เพิ่มวิชา</button>
           </div>
         </div>
       `);
@@ -2387,12 +2386,12 @@
     window.openAddDeadlineModal = function() {
       window.openModal(`
         <div class="space-y-4">
-          <div class="flex justify-between items-center"><h3 class="font-bold text-base">📌 เพิ่มเดดไลน์สอบ/ส่งงาน</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
+          <div class="flex justify-between items-center"><h3 class="font-semibold text-base">เพิ่มเดดไลน์</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
           <div class="space-y-3 text-sm">
             <input id="dl-title" type="text" placeholder="ชื่องาน / วิชาที่สอบ" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
-            <input id="dl-sub" type="text" placeholder="รายวิชา (ไม่ใส่ก็ได้)" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
+            <input id="dl-sub" type="text" placeholder="รายวิชา" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
             <input id="dl-date" type="date" value="${addDaysISO(5)}" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
-            <button onclick="confirmAddDeadline()" class="w-full py-3 rounded-2xl app-accent-bg font-bold">+ เพิ่มเดดไลน์</button>
+            <button onclick="confirmAddDeadline()" class="w-full py-2.5 rounded-2xl app-accent-bg font-semibold">เพิ่มเดดไลน์</button>
           </div>
         </div>
       `);
@@ -2425,14 +2424,23 @@
       window.saveState(); window.render();
     };
 
+    const POT_ICONS = ['🛡️', '📈', '🧊', '🛍️', '🪙', '✈️', '💻', '🎓', '🏠', '🎁'];
+    const POT_COLORS = ['#10b981', '#6366f1', '#06b6d4', '#f59e0b', '#ec4899', '#ef4444', '#8b5cf6'];
+
     window.openAddPotModal = function() {
       window.openModal(`
         <div class="space-y-4">
-          <div class="flex justify-between items-center"><h3 class="font-bold text-base">🐷 เพิ่มกระปุกออมใหม่</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
+          <div class="flex justify-between items-center"><h3 class="font-semibold text-base">เพิ่มกระปุกออม</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
           <div class="space-y-3 text-sm">
-            <input id="np-name" type="text" placeholder="ชื่อกระปุก เช่น คอนเสิร์ต, เที่ยวญี่ปุ่น" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
-            <input id="np-target" type="number" value="5000" placeholder="เป้าหมาย (บาท)" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-bold outline-none" />
-            <button onclick="confirmAddPot()" class="w-full py-3 rounded-2xl app-accent-bg font-bold">+ สร้างกระปุก</button>
+            <input id="np-name" type="text" placeholder="ชื่อกระปุก" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
+            <input id="np-target" type="number" value="5000" placeholder="เป้าหมาย (บาท)" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-semibold outline-none" />
+            <div class="grid grid-cols-2 gap-2">
+              <select id="np-icon" class="px-3 py-2 rounded-2xl app-input outline-none">
+                ${POT_ICONS.map(ic => `<option value="${ic}">${ic}</option>`).join('')}
+              </select>
+              <input id="np-color" type="color" value="#6366f1" class="w-full h-10 p-1 rounded-2xl app-input cursor-pointer" />
+            </div>
+            <button onclick="confirmAddPot()" class="w-full py-2.5 rounded-2xl app-accent-bg font-semibold">สร้างกระปุก</button>
           </div>
         </div>
       `);
@@ -2441,9 +2449,67 @@
     window.confirmAddPot = function() {
       const name = document.getElementById('np-name').value.trim();
       const target = Math.max(100, Number(document.getElementById('np-target').value) || 5000);
-      if (!name) return;
-      window.state.tools.pots.push({ id: 'pot_' + Date.now(), name, icon: '🪙', balance: 0, color: '#ec4899', target, isCore: false });
-      window.saveState(); window.closeModal(); window.render();
+      const icon = document.getElementById('np-icon')?.value || '🪙';
+      const color = document.getElementById('np-color')?.value || '#6366f1';
+      if (!name) return window.showToast('กรุณากรอกชื่อกระปุก', '!');
+      window.state.tools.pots.push({ id: 'pot_' + Date.now(), name, icon, balance: 0, color, target, isCore: false });
+      window.saveState(); window.closeModal();
+      window.showToast(`สร้างกระปุก ${name} แล้ว`);
+      window.render();
+    };
+
+    window.openEditPotModal = function(pid) {
+      const pot = window.state.tools.pots.find(p => String(p.id) === String(pid));
+      if (!pot) return;
+      window.openModal(`
+        <div class="space-y-4">
+          <div class="flex justify-between items-center"><h3 class="font-semibold text-base">แก้ไขกระปุก</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
+          <div class="space-y-3 text-sm">
+            <input id="ep-name" type="text" value="${escapeHtml(pot.name)}" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="text-xs app-muted block mb-1">ยอดปัจจุบัน</label><input id="ep-bal" type="number" value="${pot.balance}" class="w-full px-3 py-2 rounded-2xl app-input font-semibold outline-none" /></div>
+              <div><label class="text-xs app-muted block mb-1">เป้าหมาย</label><input id="ep-target" type="number" value="${pot.target || 10000}" class="w-full px-3 py-2 rounded-2xl app-input font-semibold outline-none" /></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <select id="ep-icon" class="px-3 py-2 rounded-2xl app-input outline-none">
+                ${[...new Set([pot.icon, ...POT_ICONS])].map(ic => `<option value="${ic}" ${pot.icon === ic ? 'selected' : ''}>${ic}</option>`).join('')}
+              </select>
+              <input id="ep-color" type="color" value="${pot.color || '#10b981'}" class="w-full h-10 p-1 rounded-2xl app-input cursor-pointer" />
+            </div>
+            <button onclick="confirmEditPot('${pot.id}')" class="w-full py-2.5 rounded-2xl app-accent-bg font-semibold">บันทึก</button>
+          </div>
+        </div>
+      `);
+    };
+
+    window.confirmEditPot = function(pid) {
+      const pot = window.state.tools.pots.find(p => String(p.id) === String(pid));
+      if (!pot) return;
+      const name = document.getElementById('ep-name').value.trim();
+      if (!name) return window.showToast('กรุณากรอกชื่อกระปุก', '!');
+      pot.name = name;
+      pot.balance = Math.max(0, Number(document.getElementById('ep-bal').value) || 0);
+      pot.target = Math.max(100, Number(document.getElementById('ep-target').value) || 10000);
+      pot.icon = document.getElementById('ep-icon').value || pot.icon;
+      pot.color = document.getElementById('ep-color').value || pot.color;
+      window.saveState(); window.closeModal();
+      window.showToast('แก้ไขกระปุกแล้ว');
+      window.render();
+    };
+
+    window.openDeletePotModal = function(pid) {
+      const pot = window.state.tools.pots.find(p => String(p.id) === String(pid));
+      if (!pot) return;
+      window.openModal(`
+        <div class="space-y-4">
+          <div class="flex justify-between items-center"><h3 class="font-semibold text-base">ลบกระปุก</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
+          <p class="text-xs app-muted">ต้องการลบ <b class="text-rose-500">${escapeHtml(pot.name)}</b> (${fmt(pot.balance)} ฿) ใช่ไหม?</p>
+          <div class="grid grid-cols-2 gap-2 text-sm font-semibold">
+            <button onclick="closeModal()" class="py-2.5 rounded-2xl app-card-2">ยกเลิก</button>
+            <button onclick="delPot('${pot.id}')" class="py-2.5 rounded-2xl bg-rose-500 text-white">ลบ</button>
+          </div>
+        </div>
+      `);
     };
 
     window.openPotAdjustModal = function(pid, dir) {
@@ -2451,10 +2517,21 @@
       if (!pot) return;
       window.openModal(`
         <div class="space-y-4">
-          <div class="flex justify-between items-center"><h3 class="font-bold text-base">${pot.icon} ${dir === 'add' ? 'ฝากเพิ่มเข้า' : 'ถอนออกจาก'} ${escapeHtml(pot.name)}</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
+          <div class="flex justify-between items-center"><h3 class="font-semibold text-base">${dir === 'add' ? 'ฝากเพิ่ม' : 'ถอนใช้'}: ${escapeHtml(pot.name)}</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
           <div class="space-y-3 text-sm">
-            <input id="padj-amt" type="number" placeholder="จำนวนเงิน (บาท)" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-bold outline-none" />
-            <button onclick="confirmPotAdjust('${pid}','${dir}')" class="w-full py-3 rounded-2xl ${dir === 'add' ? 'bg-emerald-500' : 'bg-rose-500'} text-white font-bold">ยืนยัน</button>
+            <input id="padj-amt" type="number" placeholder="จำนวนเงิน (บาท)" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-semibold outline-none" />
+            ${dir === 'add' ? `
+              <label class="flex items-start gap-2 text-xs app-muted cursor-pointer">
+                <input id="padj-sync" type="checkbox" checked class="w-4 h-4 mt-0.5 accent-indigo-600 rounded shrink-0" />
+                <span>หักจากเงินต้นเดือนนี้ด้วย</span>
+              </label>
+            ` : `
+              <label class="flex items-start gap-2 text-xs app-muted cursor-pointer">
+                <input id="padj-sync" type="checkbox" class="w-4 h-4 mt-0.5 accent-indigo-600 rounded shrink-0" />
+                <span>โอนกลับเข้ามาใช้ในงบเดือนนี้</span>
+              </label>
+            `}
+            <button onclick="confirmPotAdjust('${pid}','${dir}')" class="w-full py-2.5 rounded-2xl ${dir === 'add' ? 'bg-emerald-500' : 'bg-rose-500'} text-white font-semibold">ยืนยัน</button>
           </div>
         </div>
       `);
@@ -2463,32 +2540,67 @@
     window.confirmPotAdjust = function(pid, dir) {
       const pot = window.state.tools.pots.find(p => String(p.id) === String(pid));
       const amt = Number(document.getElementById('padj-amt').value);
-      if (!pot || !amt || amt <= 0) return;
-      pot.balance = dir === 'add' ? Number(pot.balance) + amt : Math.max(0, Number(pot.balance) - amt);
-      window.saveState(); window.closeModal();
-      window.showToast(`${dir === 'add' ? 'ฝาก' : 'ถอน'} ${fmt(amt)}฿ แล้ว`, pot.icon);
-      window.render();
+      const syncPrincipal = document.getElementById('padj-sync')?.checked ?? false;
+      if (!pot || !amt || amt <= 0) return window.showToast('กรุณากรอกจำนวนเงิน', '!');
+
+      if (dir === 'add') {
+        pot.balance = Number(pot.balance) + amt;
+        if (syncPrincipal) {
+          window.state.transactions.unshift({
+            id: Date.now(),
+            date: getTodayISO(),
+            type: 'expense',
+            cat: 'saving',
+            amount: amt,
+            note: `แบ่งออม → ${pot.name}`,
+            isBill: false,
+            isIOU: false,
+            isPrincipalAlloc: true
+          });
+        }
+        window.showToast(`ฝากเข้า ${pot.name} ${fmt(amt)}฿`);
+      } else {
+        const withdrawAmt = Math.min(Number(pot.balance), amt);
+        pot.balance = Math.max(0, Number(pot.balance) - amt);
+        if (syncPrincipal && withdrawAmt > 0) {
+          window.state.transactions.unshift({
+            id: Date.now(),
+            date: getTodayISO(),
+            type: 'income',
+            cat: 'income',
+            amount: withdrawAmt,
+            note: `ถอนจากกระปุก: ${pot.name}`,
+            isBill: false,
+            isIOU: false,
+            isPrincipalAlloc: false
+          });
+        }
+        window.showToast(`ถอนจาก ${pot.name} ${fmt(amt)}฿`);
+      }
+      window.saveState(); window.closeModal(); window.render();
     };
 
     window.delPot = function(pid) {
       window.state.tools.pots = window.state.tools.pots.filter(p => String(p.id) !== String(pid));
-      window.saveState(); window.render();
+      window.saveState(); window.closeModal();
+      window.showToast('ลบกระปุกแล้ว');
+      window.render();
     };
 
-    // IOU (FRIEND LOANS) — DEDUCTS IMMEDIATELY & RESTORES ON REPAYMENT
+    // IOU
     window.openAddIOUModal = function() {
       window.openModal(`
         <div class="space-y-4">
-          <div class="flex justify-between items-center"><h3 class="font-bold text-base">💸 จดเพื่อนยืมเงิน</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
+          <div class="flex justify-between items-center"><h3 class="font-semibold text-base">จดเพื่อนยืมเงิน</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
           <div class="space-y-3 text-sm">
             <input id="iou-name" type="text" placeholder="ชื่อเพื่อน" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
-            <input id="iou-amt" type="number" placeholder="จำนวนเงิน (บาท)" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-bold outline-none" />
-            <input id="iou-reason" type="text" placeholder="ค่าอะไร เช่น ค่าข้าว / ค่าชีท" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
-            <label class="flex items-center gap-2 text-xs app-muted cursor-pointer pt-1">
+            <input id="iou-amt" type="number" placeholder="จำนวนเงิน (บาท)" class="w-full px-3.5 py-2.5 rounded-2xl app-input font-semibold outline-none" />
+            <input id="iou-reason" type="text" placeholder="รายละเอียด" class="w-full px-3.5 py-2.5 rounded-2xl app-input outline-none" />
+            <label class="flex items-center gap-2 text-xs app-muted cursor-pointer">
               <input id="iou-deduct" type="checkbox" checked class="w-4 h-4 accent-indigo-600 rounded" />
-              <span>หักจากยอดเงินคงเหลือทันที (ตอนเพื่อนคืนจะบวกกลับให้พอดี)</span>
+              <span>หักจากยอดคงเหลือทันที</span>
             </label>
-            <button onclick="confirmAddIOU()" class="w-full py-3 rounded-2xl app-accent-bg font-bold">+ บันทึก</button>
+            <button onclick="confirmAddIOU()" class="w-full py-2.5 rounded-2xl app-accent-bg font-semibold">บันทึก</button>
           </div>
         </div>
       `);
@@ -2499,7 +2611,7 @@
       const amount = Number(document.getElementById('iou-amt').value);
       const reason = document.getElementById('iou-reason').value.trim() || 'ยืมเงิน';
       const deduct = document.getElementById('iou-deduct')?.checked ?? true;
-      if (!name || !amount) return window.showToast('กรุณากรอกชื่อและจำนวนเงิน', '⚠️');
+      if (!name || !amount) return window.showToast('กรุณากรอกชื่อและจำนวนเงิน', '!');
       const iouId = Date.now();
       window.state.tools.ious.unshift({ id: iouId, name, amount, reason, date: getTodayISO(), paid: false });
       if (deduct) {
@@ -2517,7 +2629,7 @@
         });
       }
       window.saveState(); window.closeModal();
-      window.showToast(deduct ? `จดเพื่อนยืม + หักยอด ${fmt(amount)}฿ แล้ว` : 'จดเพื่อนยืมแล้ว', '💸');
+      window.showToast(`บันทึกเพื่อนยืม ${fmt(amount)}฿`);
       window.render();
     };
 
@@ -2537,14 +2649,14 @@
         isPrincipalAlloc: false
       });
       window.saveState();
-      window.showToast(`${item.name} คืนเงิน +${fmt(item.amount)}฿ แล้ว!`, '✅');
+      window.showToast(`${item.name} คืนเงิน +${fmt(item.amount)}฿`);
       window.render();
     };
 
     window.copyIOUReminder = function(id) {
       const item = window.state.tools.ious.find(x => x.id === id);
       if (!item) return;
-      copyTextFallback(`แกๆ รบกวนโอน${item.reason} ยอด ${fmt(item.amount)} บาท ด้วยน้า ขอบคุณค้าบ 🙏`);
+      copyTextFallback(`แกๆ รบกวนโอน${item.reason} ยอด ${fmt(item.amount)} บาท ด้วยน้า ขอบคุณค้าบ`);
     };
 
     window.delIOU = function(id) {
@@ -2585,7 +2697,7 @@
       const shares = getSplitShares();
       const total = shares.reduce((s, p) => s + p.final, 0);
       const lines = [
-        `🍽️ สรุปยอดหาร: ${sp.reason || 'ค่าข้าว'}`,
+        `สรุปยอดหาร: ${sp.reason || 'ค่าข้าว'}`,
         ...shares.map(p => `• ${p.name}: ${fmt(p.final)} บาท`),
         `รวมทั้งหมด ${fmt(total)} บาท${sp.sc || sp.vat ? ` (${[sp.sc ? '+SC10%' : '', sp.vat ? '+VAT7%' : ''].filter(Boolean).join(' ')})` : ''}`
       ];
@@ -2595,7 +2707,7 @@
     window.pushSplitToIOU = function() {
       const sp = window.state.tools.splitter;
       const shares = getSplitShares().filter(p => p.name.trim() !== 'เรา' && p.final > 0);
-      if (shares.length === 0) return window.showToast('ไม่มีรายชื่อเพื่อนให้ส่งเข้า IOU', '⚠️');
+      if (shares.length === 0) return window.showToast('ไม่มีรายชื่อเพื่อน', '!');
       shares.forEach((p, idx) => {
         const iouId = Date.now() + idx * 2;
         window.state.tools.ious.unshift({
@@ -2621,7 +2733,7 @@
       });
       window.state.subTabs.tools = 'iou';
       window.saveState();
-      window.showToast(`ส่งยอดเพื่อน ${shares.length} คนเข้า IOU + หักยอดแล้ว!`, '💸');
+      window.showToast(`ส่งยอดเพื่อน ${shares.length} คนเข้า IOU แล้ว`);
       window.render();
     };
 
@@ -2637,16 +2749,16 @@
     window.openSettingsModal = function() {
       window.openModal(`
         <div class="space-y-4">
-          <div class="flex justify-between items-center"><h3 class="font-bold text-base">⚙️ ตั้งค่า & สำรองข้อมูล</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
-          <p class="text-xs app-muted">ข้อมูลทั้งหมดถูกบันทึกอัตโนมัติในเครื่อง (LocalStorage) คุณสามารถสำรองเป็นไฟล์ JSON เผื่อย้ายเครื่องได้</p>
-          <div class="space-y-2 text-sm font-semibold">
-            <button onclick="exportBackup()" class="w-full py-2.5 rounded-2xl app-card-2">📤 ส่งออกไฟล์สำรอง (Export JSON)</button>
+          <div class="flex justify-between items-center"><h3 class="font-semibold text-base">ตั้งค่าและสำรองข้อมูล</h3><button onclick="closeModal()" class="p-1 app-muted">✕</button></div>
+          <p class="text-xs app-muted">ข้อมูลถูกบันทึกอัตโนมัติในเครื่อง สามารถสำรองเป็นไฟล์ JSON ได้ตลอด</p>
+          <div class="space-y-2 text-sm font-medium">
+            <button onclick="exportBackup()" class="w-full py-2.5 rounded-2xl app-card-2">ส่งออกไฟล์สำรอง (JSON)</button>
             <label class="block w-full py-2.5 rounded-2xl app-card-2 text-center cursor-pointer">
-              📥 นำเข้าไฟล์สำรอง (Import JSON)
+              นำเข้าไฟล์สำรอง (JSON)
               <input type="file" accept=".json" onchange="importBackup(event)" class="hidden" />
             </label>
-            <button onclick="loadSampleConfirm()" class="w-full py-2.5 rounded-2xl bg-indigo-500/15 text-indigo-400">🧪 โหลดข้อมูลตัวอย่าง</button>
-            <button onclick="resetEmptyConfirm()" class="w-full py-2.5 rounded-2xl bg-rose-500/15 text-rose-500">🗑️ ล้างข้อมูลทั้งหมดเพื่อเริ่มใช้จริง</button>
+            <button onclick="loadSampleConfirm()" class="w-full py-2.5 rounded-2xl bg-indigo-500/15 text-indigo-400">โหลดข้อมูลตัวอย่าง</button>
+            <button onclick="resetEmptyConfirm()" class="w-full py-2.5 rounded-2xl bg-rose-500/15 text-rose-500">ล้างข้อมูลทั้งหมด</button>
           </div>
         </div>
       `);
@@ -2658,7 +2770,7 @@
       a.href = URL.createObjectURL(blob);
       a.download = `rodnae-backup-${getTodayISO()}.json`;
       a.click();
-      window.showToast('ดาวน์โหลดไฟล์สำรองแล้ว', '📤');
+      window.showToast('ดาวน์โหลดไฟล์สำรองแล้ว');
     };
 
     window.importBackup = function(ev) {
@@ -2671,10 +2783,10 @@
           applyTheme();
           window.saveState();
           window.closeModal();
-          window.showToast('นำเข้าข้อมูลสำเร็จ!', '📥');
+          window.showToast('นำเข้าข้อมูลสำเร็จ');
           window.render();
         } catch (e) {
-          window.showToast('ไฟล์ไม่ถูกต้อง', '⚠️');
+          window.showToast('ไฟล์ไม่ถูกต้อง', '!');
         }
       };
       reader.readAsText(file);
@@ -2685,7 +2797,7 @@
       applyTheme();
       window.saveState();
       window.closeModal();
-      window.showToast('โหลดข้อมูลตัวอย่างแล้ว', '🧪');
+      window.showToast('โหลดข้อมูลตัวอย่างแล้ว');
       window.render();
     };
 
@@ -2694,7 +2806,7 @@
       applyTheme();
       window.saveState();
       window.closeModal();
-      window.showToast('ล้างข้อมูลเรียบร้อย พร้อมใช้งานจริง!', '✨');
+      window.showToast('ล้างข้อมูลเรียบร้อย');
       window.render();
     };
 
@@ -2706,7 +2818,7 @@
       setInterval(() => {
         if (syncDayRollover()) {
           window.render();
-          window.showToast('ขึ้นวันใหม่แล้ว! รีเซ็ตงบวันนี้เรียบร้อย', '🌙');
+          window.showToast('ขึ้นวันใหม่แล้ว รีเซ็ตงบวันนี้เรียบร้อย');
         }
       }, 60000);
     };
